@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Палата №6 - Антон Чехов</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=MedievalSharp&family=UnifrakturMaguntia&family=PT+Serif:wght@400;700&family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --asylum-bg: #1a1a1a;
+            --asylum-card: #2d2d2d;
+            --asylum-green: #8f9779;
+            --asylum-blue: #6b8e9c;
+            --asylum-brown: #8b7355;
+            --asylum-gray: #708090;
+            --asylum-red: #8b0000;
+            --asylum-yellow: #d4b483;
+            --asylum-white: #f5f5f5;
+            --asylum-dark: #0d0d0d;
+            --asylum-teal: #5f9ea0;
+            --asylum-rust: #b87333;
+        }
+        
+        body {
+            font-family: 'PT Serif', serif;
+            background-color: var(--asylum-bg);
+            color: var(--asylum-white);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(143, 151, 121, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 85% 75%, rgba(107, 142, 156, 0.04) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 15c-5 0-10 2-15 5-5-3-10-5-15-5-8 0-15 7-15 15 0 8 7 15 15 15 5 0 10-2 15-5 5 3 10 5 15 5 8 0 15-7 15-15 0-8-7-15-15-15z' fill='none' stroke='%238f9779' stroke-width='1' stroke-opacity='0.1'/%3E%3Cpath d='M15 50c0-5 2-10 5-15-3-5-5-10-5-15-7-8-7-15-15-15-8 0-15 7-15 15 0 8 7 15 15 15 5 0 10-2 15-5-3 5-5 10-5 15z' fill='none' stroke='%236b8e9c' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект решёток */
+        .grille-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: 
+                linear-gradient(90deg, var(--asylum-gray) 1px, transparent 1px),
+                linear-gradient(0deg, var(--asylum-gray) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Эффект теней от решёток */
+        .grille-shadow {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, transparent 30%, rgba(0, 0, 0, 0.7) 70%),
+                radial-gradient(circle at 80% 70%, transparent 30%, rgba(0, 0, 0, 0.7) 70%);
+        }
+        
+        /* Бордюры в стиле больничных решёток */
+        .asylum-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            background-color: var(--asylum-gray);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .asylum-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--asylum-gray),
+                var(--asylum-gray) 10px,
+                var(--asylum-dark) 10px,
+                var(--asylum-dark) 20px
+            );
+        }
+        
+        .asylum-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--asylum-gray),
+                var(--asylum-gray) 10px,
+                var(--asylum-dark) 10px,
+                var(--asylum-dark) 20px
+            );
+        }
+        
+        .asylum-border-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 8px;
+            background: repeating-linear-gradient(
+                0deg,
+                var(--asylum-gray),
+                var(--asylum-gray) 10px,
+                var(--asylum-dark) 10px,
+                var(--asylum-dark) 20px
+            );
+        }
+        
+        .asylum-border-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 8px;
+            background: repeating-linear-gradient(
+                0deg,
+                var(--asylum-gray),
+                var(--asylum-gray) 10px,
+                var(--asylum-dark) 10px,
+                var(--asylum-dark) 20px
+            );
+        }
+        
+        /* Эффект капающей воды/лекарств */
+        .drip {
+            position: fixed;
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--asylum-teal), transparent);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            animation: dripFall 8s infinite linear;
+        }
+        
+        .drip-1 {
+            left: 15%;
+            animation-delay: 0s;
+        }
+        
+        .drip-2 {
+            left: 40%;
+            animation-delay: 2s;
+        }
+        
+        .drip-3 {
+            left: 65%;
+            animation-delay: 4s;
+        }
+        
+        .drip-4 {
+            left: 90%;
+            animation-delay: 6s;
+        }
+        
+        @keyframes dripFall {
+            0% { top: -30px; opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Old Standard TT', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 0.5px;
+            color: var(--asylum-white);
+        }
+        
+        .navbar {
+            background-color: rgba(26, 26, 26, 0.95) !important;
+            border-bottom: 1px solid var(--asylum-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .navbar-brand {
+            font-family: 'Old Standard TT', serif;
+            font-size: 1.5rem;
+            color: var(--asylum-white) !important;
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--asylum-green), var(--asylum-blue), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--asylum-green) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--asylum-green);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.85)),
+                url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--asylum-green);
+        }
+        
+        /* Эффект решётки на герое */
+        .grille-hero {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, rgba(45, 45, 45, 0.2) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(45, 45, 45, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--asylum-white);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(143, 151, 121, 0.5);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--asylum-green), var(--asylum-blue), var(--asylum-brown), transparent);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле больничных карт */
+        .asylum-card {
+            background-color: var(--asylum-card);
+            border: 1px solid rgba(143, 151, 121, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--asylum-green);
+        }
+        
+        .asylum-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-5px);
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(107, 142, 156, 0.3);
+            border-left: 5px solid var(--asylum-blue);
+        }
+        
+        .asylum-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--asylum-green), var(--asylum-blue), var(--asylum-brown));
+            z-index: 2;
+        }
+        
+        .asylum-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(30%) contrast(1.2) brightness(0.85) grayscale(20%);
+            transition: all 0.5s;
+        }
+        
+        .asylum-card:hover img {
+            filter: sepia(15%) contrast(1.3) brightness(0.9) grayscale(10%);
+        }
+        
+        .card-body-asylum {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(45, 45, 45, 0.9);
+        }
+        
+        .card-body-asylum:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(143, 151, 121, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(107, 142, 156, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card-title-asylum {
+            color: var(--asylum-green);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Old Standard TT', serif;
+            position: relative;
+            padding-bottom: 10px;
+            z-index: 1;
+        }
+        
+        .card-title-asylum:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--asylum-green);
+        }
+        
+        /* Цитаты в стиле медицинских записей */
+        .medical-record {
+            background-color: rgba(45, 45, 45, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--asylum-white);
+            border-left: 8px solid var(--asylum-green);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+            font-family: 'PT Serif', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .medical-record:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(143, 151, 121, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(107, 142, 156, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .medical-record p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .medical-record:after {
+            content: '№6';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--asylum-green);
+            opacity: 0.3;
+            font-family: 'Old Standard TT', serif;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде решёток */
+        .grille-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .grille-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--asylum-green), var(--asylum-blue), var(--asylum-brown), var(--asylum-blue), var(--asylum-green), transparent);
+            z-index: 0;
+        }
+        
+        .grille-icon {
+            display: inline-block;
+            background-color: var(--asylum-bg);
+            padding: 0 30px;
+            color: var(--asylum-green);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Секция персонажей */
+        .character-card-asylum {
+            background-color: var(--asylum-card);
+            border: 1px solid rgba(143, 151, 121, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border-top: 3px solid var(--asylum-green);
+        }
+        
+        .character-card-asylum:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(107, 142, 156, 0.3);
+        }
+        
+        .character-image-asylum {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.1) brightness(0.85) grayscale(30%);
+            transition: all 0.5s;
+        }
+        
+        .character-card-asylum:hover .character-image-asylum {
+            filter: sepia(20%) contrast(1.2) brightness(0.9) grayscale(15%);
+        }
+        
+        .character-name-asylum {
+            color: var(--asylum-green);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Old Standard TT', serif;
+        }
+        
+        .character-role-asylum {
+            color: var(--asylum-blue);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-asylum {
+            background-color: rgba(45, 45, 45, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--asylum-green);
+            border-bottom: 2px solid var(--asylum-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analysis-section-asylum:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(143, 151, 121, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(107, 142, 156, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .analysis-title-asylum {
+            color: var(--asylum-green);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            z-index: 1;
+        }
+        
+        .analysis-title-asylum:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--asylum-green);
+        }
+        
+        /* Таймлайн */
+        .asylum-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .asylum-timeline:before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--asylum-green), var(--asylum-blue), var(--asylum-brown), var(--asylum-blue), var(--asylum-green));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+        
+        .timeline-event-asylum {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-asylum:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-asylum:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-asylum {
+            padding: 20px;
+            background-color: rgba(45, 45, 45, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--asylum-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .timeline-event-asylum:nth-child(odd) .timeline-content-asylum {
+            border-left: none;
+            border-right: 4px solid var(--asylum-green);
+        }
+        
+        .timeline-content-asylum:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(143, 151, 121, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-asylum:after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: var(--asylum-bg);
+            border: 3px solid var(--asylum-green);
+            border-radius: 50%;
+            top: 20px;
+            right: -8px;
+            z-index: 1;
+        }
+        
+        .timeline-event-asylum:nth-child(even):after {
+            left: -8px;
+        }
+        
+        .event-title-asylum {
+            color: var(--asylum-green);
+            margin-bottom: 10px;
+            font-family: 'Old Standard TT', serif;
+        }
+        
+        /* Эффект мерцания лампы */
+        .flicker {
+            animation: lampFlicker 4s infinite alternate;
+        }
+        
+        @keyframes lampFlicker {
+            0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 5px rgba(143, 151, 121, 0.5)); }
+            50% { opacity: 0.7; filter: drop-shadow(0 0 10px rgba(212, 180, 131, 0.7)); }
+        }
+        
+        /* Кнопки в стиле больничных дверей */
+        .btn-asylum {
+            background-color: transparent;
+            color: var(--asylum-green);
+            border: 2px solid var(--asylum-green);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Old Standard TT', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-asylum:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(143, 151, 121, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-asylum:hover {
+            color: var(--asylum-white);
+            box-shadow: 0 0 15px rgba(143, 151, 121, 0.5);
+        }
+        
+        .btn-asylum:hover:before {
+            left: 100%;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #0d0d0d;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--asylum-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--asylum-green), var(--asylum-blue), var(--asylum-brown), var(--asylum-blue), var(--asylum-green));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--asylum-green);
+            font-weight: 600;
+        }
+        
+        /* Секция тем */
+        .themes-section {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(26, 26, 26, 0.9));
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(143, 151, 121, 0.3);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .theme-item {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .theme-icon {
+            font-size: 2.5rem;
+            color: var(--asylum-green);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .theme-name {
+            color: var(--asylum-blue);
+            font-family: 'Old Standard TT', serif;
+            margin-bottom: 10px;
+        }
+        
+        /* Декоративные элементы решёток */
+        .grille-small {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: 
+                linear-gradient(90deg, var(--asylum-gray) 2px, transparent 2px),
+                linear-gradient(0deg, var(--asylum-gray) 2px, transparent 2px);
+            background-size: 5px 5px;
+            margin: 0 5px;
+            position: relative;
+        }
+        
+        .grille-small:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--asylum-green);
+            border-radius: 1px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .asylum-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-asylum {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-asylum:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-asylum:after {
+                left: 21px;
+            }
+            
+            .timeline-event-asylum:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .asylum-border {
+                display: none;
+            }
+            
+            .drip {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты решёток и капель -->
+    <div class="grille-overlay"></div>
+    <div class="grille-shadow"></div>
+    
+    <div class="asylum-border asylum-border-top"></div>
+    <div class="asylum-border asylum-border-bottom"></div>
+    <div class="asylum-border asylum-border-left"></div>
+    <div class="asylum-border asylum-border-right"></div>
+    
+    <div class="drip drip-1"></div>
+    <div class="drip drip-2"></div>
+    <div class="drip drip-3"></div>
+    <div class="drip drip-4"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-hospital me-2"></i>Палата №6
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-book-medical me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#themes"><i class="fas fa-brain me-1"></i>Темы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Сюжет</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="grille-hero"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title">Палата №6</h1>
+                    <p class="hero-subtitle">Глубокий психологический анализ человеческого безумия и абсурдности существования в провинциальной России</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Антон Павлович Чехов | <i class="fas fa-calendar me-2"></i>1892 год | <i class="fas fa-map-marker-alt me-2"></i>Провинциальная Россия</p>
+                    <a href="#about" class="btn btn-asylum"><i class="fas fa-arrow-down me-2"></i>Войти в палату</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О повести</h2>
+                    <p class="lead">«Палата №6» — повесть Антона Павловича Чехова, написанная в 1892 году и ставшая одним из самых значительных произведений русской литературы.</p>
+                    <p>Действие происходит в провинциальной городской больнице, в палате №6 для душевнобольных. Главный герой — доктор Андрей Ефимович Рагин, интеллигентный и образованный человек, который постепенно разочаровывается в своей работе и жизни.</p>
+                    <p>Через философские беседы с одним из пациентов, Иваном Дмитриевичем Громовым, Рагин начинает сомневаться в границах между здравомыслием и безумием, что приводит к трагическим последствиям.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="asylum-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=849a87907147dad9d19f3882e74a1c81b9f0e412-4302648-images-thumbs&n=13" alt="Больничный коридор">
+                        <div class="card-body-asylum">
+                            <h4 class="card-title-asylum">Больница как микрокосм общества</h4>
+                            <p>Палата №6 становится метафорой всей России конца XIX века — места, где здоровые считают больными, а разумные объявляются безумными.</p>
+                            <p>Чехов мастерски показывает, как система подавляет индивидуальность, а институции превращаются в инструменты насилия над человеческой душой.</p>
+                            <div class="mt-3">
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="medical-record">
+                        <p>"Если вы не хотите, чтобы люди были несчастны, то самое лучшее — это не родить их на свет. Но коли вы уже родили их, то... надо воспитывать их, то есть делать из них людей, а не идиотов."</p>
+                        <p class="text-end mt-3"><em>— Иван Дмитрич Громов</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="grille-divider">
+            <div class="grille-icon">
+                <i class="fas fa-door-closed"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Темы произведения -->
+    <section id="themes" class="themes-section">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые темы повести</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="theme-item">
+                        <div class="theme-icon flicker">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="theme-name">Безумие и разум</h4>
+                        <p>Размывание границ между здравомыслием и безумием. Кто действительно сумасшедший: пациенты палаты №6 или общество, которое их содержит?</p>
+                        <div class="mt-3">
+                            <span class="grille-small"></span>
+                            <span class="grille-small"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="theme-item">
+                        <div class="theme-icon flicker">
+                            <i class="fas fa-handcuffs"></i>
+                        </div>
+                        <h4 class="theme-name">Несвобода</h4>
+                        <p>Тема физического и духовного заточения. Палата №6 — тюрьма не только для пациентов, но и для доктора Рагина, запертого в своей апатии.</p>
+                        <div class="mt-3">
+                            <span class="grille-small"></span>
+                            <span class="grille-small"></span>
+                            <span class="grille-small"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="theme-item">
+                        <div class="theme-icon flicker">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4 class="theme-name">Равнодушие</h4>
+                        <p>Трагедия интеллигента, который предпочитает философские размышления реальной помощи людям. Бездействие как форма соучастия.</p>
+                        <div class="mt-3">
+                            <span class="grille-small"></span>
+                            <span class="grille-small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-asylum">
+                        <img src="https://avatars.mds.yandex.net/i?id=66cc00bbc104a50294b96a3e5e01c8795bd8c1f6-7465150-images-thumbs&n=13" class="character-image-asylum" alt="Андрей Ефимович Рагин">
+                        <div class="card-body-asylum">
+                            <h4 class="character-name-asylum">Андрей Ефимович Рагин</h4>
+                            <p class="character-role-asylum">Главный врач больницы</p>
+                            <p>Интеллигентный, образованный, но апатичный человек. Разочаровавшись в медицине, он находит утешение в философских беседах с пациентом Громовым, что в итоге приводит к трагедии.</p>
+                            <div class="mt-2">
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-asylum">
+                        <img src="https://avatars.mds.yandex.net/i?id=7d18691172803370314cc77d5d11072dc114c5c0-10452512-images-thumbs&n=13" class="character-image-asylum" alt="Иван Дмитрич Громов">
+                        <div class="card-body-asylum">
+                            <h4 class="character-name-asylum">Иван Дмитрич Громов</h4>
+                            <p class="character-role-asylum">Пациент палаты №6</p>
+                            <p>Бывший судебный пристав, страдающий манией преследования. Несмотря на диагноз, он сохраняет ясность мышления и становится философским оппонентом Рагина.</p>
+                            <div class="mt-2">
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-asylum">
+                        <img src="https://avatars.mds.yandex.net/i?id=4cbfa4fe0d2005324f432304a521802351e827a9-9855122-images-thumbs&n=13" class="character-image-asylum" alt="Евгений Фёдорович Хоботов">
+                        <div class="card-body-asylum">
+                            <h4 class="character-name-asylum">Евгений Фёдорович Хоботов</h4>
+                            <p class="character-role-asylum">Молодой врач</p>
+                            <p>Приезжий врач, который постепенно занимает место Рагина. Представляет новое поколение медиков — прагматичных, но лишённых духовности.</p>
+                            <div class="mt-2">
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-asylum">
+                        <img src="https://avatars.mds.yandex.net/i?id=3c2e483384f239eded9c8074701c583a22111ca4-4567270-images-thumbs&n=13" class="character-image-asylum" alt="Сергей Сергеевич">
+                        <div class="card-body-asylum">
+                            <h4 class="character-name-asylum">Сергей Сергеевич</h4>
+                            <p class="character-role-asylum">Фельдшер</p>
+                            <p>Жестокий и грубый фельдшер, который фактически управляет больницей. Символизирует тупую, бездушную бюрократию.</p>
+                            <div class="mt-2">
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-asylum">
+                        <img src="https://avatars.mds.yandex.net/i?id=d66126e6a47fff9bdde8c4311408c32e8afb482b-13089762-images-thumbs&n=13" class="character-image-asylum" alt="Михаил Аверьяныч">
+                        <div class="card-body-asylum">
+                            <h4 class="character-name-asylum">Михаил Аверьяныч</h4>
+                            <p class="character-role-asylum">Почтмейстер, друг Рагина</p>
+                            <p>Единственный друг Рагина, с которым тот проводит время. Их общение поверхностно и не приносит Рагину удовлетворения.</p>
+                            <div class="mt-2">
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-asylum">
+                        <img src="https://avatars.mds.yandex.net/i?id=b086101fc1bbfcaecd8ec0a365353db4ede60ac3-3911063-images-thumbs&n=13" class="character-image-asylum" alt="Другие пациенты">
+                        <div class="card-body-asylum">
+                            <h4 class="character-name-asylum">Другие пациенты</h4>
+                            <p class="character-role-asylum">Обитатели палаты №6</p>
+                            <p>Моисеичка, еврей-торговец; мужик с тупым выражением лица; бывший сортировочный чиновник. Каждый представляет определённый тип человеческого страдания.</p>
+                            <div class="mt-2">
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                                <span class="grille-small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="grille-divider">
+            <div class="grille-icon">
+                <i class="fas fa-file-medical"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сюжет -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Развитие сюжета</h2>
+            <div class="asylum-timeline">
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Описание больницы</h4>
+                        <p>Чехов подробно описывает провинциальную больницу: антисанитарию, равнодушие персонала, ужасные условия содержания пациентов.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Доктор Рагин</h4>
+                        <p>Знакомство с главным героем — доктором Андреем Ефимовичем Рагиным. Образованный, но апатичный человек, который давно махнул рукой на свою работу.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Палата №6</h4>
+                        <p>Описание палаты для душевнобольных и её обитателей. Особое внимание уделено Ивану Дмитричу Громову — самому интересному пациенту.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Философские беседы</h4>
+                        <p>Рагин начинает регулярно посещать палату №6 для бесед с Громовым. Их диалоги затрагивают вопросы смысла жизни, страдания, свободы.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Подозрения коллег</h4>
+                        <p>Коллеги Рагина начинают замечать его странное поведение и частые посещения палаты для душевнобольных.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Заговор</h4>
+                        <p>Фельдшер Сергей Сергеевич и молодой врач Хоботов решают, что Рагин сам сошёл с ума, и начинают готовить его отстранение.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Путешествие</h4>
+                        <p>Рагин и его друг почтмейстер Михаил Аверьяныч отправляются в путешествие, но оно не приносит Рагину ожидаемого облегчения.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Возвращение</h4>
+                        <p>Вернувшись, Рагин обнаруживает, что его место уже занято Хоботовым. Его постепенно отстраняют от дел.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Принудительное лечение</h4>
+                        <p>Под предлогом лечения Рагина помещают в палату №6 как пациента. Он оказывается по ту сторону решётки.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Прозрение</h4>
+                        <p>Осознав ужас своего положения, Рагин пытается вырваться, но его избивает фельдшер Никита.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Смерть</h4>
+                        <p>После инсульта Рагин умирает в палате №6. Его смерть проходит почти незамеченной.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-asylum">
+                    <div class="timeline-content-asylum">
+                        <h4 class="event-title-asylum">Эпилог</h4>
+                        <p>Жизнь в больнице продолжается как ни в чём не бывало. Громов по-прежнему находится в палате №6.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-asylum">
+        <div class="container">
+            <h2 class="analysis-title-asylum">Философский и социальный анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="asylum-card mb-4">
+                        <div class="card-body-asylum">
+                            <h4 class="card-title-asylum">Критика интеллигенции</h4>
+                            <p>Рагин представляет тип русской интеллигенции, которая предпочитает абстрактные философствования реальной работе. Его трагедия — в бездействии, в неспособности изменить окружающую действительность.</p>
+                            <p>Чехов показывает, как красивые идеи о добре, справедливости и смысле жизни становятся оправданием для равнодушия и социальной пассивности.</p>
+                            <p>Философия стоицизма, которую проповедует Рагин, оказывается беспомощной перед лицом реального зла и несправедливости.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="asylum-card mb-4">
+                        <div class="card-body-asylum">
+                            <h4 class="card-title-asylum">Общество как больница</h4>
+                            <p>Палата №6 — это метафора всего российского общества конца XIX века. Больница управляется жестокими и некомпетентными людьми, пациенты страдают, а те, кто мог бы помочь, предпочитают не вмешиваться.</p>
+                            <p>Чехов показывает, как система калечит всех: и пациентов, и врачей. Рагин, начинавший как идеалист, постепенно превращается в такого же бездушного бюрократа, как и его подчинённые.</p>
+                            <p>Повесть становится приговором всему общественному устройству, основанному на лицемерии, равнодушии и насилии.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="medical-record">
+                        <p>"Когда человек проводит всю свою жизнь в четырех стенах и видит только глупых, скучных людей, которые пьют, едят, играют в карты, то как он может быть иным, как не странным?"</p>
+                        <p class="text-end mt-3"><em>— Андрей Ефимович Рагин</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 flicker" style="font-size: 3rem; color: var(--asylum-green);">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4>Диалог как суд</h4>
+                        <p>Беседы Рагина и Громова — это философский диалог, в котором сталкиваются две правды: стоицизм Рагина и протест Громова.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 flicker" style="font-size: 3rem; color: var(--asylum-green);">
+                            <i class="fas fa-clinic-medical"></i>
+                        </div>
+                        <h4>Медицинская тема</h4>
+                        <p>Критика состояния медицины в России. Больница вместо лечения калечит пациентов, а врачи вместо помощи занимаются бумажной работой.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 flicker" style="font-size: 3rem; color: var(--asylum-green);">
+                            <i class="fas fa-dungeon"></i>
+                        </div>
+                        <h4>Тюремная метафора</h4>
+                        <p>Палата №6 — это тюрьма, а вся Россия — огромная тюрьма, где свобода мысли считается болезнью, требующей лечения.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Палата №6" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Антон Чехов «Палата №6» (1892)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-asylum"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.asylum-card, .character-card-asylum, .timeline-event-asylum, .theme-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект капель
+            const drips = document.querySelectorAll('.drip');
+            drips.forEach(drip => {
+                drip.style.left = `${Math.random() * 100}%`;
+                drip.style.animationDelay = `${Math.random() * 8}s`;
+            });
+            
+            // Эффект мерцания лампы
+            const flickerElements = document.querySelectorAll('.flicker');
+            flickerElements.forEach(el => {
+                setInterval(() => {
+                    el.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 500);
+            });
+            
+            // Случайный звук капель (визуальный эффект)
+            setInterval(() => {
+                const randomDrip = drips[Math.floor(Math.random() * drips.length)];
+                randomDrip.style.animation = 'none';
+                setTimeout(() => {
+                    randomDrip.style.animation = `dripFall 8s infinite linear`;
+                }, 10);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

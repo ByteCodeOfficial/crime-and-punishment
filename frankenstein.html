@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Франкенштейн - Мэри Шелли</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --frankenstein-bg: #0a0f1a;
+            --frankenstein-card: #1a2535;
+            --electric-green: #39ff14;
+            --electric-blue: #00ffff;
+            --electric-purple: #bf00ff;
+            --gothic-gold: #d4af37;
+            --lab-coat: #f0f0f0;
+            --monster-flesh: #8a9a5b;
+            --storm-gray: #2c3539;
+            --blood-dark: #8b0000;
+            --lightning-yellow: #fff700;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background-color: var(--frankenstein-bg);
+            color: var(--lab-coat);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(57, 255, 20, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 85% 75%, rgba(0, 255, 255, 0.04) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 15c-5 0-10 2-15 5-5-3-10-5-15-5-8 0-15 7-15 15 0 8 7 15 15 15 5 0 10-2 15-5 5 3 10 5 15 5 8 0 15-7 15-15 0-8-7-15-15-15z' fill='none' stroke='%2339ff14' stroke-width='1' stroke-opacity='0.1'/%3E%3Cpath d='M15 50c0-5 2-10 5-15-3-5-5-10-5-15-7-8-7-15-15-15-8 0-15 7-15 15 0 8 7 15 15 15 5 0 10-2 15-5-3 5-5 10-5 15z' fill='none' stroke='%2300ffff' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект молний */
+        .lightning {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: 
+                linear-gradient(45deg, transparent 30%, var(--electric-green) 50%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, var(--electric-blue) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: lightningFlash 15s infinite;
+            filter: blur(1px);
+        }
+        
+        @keyframes lightningFlash {
+            0%, 95%, 100% { opacity: 0; }
+            96%, 97%, 98% { opacity: 0.1; }
+            96.5%, 97.5% { opacity: 0.2; }
+        }
+        
+        /* Эффект электрических разрядов по краям */
+        .electric-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            background: linear-gradient(90deg, var(--electric-green), var(--electric-blue), var(--electric-purple), var(--electric-green));
+            background-size: 200% 200%;
+            animation: electricFlow 3s linear infinite;
+        }
+        
+        @keyframes electricFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .electric-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        .electric-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            box-shadow: 0 0 10px var(--electric-blue);
+        }
+        
+        .electric-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 5px;
+            box-shadow: 0 0 10px var(--electric-purple);
+        }
+        
+        .electric-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 5px;
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        /* Эффект искр */
+        .spark {
+            position: fixed;
+            width: 3px;
+            height: 15px;
+            background: linear-gradient(to bottom, var(--electric-green), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            animation: sparkFall 5s infinite linear;
+        }
+        
+        .spark-1 {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .spark-2 {
+            left: 30%;
+            animation-delay: 1s;
+        }
+        
+        .spark-3 {
+            left: 50%;
+            animation-delay: 2s;
+        }
+        
+        .spark-4 {
+            left: 70%;
+            animation-delay: 3s;
+        }
+        
+        .spark-5 {
+            left: 90%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes sparkFall {
+            0% { top: -20px; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'MedievalSharp', cursive;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 1px;
+            color: var(--lab-coat);
+            text-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        .navbar {
+            background-color: rgba(10, 15, 26, 0.95) !important;
+            border-bottom: 1px solid var(--electric-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .navbar-brand {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 1.8rem;
+            color: var(--electric-green) !important;
+            text-shadow: 0 0 10px var(--electric-green);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--electric-green), var(--electric-blue), transparent);
+            box-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'MedievalSharp', cursive;
+        }
+        
+        .nav-link:hover {
+            color: var(--electric-green) !important;
+            text-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-green);
+            transition: width 0.3s;
+            box-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(10, 15, 26, 0.9), rgba(10, 15, 26, 0.8)),
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--electric-green);
+        }
+        
+        /* Эффект грозы в герое */
+        .storm-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 40%, rgba(57, 255, 20, 0.05) 50%, transparent 60%),
+                linear-gradient(-45deg, transparent 40%, rgba(0, 255, 255, 0.05) 50%, transparent 60%);
+            animation: stormMove 20s infinite linear;
+            pointer-events: none;
+        }
+        
+        @keyframes stormMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--lab-coat);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 20px var(--electric-green),
+                0 0 30px var(--electric-blue);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--electric-green), var(--electric-blue), var(--electric-purple), var(--electric-green), transparent);
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле лабораторных записей */
+        .lab-card {
+            background-color: var(--frankenstein-card);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--electric-green);
+        }
+        
+        .lab-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(57, 255, 20, 0.3),
+                0 0 0 1px var(--electric-green),
+                inset 0 0 20px rgba(57, 255, 20, 0.1);
+            border-left: 5px solid var(--electric-blue);
+        }
+        
+        .lab-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--electric-green), var(--electric-blue), var(--electric-purple), var(--electric-green));
+            z-index: 2;
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        .lab-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.2) brightness(0.8) hue-rotate(10deg);
+            transition: all 0.5s;
+        }
+        
+        .lab-card:hover img {
+            filter: sepia(20%) contrast(1.3) brightness(0.9) hue-rotate(5deg);
+        }
+        
+        .card-body-lab {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(26, 37, 53, 0.9);
+        }
+        
+        .card-body-lab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card-title-lab {
+            color: var(--electric-green);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'MedievalSharp', cursive;
+            position: relative;
+            padding-bottom: 10px;
+            z-index: 1;
+        }
+        
+        .card-title-lab:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--electric-green);
+            box-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        /* Цитаты в стиле лабораторного журнала */
+        .lab-journal {
+            background-color: rgba(26, 37, 53, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--lab-coat);
+            border-left: 8px solid var(--electric-green);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .lab-journal:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .lab-journal p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .lab-journal:after {
+            content: '⚡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--electric-green);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде молний */
+        .lightning-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .lightning-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--electric-green), var(--electric-blue), var(--electric-purple), var(--electric-green), transparent);
+            z-index: 0;
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        .lightning-icon {
+            display: inline-block;
+            background-color: var(--frankenstein-bg);
+            padding: 0 30px;
+            color: var(--electric-green);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        /* Секция персонажей */
+        .character-card-lab {
+            background-color: var(--frankenstein-card);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            border-top: 3px solid var(--electric-green);
+        }
+        
+        .character-card-lab:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(57, 255, 20, 0.3),
+                0 0 0 1px var(--electric-green),
+                inset 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+        
+        .character-image-lab {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(50%) contrast(1.1) brightness(0.8) hue-rotate(10deg);
+            transition: all 0.5s;
+        }
+        
+        .character-card-lab:hover .character-image-lab {
+            filter: sepia(30%) contrast(1.2) brightness(0.9) hue-rotate(5deg);
+        }
+        
+        .character-name-lab {
+            color: var(--electric-green);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'MedievalSharp', cursive;
+            text-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        .character-role-lab {
+            color: var(--electric-blue);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-lab {
+            background-color: rgba(26, 37, 53, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--electric-green);
+            border-bottom: 2px solid var(--electric-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analysis-section-lab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(57, 255, 20, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .analysis-title-lab {
+            color: var(--electric-green);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            z-index: 1;
+        }
+        
+        .analysis-title-lab:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--electric-green);
+            box-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        /* Таймлайн создания монстра */
+        .lab-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .lab-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--electric-green), var(--electric-blue), var(--electric-purple), var(--electric-green));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        .timeline-event-lab {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-lab:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-lab:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-lab {
+            padding: 20px;
+            background-color: rgba(26, 37, 53, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--electric-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .timeline-event-lab:nth-child(odd) .timeline-content-lab {
+            border-left: none;
+            border-right: 4px solid var(--electric-green);
+        }
+        
+        .timeline-content-lab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(57, 255, 20, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-lab:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--frankenstein-bg);
+            border: 4px solid var(--electric-green);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px var(--electric-green);
+            z-index: 1;
+        }
+        
+        .timeline-event-lab:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-lab {
+            color: var(--electric-green);
+            margin-bottom: 10px;
+            font-family: 'MedievalSharp', cursive;
+            text-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        /* Эффект электрического свечения */
+        .electric-glow {
+            animation: electricPulse 3s infinite alternate;
+        }
+        
+        @keyframes electricPulse {
+            0%, 100% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 5px var(--electric-green));
+            }
+            50% { 
+                opacity: 1; 
+                filter: drop-shadow(0 0 15px var(--electric-blue)) 
+                        drop-shadow(0 0 25px var(--electric-purple));
+            }
+        }
+        
+        /* Кнопки в стиле лабораторных приборов */
+        .btn-lab {
+            background-color: transparent;
+            color: var(--electric-green);
+            border: 2px solid var(--electric-green);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'MedievalSharp', cursive;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-lab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-lab:hover {
+            color: var(--lab-coat);
+            box-shadow: 0 0 15px var(--electric-green),
+                        inset 0 0 10px rgba(57, 255, 20, 0.2);
+            text-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        .btn-lab:hover:before {
+            left: 100%;
+        }
+        
+        /* Футер с эффектом электричества */
+        footer {
+            background-color: #050a14;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--electric-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--electric-green), var(--electric-blue), var(--electric-purple), var(--electric-green));
+            box-shadow: 0 0 10px var(--electric-green);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--electric-green);
+            font-weight: 600;
+            text-shadow: 0 0 5px var(--electric-green);
+        }
+        
+        /* Секция научных принципов */
+        .science-section {
+            background: linear-gradient(135deg, rgba(26, 37, 53, 0.9), rgba(10, 15, 26, 0.9));
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+        
+        .science-item {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .science-icon {
+            font-size: 2.5rem;
+            color: var(--electric-green);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .science-name {
+            color: var(--electric-blue);
+            font-family: 'MedievalSharp', cursive;
+            margin-bottom: 10px;
+        }
+        
+        /* Болты как декоративные элементы */
+        .bolt {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, var(--electric-green) 30%, transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 3px;
+        }
+        
+        .bolt:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 8px;
+            height: 8px;
+            background: var(--electric-blue);
+            border-radius: 2px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .lab-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-lab {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-lab:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-lab:after {
+                left: 21px;
+            }
+            
+            .timeline-event-lab:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .electric-border {
+                display: none;
+            }
+            
+            .spark {
+                display: none;
+            }
+        }
+        
+        /* Эффект статических помех */
+        .static-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 80%, var(--electric-green) 1px, transparent 1px),
+                radial-gradient(circle at 40% 20%, var(--electric-blue) 1px, transparent 1px),
+                radial-gradient(circle at 60% 50%, var(--electric-purple) 1px, transparent 1px),
+                radial-gradient(circle at 80% 30%, var(--lightning-yellow) 1px, transparent 1px);
+            background-size: 200px 200px;
+            animation: staticMove 20s infinite linear;
+        }
+        
+        @keyframes staticMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты молний и электричества -->
+    <div class="lightning"></div>
+    <div class="static-overlay"></div>
+    
+    <div class="electric-border electric-top"></div>
+    <div class="electric-border electric-bottom"></div>
+    <div class="electric-border electric-left"></div>
+    <div class="electric-border electric-right"></div>
+    
+    <div class="spark spark-1"></div>
+    <div class="spark spark-2"></div>
+    <div class="spark spark-3"></div>
+    <div class="spark spark-4"></div>
+    <div class="spark spark-5"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bolt me-2"></i>Франкенштейн
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-skull me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#science"><i class="fas fa-flask me-1"></i>Наука</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="storm-overlay"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title">Франкенштейн, или Современный Прометей</h1>
+                    <p class="hero-subtitle">Готический роман о тщеславии науки, ответственности творца и трагедии отвергнутого существа</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Мэри Шелли | <i class="fas fa-calendar me-2"></i>1818 год | <i class="fas fa-map-marker-alt me-2"></i>Женева, Арктика</p>
+                    <a href="#about" class="btn btn-lab"><i class="fas fa-arrow-down me-2"></i>В лабораторию</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О романе</h2>
+                    <p class="lead">«Франкенштейн, или Современный Прометей» — готический роман Мэри Шелли, впервые опубликованный анонимно в 1818 году.</p>
+                    <p>История начинается с писем капитана Роберта Уолтона своей сестре. В Арктике он встречает Виктора Франкенштейна, который рассказывает свою трагическую историю. Виктор, молодой учёный, одержимый идеей победить смерть, создаёт живое существо из частей мёртвых тел.</p>
+                    <p>Однако, когда монстр оживает, Виктор в ужасе отвергает своё творение. Оставленный на произвол судьбы, монстр страдает от одиночества и отверженности, что в конечном итоге приводит к трагическим событиям.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="lab-card">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Готическая лаборатория">
+                        <div class="card-body-lab">
+                            <h4 class="card-title-lab">Наука как богохульство</h4>
+                            <p>Роман отражает страх перед неконтролируемым научным прогрессом эпохи Просвещения. Франкенштейн нарушает естественный порядок, присваивая себе божественную функцию — создание жизни.</p>
+                            <p>Электричество, недавно открытая сила природы, становится инструментом для оживления мёртвой материи, символизируя как могущество науки, так и её опасность.</p>
+                            <div class="mt-3">
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="lab-journal">
+                        <p>"Я видел, как бледный ученик нечестивых наук склонился над существом, которое он собрал. Я видел ужасного призрака человека, распростёртого, а затем, под действием какой-то мощной машины, показавшего признаки жизни и беспокойно зашевелившегося."</p>
+                        <p class="text-end mt-3"><em>— Капитан Роберт Уолтон</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="lightning-divider">
+            <div class="lightning-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Научные принципы -->
+    <section id="science" class="science-section">
+        <div class="container">
+            <h2 class="mb-5 text-center">Научные идеи романа</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="science-item">
+                        <div class="science-icon electric-glow">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 class="science-name">Гальванизм</h4>
+                        <p>Идея оживления мёртвой материи электричеством, основанная на экспериментах Луиджи Гальвани с лягушачьими лапками.</p>
+                        <div class="mt-3">
+                            <span class="bolt"></span>
+                            <span class="bolt"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="science-item">
+                        <div class="science-icon electric-glow">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h4 class="science-name">Анатомия</h4>
+                        <p>Использование частей тел из моргов и скотобоен для создания нового существа — предвосхищение трансплантологии.</p>
+                        <div class="mt-3">
+                            <span class="bolt"></span>
+                            <span class="bolt"></span>
+                            <span class="bolt"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="science-item">
+                        <div class="science-icon electric-glow">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h4 class="science-name">Витализм</h4>
+                        <p>Споры о природе жизни: является ли она особым принципом или результатом физико-химических процессов.</p>
+                        <div class="mt-3">
+                            <span class="bolt"></span>
+                            <span class="bolt"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-lab">
+                        <img src="https://avatars.mds.yandex.net/i?id=52f65e2e3793d5cb104463e53884c848c41161ec-10093836-images-thumbs&n=13" class="character-image-lab" alt="Виктор Франкенштейн">
+                        <div class="card-body-lab">
+                            <h4 class="character-name-lab">Виктор Франкенштейн</h4>
+                            <p class="character-role-lab">Молодой учёный, создатель монстра</p>
+                            <p>Одержимый идеей победы над смертью. После создания монстра охвачен ужасом и раскаянием. Его трагедия — неспособность принять ответственность за своё творение.</p>
+                            <div class="mt-2">
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-lab">
+                        <img src="https://avatars.mds.yandex.net/i?id=c641eb847316ce34392adfa5f33e2340e3dc1644-5220681-images-thumbs&n=13" class="character-image-lab" alt="Монстр Франкенштейна">
+                        <div class="card-body-lab">
+                            <h4 class="character-name-lab">Монстр Франкенштейна</h4>
+                            <p class="character-role-lab">Творение Виктора</p>
+                            <p>Существо, созданное из частей мёртвых тел. Первоначально доброе и любознательное, оно становится жестоким из-за отверженности обществом и своим создателем.</p>
+                            <div class="mt-2">
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-lab">
+                        <img src="https://avatars.mds.yandex.net/i?id=b3c8df8770ee4fbde8ed8d33f6ac91c1ce4fb9aa-5232252-images-thumbs&n=13" class="character-image-lab" alt="Элизабет Лавенца">
+                        <div class="card-body-lab">
+                            <h4 class="character-name-lab">Элизабет Лавенца</h4>
+                            <p class="character-role-lab">Приёмная сестра и невеста Виктора</p>
+                            <p>Олицетворение добродетели и невинности. Её трагическая судьба становится расплатой за амбиции Виктора.</p>
+                            <div class="mt-2">
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-lab">
+                        <img src="https://avatars.mds.yandex.net/i?id=f814a8850b8d4d182f0e41afd61f9b799e457652-4326244-images-thumbs&n=13" class="character-image-lab" alt="Генри Клерваль">
+                        <div class="card-body-lab">
+                            <h4 class="character-name-lab">Генри Клерваль</h4>
+                            <p class="character-role-lab">Друг Виктора</p>
+                            <p>Представляет гуманный и оптимистичный взгляд на науку. Его смерть символизирует разрушительные последствия одержимости Виктора.</p>
+                            <div class="mt-2">
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-lab">
+                        <img src="https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3392487/KMaq9uRddmPL75lszXpCA.jpg" class="character-image-lab" alt="Уильям Франкенштейн">
+                        <div class="card-body-lab">
+                            <h4 class="character-name-lab">Уильям Франкенштейн</h4>
+                            <p class="character-role-lab">Младший брат Виктора</p>
+                            <p>Первая жертва монстра. Его смерть становится точкой невозврата в конфликте между создателем и творением.</p>
+                            <div class="mt-2">
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-lab">
+                        <img src="https://avatars.mds.yandex.net/i?id=908575a438d014e3a9b41e94edaa23e117c05c7659b2d3ba-9699933-images-thumbs&n=13" class="character-image-lab" alt="Роберт Уолтон">
+                        <div class="card-body-lab">
+                            <h4 class="character-name-lab">Роберт Уолтон</h4>
+                            <p class="character-role-lab">Капитан исследовательского судна</p>
+                            <p>Слушатель и летописец истории Франкенштейна. Его собственные научные амбиции служат зеркалом для амбиций Виктора.</p>
+                            <div class="mt-2">
+                                <span class="bolt"></span>
+                                <span class="bolt"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="lightning-divider">
+            <div class="lightning-icon">
+                <i class="fas fa-skull"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн создания монстра -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология трагедии Франкенштейна</h2>
+            <div class="lab-timeline">
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Изучение алхимии</h4>
+                        <p>Юный Виктор Франкенштейн увлекается трудами алхимиков, мечтая раскрыть секреты жизни и смерти.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Смерть матери</h4>
+                        <p>Смерть матери от скарлатины становится толчком для Виктора к поискам способа победить смерть.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Университет в Ингольштадте</h4>
+                        <p>Виктор изучает современную науку, но его интересует только одна цель — создание жизни.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Создание монстра</h4>
+                        <p>После двух лет работы в уединённой лаборатории Виктор оживляет существо, собранное из частей трупов.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Ужас и бегство</h4>
+                        <p>Увидев оживлённое существо, Виктор впадает в ужас и бежит из лаборатории, оставив монстра на произвол судьбы.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Убийство Уильяма</h4>
+                        <p>Монстр убивает младшего брата Виктора, мстя за своё одиночество и отверженность.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Встреча на леднике</h4>
+                        <p>Монстр находит Виктора и рассказывает ему свою историю, требуя создать для него подругу.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Разрушение второй твари</h4>
+                        <p>Виктор начинает создавать подругу для монстра, но в ужасе уничтожает незаконченное существо.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Месть монстра</h4>
+                        <p>Монстр убивает невесту Виктора Элизабет, а затем и его друга Генри Клерваля.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Погоня в Арктике</h4>
+                        <p>Виктор преследует монстра до Арктики, где его находит капитан Уолтон.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Смерть Виктора</h4>
+                        <p>Исчерпав силы, Виктор умирает на корабле Уолтона, так и не уничтожив своё творение.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-lab">
+                    <div class="timeline-content-lab">
+                        <h4 class="event-title-lab">Исчезновение монстра</h4>
+                        <p>Монстр появляется на корабле, оплакивает смерть создателя и исчезает в арктической пустыне, чтобы умереть.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-lab">
+        <div class="container">
+            <h2 class="analysis-title-lab">Философский и научный анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="lab-card mb-4">
+                        <div class="card-body-lab">
+                            <h4 class="card-title-lab">Прометеев комплекс</h4>
+                            <p>Подзаголовок «Современный Прометей» отсылает к греческому мифу о титане, похитившем огонь у богов. Виктор Франкенштейн — современный Прометей, похищающий божественную тайну жизни.</p>
+                            <p>Однако, в отличие от мифологического Прометея, который принёс огонь людям, Франкенштейн действует из эгоистичных побуждений и не способен контролировать своё творение.</p>
+                            <p>Его наказание — не вечные муки, а моральные страдания и потеря всех близких, что соответствует романтическому представлению о трагедии гения.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="lab-card mb-4">
+                        <div class="card-body-lab">
+                            <h4 class="card-title-lab">Ответственность творца</h4>
+                            <p>Ключевая тема романа — ответственность учёного за свои открытия. Франкенштейн нарушает этический принцип: он создаёт жизнь, но отказывается заботиться о своём творении.</p>
+                            <p>Монстр, изначально добрый и любознательный, становится монстром именно из-за отверженности. Его преступления — следствие одиночества и отсутствия воспитания.</p>
+                            <p>Шелли задаёт вопрос: кто настоящий монстр — безобразное, но изначально доброе существо или красивый, но безответственный создатель?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="lab-journal">
+                        <p>"Я был добрым; несчастье сделало меня чудовищем. Сделай меня счастливым, и я снова стану добродетельным."</p>
+                        <p class="text-end mt-3"><em>— Монстр Франкенштейна</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 electric-glow" style="font-size: 3rem; color: var(--electric-green);">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <h4>Отверженность и одиночество</h4>
+                        <p>Тема социального отвержения как источника зла. Монстр становится жестоким из-за неприятия обществом.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 electric-glow" style="font-size: 3rem; color: var(--electric-green);">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4>Критика науки</h4>
+                        <p>Предупреждение об опасности неконтролируемого научного прогресса без этических ограничений.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 electric-glow" style="font-size: 3rem; color: var(--electric-green);">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4>Феминистские мотивы</h4>
+                        <p>Тема мужского присвоения женской репродуктивной функции. Создание жизни без участия женщины.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Франкенштейн, или Современный Прометей" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Мэри Шелли «Франкенштейн» (1818)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-lab"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.lab-card, .character-card-lab, .timeline-event-lab, .science-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект случайных молний
+            function triggerLightning() {
+                const lightning = document.querySelector('.lightning');
+                lightning.style.animation = 'none';
+                setTimeout(() => {
+                    lightning.style.animation = 'lightningFlash 15s infinite';
+                }, 10);
+            }
+            
+            // Случайные молнии каждые 10-30 секунд
+            setInterval(triggerLightning, Math.random() * 20000 + 10000);
+            
+            // Эффект искр
+            const sparks = document.querySelectorAll('.spark');
+            sparks.forEach(spark => {
+                spark.style.left = `${Math.random() * 100}%`;
+                spark.style.animationDelay = `${Math.random() * 5}s`;
+            });
+            
+            // Эффект электрического свечения для иконок
+            const glowElements = document.querySelectorAll('.electric-glow');
+            glowElements.forEach(el => {
+                setInterval(() => {
+                    el.style.filter = `drop-shadow(0 0 ${5 + Math.random() * 10}px var(--electric-green))
+                                     drop-shadow(0 0 ${10 + Math.random() * 15}px var(--electric-blue))`;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

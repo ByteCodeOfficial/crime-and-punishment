@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парфюмер. История одного убийцы - Патрик Зюскинд</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --perfume-bg: #0c0c1a;
+            --perfume-card: #1a1a2e;
+            --perfume-purple: #6a0dad;
+            --perfume-lavender: #967bb6;
+            --perfume-gold: #d4af37;
+            --perfume-silver: #c0c0c0;
+            --perfume-mystic: #4b0082;
+            --perfume-cloud: #e6e6fa;
+            --perfume-rose: #c08081;
+            --perfume-jasmine: #f8f8e1;
+            --perfume-musk: #8b7355;
+        }
+        
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background-color: var(--perfume-bg);
+            color: var(--perfume-silver);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(106, 13, 173, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(150, 123, 182, 0.08) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 15c5 0 10 2 15 5 5-3 10-5 15-5 8 0 15 7 15 15 0 8-7 15-15 15-5 0-10-2-15-5-5 3-10 5-15 5-8 0-15-7-15-15 0-8 7-15 15-15z' fill='%236a0dad' fill-opacity='0.03'/%3E%3Cpath d='M30 45c3 0 6 1 9 3 3-2 6-3 9-3 5 0 9 4 9 9 0 5-4 9-9 9-3 0-6-1-9-3-3 2-6 3-9 3-5 0-9-4-9-9 0-5 4-9 9-9z' fill='%23967bb6' fill-opacity='0.03'/%3E%3Cpath d='M90 75c2 0 4 1 6 2 2-1 4-2 6-2 3 0 6 3 6 6 0 3-3 6-6 6-2 0-4-1-6-2-2 1-4 2-6 2-3 0-6-3-6-6 0-3 3-6 6-6z' fill='%234b0082' fill-opacity='0.03'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект облаков-духов */
+        .perfume-cloud {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+            filter: blur(40px);
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--perfume-cloud) 0%, transparent 70%);
+            animation: float 20s infinite linear;
+        }
+        
+        .cloud-1 {
+            top: 10%;
+            left: 5%;
+            width: 300px;
+            height: 150px;
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        
+        .cloud-2 {
+            top: 60%;
+            right: 10%;
+            width: 250px;
+            height: 120px;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+        
+        .cloud-3 {
+            bottom: 20%;
+            left: 15%;
+            width: 200px;
+            height: 100px;
+            animation-duration: 35s;
+            animation-delay: 10s;
+        }
+        
+        .cloud-4 {
+            top: 30%;
+            right: 30%;
+            width: 180px;
+            height: 90px;
+            animation-duration: 40s;
+            animation-delay: 15s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(0) translateX(20px); }
+            75% { transform: translateY(20px) translateX(10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+        
+        /* Эффект волн аромата */
+        .scent-wave {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+        }
+        
+        .scent-wave:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--perfume-lavender) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--perfume-rose) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, var(--perfume-jasmine) 0%, transparent 50%);
+            filter: blur(60px);
+        }
+        
+        /* Бордюры в стиле парфюмерных флаконов */
+        .page-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .page-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--perfume-mystic), var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), var(--perfume-mystic));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+        }
+        
+        .page-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--perfume-mystic), var(--perfume-gold), var(--perfume-lavender), var(--perfume-purple), var(--perfume-mystic));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+        }
+        
+        .page-border-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--perfume-mystic), var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), var(--perfume-mystic));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+        }
+        
+        .page-border-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--perfume-mystic), var(--perfume-gold), var(--perfume-lavender), var(--perfume-purple), var(--perfume-mystic));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Marcellus SC', serif;
+            font-weight: 400;
+            position: relative;
+            letter-spacing: 1px;
+            color: var(--perfume-gold);
+        }
+        
+        .navbar {
+            background-color: rgba(12, 12, 26, 0.95) !important;
+            border-bottom: 1px solid var(--perfume-purple);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.5rem;
+            color: var(--perfume-lavender) !important;
+            text-shadow: 0 0 10px rgba(150, 123, 182, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--perfume-purple), var(--perfume-gold), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--perfume-lavender) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--perfume-purple);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(12, 12, 26, 0.9), rgba(12, 12, 26, 0.85)),
+                url('https://images.unsplash.com/photo-1543853121-6f7bd7cd6d6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--perfume-purple);
+        }
+        
+        /* Эффект парящих духов */
+        .floating-perfume {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .floating-perfume:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), transparent);
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.7);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--perfume-cloud);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(106, 13, 173, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле парфюмерных флаконов */
+        .perfume-card {
+            background-color: var(--perfume-card);
+            border: 1px solid rgba(106, 13, 173, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--perfume-purple);
+        }
+        
+        .perfume-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(106, 13, 173, 0.4),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            border-left: 5px solid var(--perfume-lavender);
+        }
+        
+        .perfume-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--perfume-mystic), var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), var(--perfume-purple));
+            z-index: 2;
+        }
+        
+        .perfume-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(30%) contrast(1.2) brightness(0.9);
+            transition: all 0.5s;
+        }
+        
+        .perfume-card:hover img {
+            filter: sepia(10%) contrast(1.3) brightness(1);
+        }
+        
+        .card-body-perfume {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(26, 26, 46, 0.9);
+        }
+        
+        .card-title-perfume {
+            color: var(--perfume-lavender);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Marcellus SC', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title-perfume:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--perfume-purple);
+        }
+        
+        /* Цитаты в стиле парфюмерных нот */
+        .quote-perfume {
+            background-color: rgba(26, 26, 46, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--perfume-cloud);
+            border-left: 8px solid var(--perfume-purple);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote-perfume:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(106, 13, 173, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(150, 123, 182, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .quote-perfume p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-perfume:after {
+            content: '♡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--perfume-purple);
+            opacity: 0.3;
+            font-family: serif;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде флаконов духов */
+        .perfume-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .perfume-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), var(--perfume-lavender), var(--perfume-purple), transparent);
+            z-index: 0;
+        }
+        
+        .perfume-icon {
+            display: inline-block;
+            background-color: var(--perfume-bg);
+            padding: 0 30px;
+            color: var(--perfume-gold);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Секция персонажей */
+        .character-card-perfume {
+            background-color: var(--perfume-card);
+            border: 1px solid rgba(106, 13, 173, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid var(--perfume-purple);
+        }
+        
+        .character-card-perfume:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(106, 13, 173, 0.3),
+                0 0 0 1px rgba(150, 123, 182, 0.2);
+        }
+        
+        .character-image-perfume {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.1) brightness(0.85);
+            transition: all 0.5s;
+        }
+        
+        .character-card-perfume:hover .character-image-perfume {
+            filter: sepia(20%) contrast(1.2) brightness(0.95);
+        }
+        
+        .character-name-perfume {
+            color: var(--perfume-lavender);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Marcellus SC', serif;
+        }
+        
+        .character-role-perfume {
+            color: var(--perfume-gold);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-perfume {
+            background-color: rgba(26, 26, 46, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--perfume-purple);
+            border-bottom: 2px solid var(--perfume-purple);
+            position: relative;
+        }
+        
+        .analysis-title-perfume {
+            color: var(--perfume-lavender);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .analysis-title-perfume:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--perfume-purple);
+        }
+        
+        /* Таймлайн создания аромата */
+        .perfume-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .perfume-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--perfume-mystic), var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), var(--perfume-lavender), var(--perfume-purple), var(--perfume-mystic));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-event-perfume {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-perfume:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-perfume:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-perfume {
+            padding: 20px;
+            background-color: rgba(26, 26, 46, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--perfume-purple);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-event-perfume:nth-child(odd) .timeline-content-perfume {
+            border-left: none;
+            border-right: 4px solid var(--perfume-purple);
+        }
+        
+        .timeline-content-perfume:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(106, 13, 173, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-perfume:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--perfume-bg);
+            border: 4px solid var(--perfume-purple);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px rgba(150, 123, 182, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-event-perfume:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-perfume {
+            color: var(--perfume-lavender);
+            margin-bottom: 10px;
+            font-family: 'Marcellus SC', serif;
+        }
+        
+        /* Эффект мерцания духов */
+        .perfume-flicker {
+            animation: perfumeFlicker 3s infinite alternate;
+        }
+        
+        @keyframes perfumeFlicker {
+            0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 5px rgba(106, 13, 173, 0.5)); }
+            50% { opacity: 0.7; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.7)); }
+        }
+        
+        /* Кнопки в стиле духов */
+        .btn-perfume {
+            background-color: transparent;
+            color: var(--perfume-lavender);
+            border: 2px solid var(--perfume-purple);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Marcellus SC', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-perfume:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(106, 13, 173, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-perfume:hover {
+            color: var(--perfume-cloud);
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+        }
+        
+        .btn-perfume:hover:before {
+            left: 100%;
+        }
+        
+        /* Флаконы для нот аромата */
+        .note-bottle {
+            display: inline-block;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--perfume-purple), var(--perfume-lavender));
+            border-radius: 5px 5px 15px 15px;
+            position: relative;
+            margin: 0 5px;
+        }
+        
+        .note-bottle:before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 5px;
+            width: 20px;
+            height: 5px;
+            background: var(--perfume-gold);
+            border-radius: 2px;
+        }
+        
+        /* Футер с эффектом аромата */
+        footer {
+            background-color: #080814;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--perfume-purple);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--perfume-mystic), var(--perfume-purple), var(--perfume-lavender), var(--perfume-gold), var(--perfume-mystic));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--perfume-lavender);
+            font-weight: 600;
+        }
+        
+        /* Секция ароматических нот */
+        .notes-section {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(12, 12, 26, 0.9));
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(106, 13, 173, 0.3);
+        }
+        
+        .note-item {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .note-icon {
+            font-size: 2.5rem;
+            color: var(--perfume-gold);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .note-name {
+            color: var(--perfume-lavender);
+            font-family: 'Marcellus SC', serif;
+            margin-bottom: 10px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .perfume-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-perfume {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-perfume:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-perfume:after {
+                left: 21px;
+            }
+            
+            .timeline-event-perfume:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .page-border {
+                display: none;
+            }
+            
+            .perfume-cloud {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты облаков-духов -->
+    <div class="perfume-cloud cloud-1"></div>
+    <div class="perfume-cloud cloud-2"></div>
+    <div class="perfume-cloud cloud-3"></div>
+    <div class="perfume-cloud cloud-4"></div>
+    
+    <div class="scent-wave"></div>
+    
+    <!-- Границы страницы -->
+    <div class="page-border page-border-top"></div>
+    <div class="page-border page-border-bottom"></div>
+    <div class="page-border page-border-left"></div>
+    <div class="page-border page-border-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-wind me-2"></i>Парфюмер
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-spray-can me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#notes"><i class="fas fa-leaf me-1"></i>Ноты аромата</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title floating-perfume">Парфюмер. История одного убийцы</h1>
+                    <p class="hero-subtitle">Роман об одержимости гения, создавшего идеальный аромат ценой человеческих жизней</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Патрик Зюскинд | <i class="fas fa-calendar me-2"></i>1985 год | <i class="fas fa-map-marker-alt me-2"></i>Франция, XVIII век</p>
+                    <a href="#about" class="btn btn-perfume"><i class="fas fa-arrow-down me-2"></i>Погрузиться в аромат</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О романе</h2>
+                    <p class="lead">«Парфюмер. История одного убийцы» — дебютный роман немецкого писателя Патрика Зюскинда, впервые опубликованный в 1985 году.</p>
+                    <p>Действие происходит во Франции XVIII века. Главный герой — Жан-Батист Гренуй, обладающий невероятным обонянием, но лишённый собственного запаха. Он рождается в самой вонючей части Парижа, среди гниения и разложения, и с детства демонстрирует уникальную способность различать и запоминать тысячи запахов.</p>
+                    <p>Одержимый идеей создания идеального аромата, Гренуй становится парфюмером и начинает серию убийств молодых девушек, чей аромат он пытается сохранить и воссоздать. Его цель — создать духи, которые сделают его богом в глазах других людей.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="perfume-card">
+                        <img src="https://images.unsplash.com/photo-1543853121-6f7bd7cd6d6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Парфюмерная лаборатория XVIII века">
+                        <div class="card-body-perfume">
+                            <h4 class="card-title-perfume">Искусство парфюмерии как одержимость</h4>
+                            <p>В XVIII веке парфюмерия была не просто ремеслом, а высшей формой искусства. Парфюмеры были алхимиками, пытающимися поймать в ловушку эфемерную сущность аромата.</p>
+                            <p>Зюскинд мастерски описывает процесс создания духов, превращая его в магический ритуал, где каждый ингредиент — это заклинание, а каждый аромат — застывшая эмоция.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="quote-perfume">
+                        <p>"Люди могли закрыть глаза перед величием, ужасом, красотой и заткнуть уши перед мелодиями или лживыми речами. Но они не могли защититься от запахов. Ибо запах — это брат дыхания."</p>
+                        <p class="text-end mt-3"><em>— Патрик Зюскинд, «Парфюмер»</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="perfume-divider">
+            <div class="perfume-icon">
+                <i class="fas fa-spray-can-sparkles"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ноты аромата -->
+    <section id="notes" class="notes-section">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ноты идеального аромата Гренуя</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="note-item">
+                        <div class="note-icon perfume-flicker">
+                            <i class="fas fa-rose"></i>
+                        </div>
+                        <h4 class="note-name">Верхние ноты</h4>
+                        <p>Свежесть и мгновенное очарование: цитрусы, бергамот, зелёные ноты, лёгкие цветочные аккорды</p>
+                        <div class="mt-3">
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="note-item">
+                        <div class="note-icon perfume-flicker">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h4 class="note-name">Ноты сердца</h4>
+                        <p>Эмоциональная сердцевина: роза, жасмин, иланг-иланг, тубероза — ароматы молодых девушек</p>
+                        <div class="mt-3">
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="note-item">
+                        <div class="note-icon perfume-flicker">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h4 class="note-name">Базовые ноты</h4>
+                        <p>Глубина и стойкость: мускус, амбра, сандал, пачули, ваниль — тёплые, животные аккорды</p>
+                        <div class="mt-3">
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                            <span class="note-bottle"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-perfume">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=776&q=80" class="character-image-perfume" alt="Жан-Батист Гренуй">
+                        <div class="card-body-perfume">
+                            <h4 class="character-name-perfume">Жан-Батист Гренуй</h4>
+                            <p class="character-role-perfume">Гениальный парфюмер без собственного запаха</p>
+                            <p>Одержимый созданием идеального аромата. Его уникальное обоняние становится проклятием, ведущим к серийным убийствам. Лишённый морали, но наделённый гениальностью.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-perfume">
+                        <img src="https://images.unsplash.com/photo-1519456264917-42d0aa790fb4?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image-perfume" alt="Мадлен">
+                        <div class="card-body-perfume">
+                            <h4 class="character-name-perfume">Мадлен</h4>
+                            <p class="character-role-perfume">Красноречивая торговка сливами</p>
+                            <p>Приёмная мать Гренуя, которая продаёт его в рабство парфюмеру Бальдини. Представляет собой типичного представителя парижского дна — жестокого и прагматичного.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-perfume">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image-perfume" alt="Джузеппе Бальдини">
+                        <div class="card-body-perfume">
+                            <h4 class="character-name-perfume">Джузеппе Бальдини</h4>
+                            <p class="character-role-perfume">Известный парфюмер</p>
+                            <p>Стареющий мастер, чья слава угасает. Покупает Гренуя и становится его первым учителем. Представляет старую школу парфюмеров, основанную на традициях и рецептах.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-perfume">
+                        <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image-perfume" alt="Лора Риши">
+                        <div class="card-body-perfume">
+                            <h4 class="character-name-perfume">Лора Риши</h4>
+                            <p class="character-role-perfume">Дочь богатого торговца</p>
+                            <p>Последняя жертва Гренуя, обладающая самым совершенным ароматом. Её убийство становится кульминацией кровавого пути парфюмера.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-perfume">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image-perfume" alt="Антуан Риши">
+                        <div class="card-body-perfume">
+                            <h4 class="character-name-perfume">Антуан Риши</h4>
+                            <p class="character-role-perfume">Отец Лоры, богатый торговец</p>
+                            <p>Одной из главных задач Риши становится защита дочери от таинственного убийцы, охотящегося за ароматом молодых девушек.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-perfume">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image-perfume" alt="Доминик Дрюо">
+                        <div class="card-body-perfume">
+                            <h4 class="character-name-perfume">Доминик Дрюо</h4>
+                            <p class="character-role-perfume">Следователь, охотящийся за убийцей</p>
+                            <p>Проницательный полицейский, который ведёт расследование серии убийств в Грасе. Представляет рациональное начало, противостоящее иррациональной одержимости Гренуя.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="perfume-divider">
+            <div class="perfume-icon">
+                <i class="fas fa-vial"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн создания аромата -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология создания идеального аромата</h2>
+            <div class="perfume-timeline">
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">1738: Рождение в Париже</h4>
+                        <p>Жан-Батист Гренуй рождается на рыбном рынке Парижа, самом вонючем месте города. Его мать оставляет его умирать, но он выживает, демонстрируя первую победу над смертью.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Детство в приюте</h4>
+                        <p>Гренуй растёт в приюте мадам Гайар. Он обнаруживает свой уникальный дар обоняния, но лишён собственного запаха, что делает его подозрительным для окружающих.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Первое убийство</h4>
+                        <p>Гренуй убивает первую девушку с идеальным ароматом — торговку сливами. Он понимает, что должен научиться сохранять запахи.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Ученичество у Бальдини</h4>
+                        <p>Гренуй становится учеником парфюмера Джузеппе Бальдини и осваивает искусство дистилляции. Он создаёт великолепные духи, но понимает ограниченность традиционных методов.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Открытие метода анфлеража</h4>
+                        <p>Узнав о методе анфлеража (поглощения запахов жиром), Гренуй отправляется в Грасс — центр парфюмерной промышленности.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Серия убийств в Грасе</h4>
+                        <p>В Грасе Гренуй начинает охоту за ароматами молодых девушек, совершая серию убийств. Каждая жертва приближает его к созданию идеального аромата.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Создание идеального аромата</h4>
+                        <p>После убийства Лоры Риши Гренуй завершает свой шедевр — духи, которые делают его неотразимым и божественным в глазах окружающих.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-perfume">
+                    <div class="timeline-content-perfume">
+                        <h4 class="event-title-perfume">Финал в Париже</h4>
+                        <p>Вернувшись в Париж, Гренуй использует свой аромат, чтобы быть растерзанным толпой, которая принимает его за ангела. Его смерть становится жертвоприношением аромату.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-perfume">
+        <div class="container">
+            <h2 class="analysis-title-perfume">Философский и художественный анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="perfume-card mb-4">
+                        <div class="card-body-perfume">
+                            <h4 class="card-title-perfume">Одержимость гения</h4>
+                            <p>Гренуй представляет собой архетип одержимого гения, готового на всё ради своего искусства. Его преступления — не просто убийства, а ритуальные жертвоприношения на алтарь красоты.</p>
+                            <p>Зюскинд исследует границу между гениальностью и безумием, искусством и преступлением. Гренуй лишён морали, но обладает эстетическим чувством, доведённым до абсурда.</p>
+                            <p>Его трагедия в том, что, создав идеальный аромат, он остаётся пустым внутри — существом без собственной идентичности и запаха.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="perfume-card mb-4">
+                        <div class="card-body-perfume">
+                            <h4 class="card-title-perfume">Критика общества</h4>
+                            <p>Роман является сатирой на общество, управляемое поверхностными впечатлениями. Люди в романе легко поддаются манипуляциям через запахи, что символизирует их духовную пустоту.</p>
+                            <p>Зюскинд показывает XVIII век как эпоху, где внешнее важнее внутреннего, где маскировка собственного запаха духами становится социальной необходимостью.</p>
+                            <p>Финал романа, где толпа принимает Гренуя за ангела, демонстрирует, как легко люди поддаются иллюзиям, созданным искусством.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="quote-perfume">
+                        <p>"Запахи, в отличие от видений, никогда не вызывают в нас отвращения. От запаха гнили, от запаха разложения нас просто тошнит, но мы не питаем к нему отвращения. Только от людей мы испытываем отвращение. Только от людей."</p>
+                        <p class="text-end mt-3"><em>— Патрик Зюскинд, «Парфюмер»</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 perfume-flicker" style="font-size: 3rem; color: var(--perfume-lavender);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Психология гения</h4>
+                        <p>Анализ мотивации Гренуя, его детских травм и развития обсессивно-компульсивного расстройства, связанного с запахами.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 perfume-flicker" style="font-size: 3rem; color: var(--perfume-lavender);">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h4>Исторический контекст</h4>
+                        <p>Точное воссоздание Франции XVIII века: социальная структура, гигиенические привычки, развитие парфюмерного искусства.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 perfume-flicker" style="font-size: 3rem; color: var(--perfume-lavender);">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4>Синтез искусств</h4>
+                        <p>Роман как литературный парфюм: Зюскинд использует язык для создания «ароматных» образов и сенсорных переживаний.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Парфюмер. История одного убийцы" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Патрик Зюскинд «Парфюмер» (1985)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-perfume"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.perfume-card, .character-card-perfume, .timeline-event-perfume, .note-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект мерцания для элементов
+            const flickerElements = document.querySelectorAll('.perfume-flicker');
+            flickerElements.forEach(el => {
+                setInterval(() => {
+                    el.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 500);
+            });
+            
+            // Анимация облаков
+            const clouds = document.querySelectorAll('.perfume-cloud');
+            clouds.forEach((cloud, index) => {
+                cloud.style.animationDelay = `${index * 5}s`;
+            });
+        });
+    </script>
+</body>
+</html>

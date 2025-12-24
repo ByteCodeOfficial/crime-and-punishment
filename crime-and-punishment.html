@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Преступление и наказание - Ф.М. Достоевский</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #0a0a0a;
+            --dark-card: #141414;
+            --blood-red: #8b0000;
+            --blood-red-light: #b22222;
+            --blood-red-dark: #660000;
+            --pale-yellow: #f5f0e1;
+            --parchment: #f5e9d4;
+            --ink-color: #2c1810;
+            --copper-color: #b87333;
+            --gray-stone: #808080;
+            --madness-purple: #4a235a;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background-color: var(--dark-bg);
+            color: var(--pale-yellow);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(139, 0, 0, 0.07) 0%, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(102, 0, 0, 0.05) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238b0000' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект брызг крови */
+        .blood-splatter {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.07;
+            filter: blur(0.5px);
+        }
+        
+        .blood-1 {
+            top: 10%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--blood-red) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .blood-2 {
+            top: 60%;
+            right: 10%;
+            width: 200px;
+            height: 180px;
+            background: radial-gradient(ellipse, var(--blood-red-dark) 0%, transparent 70%);
+            border-radius: 40% 60% 50% 50%;
+        }
+        
+        .blood-3 {
+            bottom: 20%;
+            left: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, var(--blood-red) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .blood-4 {
+            top: 30%;
+            right: 30%;
+            width: 180px;
+            height: 160px;
+            background: radial-gradient(ellipse, var(--blood-red-dark) 0%, transparent 70%);
+            border-radius: 50% 40% 60% 50%;
+        }
+        
+        /* Эффект капель крови */
+        .blood-drip {
+            position: fixed;
+            width: 3px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--blood-red), transparent);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .drip-1 {
+            top: 0;
+            left: 15%;
+            animation: drip 8s infinite ease-in-out;
+        }
+        
+        .drip-2 {
+            top: 0;
+            right: 25%;
+            animation: drip 10s infinite ease-in-out 1s;
+        }
+        
+        .drip-3 {
+            top: 0;
+            left: 40%;
+            animation: drip 12s infinite ease-in-out 2s;
+        }
+        
+        @keyframes drip {
+            0%, 100% { height: 10px; opacity: 0.3; }
+            50% { height: 80px; opacity: 0.7; }
+        }
+        
+        /* Бордюры в стиле крови */
+        .page-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .page-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--blood-red-dark), var(--blood-red), var(--copper-color), var(--blood-red-dark));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .page-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--blood-red-dark), var(--copper-color), var(--blood-red), var(--blood-red-dark));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .page-border-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--blood-red-dark), var(--blood-red), var(--copper-color), var(--blood-red-dark));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .page-border-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--blood-red-dark), var(--copper-color), var(--blood-red), var(--blood-red-dark));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 0.5px;
+            color: var(--pale-yellow);
+        }
+        
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.95) !important;
+            border-bottom: 1px solid var(--blood-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--blood-red-light) !important;
+            text-shadow: 0 0 10px rgba(178, 34, 34, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--copper-color), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--blood-red-light) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blood-red);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.85)),
+                url('https://images.unsplash.com/photo-1548048026-5a1a941d93d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--blood-red);
+        }
+        
+        /* Эффект кровоточащих букв в заголовке */
+        .bleeding-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .bleeding-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--blood-red-dark), var(--blood-red), transparent);
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.7);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--pale-yellow);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(139, 0, 0, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле старых петербургских домов */
+        .petersburg-card {
+            background-color: var(--dark-card);
+            border: 1px solid #333;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--blood-red);
+        }
+        
+        .petersburg-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(139, 0, 0, 0.4),
+                0 0 0 1px rgba(178, 34, 34, 0.3);
+            border-left: 5px solid var(--blood-red-light);
+        }
+        
+        .petersburg-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blood-red-dark), var(--blood-red), var(--copper-color), var(--blood-red));
+            z-index: 2;
+        }
+        
+        .petersburg-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.2) brightness(0.8);
+            transition: all 0.5s;
+        }
+        
+        .petersburg-card:hover img {
+            filter: grayscale(20%) contrast(1.3) brightness(0.9);
+        }
+        
+        .card-body-dark {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(20, 20, 20, 0.9);
+        }
+        
+        .card-title-blood {
+            color: var(--blood-red-light);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title-blood:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--blood-red);
+        }
+        
+        /* Цитаты в стиле записей в дневнике */
+        .quote-diary {
+            background-color: var(--parchment);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--ink-color);
+            border-left: 8px solid var(--blood-red);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .quote-diary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(139, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .quote-diary p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-diary:after {
+            content: '„';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--blood-red);
+            opacity: 0.3;
+            font-family: serif;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде топоров */
+        .axe-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .axe-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--copper-color), var(--blood-red), transparent);
+            z-index: 0;
+        }
+        
+        .axe-icon {
+            display: inline-block;
+            background-color: var(--dark-bg);
+            padding: 0 30px;
+            color: var(--blood-red);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        /* Секция персонажей */
+        .character-card {
+            background-color: var(--dark-card);
+            border: 1px solid #333;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid var(--blood-red);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(139, 0, 0, 0.3),
+                0 0 0 1px rgba(178, 34, 34, 0.2);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.1) brightness(0.85);
+            transition: all 0.5s;
+        }
+        
+        .character-card:hover .character-image {
+            filter: grayscale(10%) contrast(1.2) brightness(0.9);
+        }
+        
+        .character-name {
+            color: var(--blood-red-light);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .character-role {
+            color: var(--copper-color);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section {
+            background-color: rgba(20, 20, 20, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--blood-red);
+            border-bottom: 2px solid var(--blood-red);
+            position: relative;
+        }
+        
+        .analysis-title {
+            color: var(--blood-red-light);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .analysis-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--blood-red);
+        }
+        
+        /* Таймлайн преступления */
+        .crime-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .crime-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--blood-red-dark), var(--blood-red), var(--copper-color), var(--blood-red), var(--blood-red-dark));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-event {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: rgba(20, 20, 20, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--blood-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-event:nth-child(odd) .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--blood-red);
+        }
+        
+        .timeline-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(139, 0, 0, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--dark-bg);
+            border: 4px solid var(--blood-red);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px rgba(178, 34, 34, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-event:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title {
+            color: var(--blood-red-light);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Эффект мерцающих свечей */
+        .candle-flicker {
+            animation: flicker 3s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Кнопки в стиле крови */
+        .btn-blood {
+            background-color: transparent;
+            color: var(--blood-red-light);
+            border: 2px solid var(--blood-red);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-blood:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-blood:hover {
+            color: var(--pale-yellow);
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+        }
+        
+        .btn-blood:hover:before {
+            left: 100%;
+        }
+        
+        /* Футер с эффектом тени */
+        footer {
+            background-color: #050505;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--blood-red);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blood-red-dark), var(--blood-red), var(--copper-color), var(--blood-red-dark));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #777;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--blood-red-light);
+            font-weight: 600;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .crime-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event:after {
+                left: 21px;
+            }
+            
+            .timeline-event:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .page-border {
+                display: none;
+            }
+            
+            .blood-splatter, .blood-drip {
+                display: none;
+            }
+        }
+        
+        /* Эффект мерцания для важных элементов */
+        .flicker-text {
+            animation: textFlicker 5s infinite alternate;
+        }
+        
+        @keyframes textFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты крови -->
+    <div class="blood-splatter blood-1"></div>
+    <div class="blood-splatter blood-2"></div>
+    <div class="blood-splatter blood-3"></div>
+    <div class="blood-splatter blood-4"></div>
+    
+    <div class="blood-drip drip-1"></div>
+    <div class="blood-drip drip-2"></div>
+    <div class="blood-drip drip-3"></div>
+    
+    <!-- Границы страницы -->
+    <div class="page-border page-border-top"></div>
+    <div class="page-border page-border-bottom"></div>
+    <div class="page-border page-border-left"></div>
+    <div class="page-border page-border-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-skull-crossbones me-2"></i>Преступление и Наказание
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-book me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title bleeding-title">Преступление и наказание</h1>
+                    <p class="hero-subtitle">Роман о нравственных муках и духовном возрождении студента Родиона Раскольникова, совершившего убийство из идейных соображений</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Фёдор Михайлович Достоевский | <i class="fas fa-calendar me-2"></i>1866 год | <i class="fas fa-map-marker-alt me-2"></i>Санкт-Петербург</p>
+                    <a href="#about" class="btn btn-blood"><i class="fas fa-arrow-down me-2"></i>Исследовать трагедию</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О романе</h2>
+                    <p class="lead">«Преступление и наказание» — психологический и социально-философский роман Фёдора Михайловича Достоевского, впервые опубликованный в 1866 году в журнале «Русский вестник».</p>
+                    <p>Действие романа происходит в Санкт-Петербурге летом 1865 года. Главный герой — бывший студент Родион Романович Раскольников, живущий в крайней бедности. Он создаёт теорию, согласно которой все люди делятся на «тварей дрожащих» и «право имеющих». Последние имеют право преступать закон ради великих целей.</p>
+                    <p>Чтобы проверить свою теорию и доказать, что он принадлежит к «высшим людям», Раскольников убивает старуху-процентщицу и её сестру. Однако после преступления его охватывают муки совести, и он постепенно приходит к осознанию своей вины.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="petersburg-card">
+                        <img src="https://images.unsplash.com/photo-1540202403-a2c2908e9c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Санкт-Петербург 19 века">
+                        <div class="card-body-dark">
+                            <h4 class="card-title-blood">Санкт-Петербург — соучастник преступления</h4>
+                            <p>Город в романе становится не просто местом действия, а активным участником событий. Душные комнаты, грязные улицы, мрачные дворы-колодцы создают атмосферу безысходности, которая давит на героев и подталкивает их к крайним поступкам.</p>
+                            <p>Петербург Достоевского — это город контрастов, где роскошь соседствует с нищетой, а духовные искания — с низменными инстинктами.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="quote-diary">
+                        <p>"Я не старуху убил, я себя убил! Старушонку эту черт убил, а себя-то, себя навеки уничтожил!"</p>
+                        <p class="text-end mt-3"><em>— Родион Раскольников</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="axe-divider">
+            <div class="axe-icon">
+                <i class="fas fa-gavel"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card">
+                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image" alt="Родион Раскольников">
+                        <div class="card-body-dark">
+                            <h4 class="character-name">Родион Раскольников</h4>
+                            <p class="character-role">Бывший студент, главный герой</p>
+                            <p>Интеллектуал, создавший теорию о «праве сильной личности» на преступление. После убийства страдает от мук совести, которые в конечном итоге приводят его к раскаянию.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=776&q=80" class="character-image" alt="Соня Мармеладова">
+                        <div class="card-body-dark">
+                            <h4 class="character-name">Соня Мармеладова</h4>
+                            <p class="character-role">Дочь Мармеладова</p>
+                            <p>Девушка, вынужденная заниматься проституцией, чтобы прокормить семью. Олицетворение христианского смирения, любви и сострадания. Становится духовной спасительницей Раскольникова.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=776&q=80" class="character-image" alt="Порфирий Петрович">
+                        <div class="card-body-dark">
+                            <h4 class="character-name">Порфирий Петрович</h4>
+                            <p class="character-role">Следователь</p>
+                            <p>Проницательный следователь, который ведёт дело об убийстве старухи-процентщицы. Использует психологические методы, чтобы вывести Раскольникова на чистую воду.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" class="character-image" alt="Аркадий Свидригайлов">
+                        <div class="card-body-dark">
+                            <h4 class="character-name">Аркадий Свидригайлов</h4>
+                            <p class="character-role">Помещик, двойник Раскольникова</p>
+                            <p>Циничный и аморальный человек, который также переступил через моральные нормы. Его судьба показывает, к чему может привести теория Раскольникова, реализованная без нравственных ограничений.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=776&q=80" class="character-image" alt="Дуня Раскольникова">
+                        <div class="card-body-dark">
+                            <h4 class="character-name">Авдотья Раскольникова</h4>
+                            <p class="character-role">Сестра Раскольникова</p>
+                            <p>Умная, гордая и самоотверженная девушка. Готова выйти замуж по расчету, чтобы помочь брату. Её образ контрастирует с Соней, представляя другую модель женской судьбы.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=776&q=80" class="character-image" alt="Семён Мармеладов">
+                        <div class="card-body-dark">
+                            <h4 class="character-name">Семён Мармеладов</h4>
+                            <p class="character-role">Чиновник, отец Сони</p>
+                            <p>Трагический персонаж, который своим пьянством довёл семью до нищеты. Его исповедь в трактире становится важным моментом для понимания социального контекста романа.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="axe-divider">
+            <div class="axe-icon">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн преступления -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология преступления и наказания</h2>
+            <div class="crime-timeline">
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Создание теории</h4>
+                        <p>Раскольников формулирует свою теорию о «право имеющих» и «тварях дрожащих». Он приходит к выводу, что некоторые люди имеют право на преступление ради великих целей.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Подготовка к убийству</h4>
+                        <p>Раскольников готовится к преступлению: закладывает часы, делает «пробу», изготавливает закладку для топора и шьёт петлю под пальто для его скрытого ношения.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Убийство старухи-процентщицы</h4>
+                        <p>Раскольников убивает Алёну Ивановну топором. Неожиданное появление её сестры Лизаветы заставляет его совершить второе убийство.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Болезнь и бред</h4>
+                        <p>После преступления Раскольников заболевает и несколько дней проводит в бреду. Его мучают кошмары, и он постоянно возвращается мыслями к содеянному.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Встреча с Порфирием Петровичем</h4>
+                        <p>Первая встреча со следователем, который уже подозревает Раскольникова. Начинается психологическая дуэль между преступником и следователем.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Знакомство с Соней Мармеладовой</h4>
+                        <p>Раскольников встречает Соню, которая становится для него символом страдания и искупления. Он признаётся ей в убийстве.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Самоубийство Свидригайлова</h4>
+                        <p>Свидригайлов, двойник Раскольникова, кончает жизнь самоубийством. Это событие оказывает сильное влияние на главного героя.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Признание и суд</h4>
+                        <p>По совету Сони Раскольников признаётся в убийстве на площади. Суд учитывает смягчающие обстоятельства и приговаривает его к 8 годам каторги.</p>
+                    </div>
+                </div>
+                <div class="timeline-event">
+                    <div class="timeline-content">
+                        <h4 class="event-title">Каторга и возрождение</h4>
+                        <p>На каторге Раскольников постепенно приходит к раскаянию и духовному возрождению через любовь к Соне и Евангелие.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section">
+        <div class="container">
+            <h2 class="analysis-title">Философский и психологический анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="petersburg-card mb-4">
+                        <div class="card-body-dark">
+                            <h4 class="card-title-blood">Теория Раскольникова</h4>
+                            <p>Раскольников делит человечество на два разряда:</p>
+                            <ul>
+                                <li><strong>«Твари дрожащие»</strong> — большинство людей, которые подчиняются законам и служат лишь материалом для рождения себе подобных.</li>
+                                <li><strong>«Право имеющие»</strong> — избранные, великие люди, которые имеют право переступать через законы ради великих целей (Наполеон, Ликург, Магомет).</li>
+                            </ul>
+                            <p>Убийство старухи-процентщицы — это эксперимент, призванный доказать, что Раскольников принадлежит к «высшему разряду».</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="petersburg-card mb-4">
+                        <div class="card-body-dark">
+                            <h4 class="card-title-blood">Наказание как духовное возрождение</h4>
+                            <p>Настоящее наказание для Раскольникова начинается не с каторги, а сразу после преступления — это муки совести, отчуждение от людей, духовная изоляция.</p>
+                            <p>Достоевский показывает, что нравственный закон сильнее любого юридического. Только через страдание, раскаяние и любовь (к Соне) герой может прийти к духовному возрождению.</p>
+                            <p>Эпилог романа символизирует начало этого пути — Раскольников берёт в руки Евангелие, которое подарила ему Соня.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="quote-diary">
+                        <p>"Страдание и боль всегда обязательны для широкого сознания и глубокого сердца. Истинно великие люди, мне кажется, должны ощущать на свете великую грусть."</p>
+                        <p class="text-end mt-3"><em>— Ф.М. Достоевский</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 candle-flicker" style="font-size: 3rem; color: var(--blood-red-light);">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h4>Христианская тематика</h4>
+                        <p>Мотивы греха, покаяния и искупления через страдание. Соня олицетворяет христианскую любовь и жертвенность.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 candle-flicker" style="font-size: 3rem; color: var(--blood-red-light);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Психологизм</h4>
+                        <p>Глубокий анализ внутреннего мира героя, его мотивов, страхов, сомнений. «Подпольный человек» в экстремальной ситуации.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 candle-flicker" style="font-size: 3rem; color: var(--blood-red-light);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Социальная критика</h4>
+                        <p>Изображение нищеты, бесправия, социальной несправедливости в пореформенной России. Тема «униженных и оскорблённых».</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Преступление и наказание" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Ф.М. Достоевский «Преступление и наказание» (1866)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-blood me-3"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.petersburg-card, .character-card, .timeline-event').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект мерцания для важных цитат
+            const flickerElements = document.querySelectorAll('.candle-flicker');
+            flickerElements.forEach(el => {
+                setInterval(() => {
+                    el.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

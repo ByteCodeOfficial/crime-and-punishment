@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дубровский - Александр Пушкин</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=MedievalSharp&family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dubrovsky-bg: #0c0c0c;
+            --dubrovsky-card: #1a1a1a;
+            --russian-red: #8b0000;
+            --noble-gold: #d4af37;
+            --russian-green: #006400;
+            --duel-silver: #c0c0c0;
+            --manor-wood: #8b4513;
+            --autumn-orange: #d2691e;
+            --winter-frost: #e6e6fa;
+            --tragic-purple: #4b0082;
+            --fire-orange: #ff4500;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--dubrovsky-bg);
+            color: var(--duel-silver);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(139, 69, 19, 0.08) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 20c-8 0-15 4-20 10-5-6-12-10-20-10-10 0-20 10-20 20 0 10 10 20 20 20 8 0 15-4 20-10 5 6 12 10 20 10 10 0 20-10 20-20 0-10-10-20-20-20z' fill='none' stroke='%238b0000' stroke-width='1' stroke-opacity='0.1'/%3E%3Cpath d='M30 50c0-5 3-10 7-13-4-3-7-8-7-13-5-8-5-15-13-15-8 0-13 7-13 15 0 8 5 15 13 15 5 0 10-3 13-7-3 4-7 7-13 7z' fill='none' stroke='%23d2691e' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект осенних листьев */
+        .autumn-leaf {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.7;
+            font-size: 1.5rem;
+            color: var(--autumn-orange);
+            animation: leafFall 20s infinite linear;
+            text-shadow: 0 0 5px rgba(210, 105, 30, 0.5);
+        }
+        
+        .leaf-1 {
+            top: -30px;
+            left: 10%;
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+        
+        .leaf-2 {
+            top: -30px;
+            left: 30%;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+        
+        .leaf-3 {
+            top: -30px;
+            left: 50%;
+            animation-duration: 35s;
+            animation-delay: 10s;
+        }
+        
+        .leaf-4 {
+            top: -30px;
+            left: 70%;
+            animation-duration: 40s;
+            animation-delay: 15s;
+        }
+        
+        .leaf-5 {
+            top: -30px;
+            left: 90%;
+            animation-duration: 45s;
+            animation-delay: 20s;
+        }
+        
+        @keyframes leafFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Эффект огня в камине */
+        .fire-effect {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+        }
+        
+        .fire-effect:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--fire-orange) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--autumn-orange) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, var(--russian-red) 0%, transparent 50%);
+            filter: blur(60px);
+        }
+        
+        /* Бордюры в стиле усадебной резьбы */
+        .manor-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            background: linear-gradient(90deg, var(--manor-wood), var(--noble-gold), var(--russian-red), var(--noble-gold), var(--manor-wood));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+        }
+        
+        .manor-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--manor-wood), var(--russian-red), var(--noble-gold), var(--russian-red), var(--manor-wood));
+        }
+        
+        .manor-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--manor-wood), var(--noble-gold), var(--russian-red), var(--noble-gold), var(--manor-wood));
+        }
+        
+        .manor-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 8px;
+            background: linear-gradient(0deg, var(--manor-wood), var(--russian-red), var(--noble-gold), var(--russian-red), var(--manor-wood));
+        }
+        
+        .manor-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 8px;
+            background: linear-gradient(0deg, var(--manor-wood), var(--noble-gold), var(--russian-red), var(--noble-gold), var(--manor-wood));
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            position: relative;
+            letter-spacing: 1px;
+            color: var(--noble-gold);
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+        
+        .navbar {
+            background-color: rgba(12, 12, 12, 0.95) !important;
+            border-bottom: 1px solid var(--russian-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--noble-gold) !important;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--russian-red), var(--noble-gold), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .nav-link:hover {
+            color: var(--noble-gold) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--russian-red);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(12, 12, 12, 0.9), rgba(12, 12, 12, 0.85)),
+                url('https://images.unsplash.com/photo-1543853121-6f7bd7cd6d6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--russian-red);
+        }
+        
+        /* Эффект падающих листьев в герое */
+        .autumn-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 10%, rgba(210, 105, 30, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--winter-frost);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(139, 0, 0, 0.7);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--russian-red), var(--noble-gold), var(--autumn-orange), var(--russian-red), transparent);
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.7);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле усадебных интерьеров */
+        .manor-card {
+            background-color: var(--dubrovsky-card);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--russian-red);
+        }
+        
+        .manor-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(139, 0, 0, 0.4),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            border-left: 5px solid var(--noble-gold);
+        }
+        
+        .manor-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--manor-wood), var(--russian-red), var(--noble-gold), var(--russian-red), var(--manor-wood));
+            z-index: 2;
+        }
+        
+        .manor-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.2) brightness(0.8);
+            transition: all 0.5s;
+        }
+        
+        .manor-card:hover img {
+            filter: sepia(20%) contrast(1.3) brightness(0.9);
+        }
+        
+        .card-body-manor {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(26, 26, 26, 0.9);
+        }
+        
+        .card-title-manor {
+            color: var(--noble-gold);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title-manor:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--russian-red);
+        }
+        
+        /* Цитаты в стиле старинных писем */
+        .manor-letter {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--winter-frost);
+            border-left: 8px solid var(--russian-red);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+            background-image: 
+                linear-gradient(rgba(139, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .manor-letter p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .manor-letter:after {
+            content: '✍';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--russian-red);
+            opacity: 0.3;
+            font-family: serif;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде шпаг */
+        .sword-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .sword-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--russian-red), var(--noble-gold), var(--duel-silver), var(--noble-gold), var(--russian-red), transparent);
+            z-index: 0;
+        }
+        
+        .sword-icon {
+            display: inline-block;
+            background-color: var(--dubrovsky-bg);
+            padding: 0 30px;
+            color: var(--duel-silver);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Секция персонажей */
+        .character-card-manor {
+            background-color: var(--dubrovsky-card);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid var(--russian-red);
+        }
+        
+        .character-card-manor:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(139, 0, 0, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.2);
+        }
+        
+        .character-image-manor {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.1) brightness(0.85);
+            transition: all 0.5s;
+        }
+        
+        .character-card-manor:hover .character-image-manor {
+            filter: sepia(20%) contrast(1.2) brightness(0.95);
+        }
+        
+        .character-name-manor {
+            color: var(--noble-gold);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .character-role-manor {
+            color: var(--russian-red);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-manor {
+            background-color: rgba(26, 26, 26, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--russian-red);
+            border-bottom: 2px solid var(--russian-red);
+            position: relative;
+        }
+        
+        .analysis-title-manor {
+            color: var(--noble-gold);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .analysis-title-manor:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--russian-red);
+        }
+        
+        /* Таймлайн сюжета */
+        .manor-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .manor-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--manor-wood), var(--russian-red), var(--noble-gold), var(--russian-red), var(--manor-wood));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-event-manor {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-manor:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-manor:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-manor {
+            padding: 20px;
+            background-color: rgba(26, 26, 26, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--russian-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-event-manor:nth-child(odd) .timeline-content-manor {
+            border-left: none;
+            border-right: 4px solid var(--russian-red);
+        }
+        
+        .timeline-content-manor:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(139, 0, 0, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-manor:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--dubrovsky-bg);
+            border: 4px solid var(--russian-red);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-event-manor:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-manor {
+            color: var(--noble-gold);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Эффект мерцания свечей */
+        .candle-flicker {
+            animation: candleFlicker 2s infinite alternate;
+        }
+        
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 5px rgba(139, 0, 0, 0.5)); }
+            50% { opacity: 0.7; filter: drop-shadow(0 0 10px rgba(255, 69, 0, 0.7)); }
+        }
+        
+        /* Кнопки в стиле усадебных интерьеров */
+        .btn-manor {
+            background-color: transparent;
+            color: var(--noble-gold);
+            border: 2px solid var(--russian-red);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-manor:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-manor:hover {
+            color: var(--winter-frost);
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+        }
+        
+        .btn-manor:hover:before {
+            left: 100%;
+        }
+        
+        /* Гербы как декоративные элементы */
+        .coat-of-arms {
+            display: inline-block;
+            width: 35px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--russian-red), var(--noble-gold));
+            position: relative;
+            margin: 0 5px;
+            border-radius: 5px;
+            transform: rotate(45deg);
+        }
+        
+        .coat-of-arms:before {
+            content: '♞';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            color: var(--duel-silver);
+            font-size: 1.2rem;
+        }
+        
+        /* Футер с эффектом старинной бумаги */
+        footer {
+            background-color: #080808;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--russian-red);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--manor-wood), var(--russian-red), var(--noble-gold), var(--russian-red), var(--manor-wood));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--noble-gold);
+            font-weight: 600;
+        }
+        
+        /* Секция тем произведения */
+        .themes-section {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(12, 12, 12, 0.9));
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+        }
+        
+        .theme-item {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .theme-icon {
+            font-size: 2.5rem;
+            color: var(--noble-gold);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .theme-name {
+            color: var(--russian-red);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .manor-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-manor {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-manor:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-manor:after {
+                left: 21px;
+            }
+            
+            .timeline-event-manor:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .manor-border {
+                display: none;
+            }
+            
+            .autumn-leaf {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты осенних листьев -->
+    <div class="autumn-leaf leaf-1">🍂</div>
+    <div class="autumn-leaf leaf-2">🍁</div>
+    <div class="autumn-leaf leaf-3">🍂</div>
+    <div class="autumn-leaf leaf-4">🍁</div>
+    <div class="autumn-leaf leaf-5">🍂</div>
+    
+    <div class="fire-effect"></div>
+    
+    <!-- Границы усадьбы -->
+    <div class="manor-border manor-top"></div>
+    <div class="manor-border manor-bottom"></div>
+    <div class="manor-border manor-left"></div>
+    <div class="manor-border manor-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-landmark me-2"></i>Дубровский
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-book me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#themes"><i class="fas fa-feather-alt me-1"></i>Темы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="autumn-overlay"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title">Дубровский</h1>
+                    <p class="hero-subtitle">Незавершённый роман о чести, мести и трагической любви в мире русской усадьбы</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Александр Пушкин | <i class="fas fa-calendar me-2"></i>1833 год | <i class="fas fa-map-marker-alt me-2"></i>Российская империя</p>
+                    <a href="#about" class="btn btn-manor"><i class="fas fa-arrow-down me-2"></i>В усадьбу</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О романе</h2>
+                    <p class="lead">«Дубровский» — незавершённый роман Александра Сергеевича Пушкина, работа над которым велась в 1832-1833 годах.</p>
+                    <p>Действие происходит в российской глубинке начала XIX века. Ссора между двумя помещиками — Кириллом Петровичем Троекуровым и Андреем Гавриловичем Дубровским — приводит к трагическим последствиям. В результате судебной тяжбы имение Дубровских переходит к Троекурову.</p>
+                    <p>Сын Андрея Гавриловича, Владимир Дубровский, становится разбойником, мстящим за честь отца. Под видом француза-учителя Дефоржа он проникает в дом Троекурова, где влюбляется в его дочь Машу. Любовь и месть вступают в трагическое противоречие.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="manor-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=2af019e8e941c17160d7d760630d20d27d83e998-4483167-images-thumbs&n=13" alt="Русская усадьба XIX века">
+                        <div class="card-body-manor">
+                            <h4 class="card-title-manor">Мир русской усадьбы</h4>
+                            <p>Пушкин мастерски изображает быт и нравы русского дворянства. Усадьба становится микрокосмом, в котором разыгрываются трагедии чести, любви и социальной несправедливости.</p>
+                            <p>Конфликт между старым патриархальным укладом и новыми веяниями, между законом и справедливостью составляет основу сюжета.</p>
+                            <div class="mt-3">
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="manor-letter">
+                        <p>"Спокойно зрит на правых и виновных, не ведая ни жалости, ни гнева, внимая равнодушно и добру и злу, не ведая ни жалости, ни гнева..."</p>
+                        <p class="text-end mt-3"><em>— А.С. Пушкин о судебной системе</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="sword-divider">
+            <div class="sword-icon">
+                <i class="fas fa-crosshairs"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Темы произведения -->
+    <section id="themes" class="themes-section">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые темы романа</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="theme-item">
+                        <div class="theme-icon candle-flicker">
+                            <i class="fas fa-fist-raised"></i>
+                        </div>
+                        <h4 class="theme-name">Честь и месть</h4>
+                        <p>Конфликт между дворянской честью и законом. Месть как восстановление справедливости вне правового поля.</p>
+                        <div class="mt-3">
+                            <span class="coat-of-arms"></span>
+                            <span class="coat-of-arms"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="theme-item">
+                        <div class="theme-icon candle-flicker">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4 class="theme-name">Любовь и долг</h4>
+                        <p>Трагический конфликт между чувством и обязанностью. Любовь, возникающая между представителями враждующих семей.</p>
+                        <div class="mt-3">
+                            <span class="coat-of-arms"></span>
+                            <span class="coat-of-arms"></span>
+                            <span class="coat-of-arms"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="theme-item">
+                        <div class="theme-icon candle-flicker">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4 class="theme-name">Социальная несправедливость</h4>
+                        <p>Критика судебной системы и крепостного права. Противостояние бедного, но честного дворянства и богатого произвола.</p>
+                        <div class="mt-3">
+                            <span class="coat-of-arms"></span>
+                            <span class="coat-of-arms"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-manor">
+                        <img src="https://avatars.mds.yandex.net/i?id=c250c0c3598a8d7b00491618f521042c55257b83-5014002-images-thumbs&n=13" class="character-image-manor" alt="Владимир Дубровский">
+                        <div class="card-body-manor">
+                            <h4 class="character-name-manor">Владимир Дубровский</h4>
+                            <p class="character-role-manor">Молодой офицер, ставший разбойником</p>
+                            <p>Образец русского дворянина, для которого честь важнее жизни. После смерти отца и потери имения становится благородным разбойником, мстящим за несправедливость.</p>
+                            <div class="mt-2">
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-manor">
+                        <img src="https://avatars.mds.yandex.net/i?id=2dfca86727f75b5070eef8d4cb49455a_sr-5345995-images-thumbs&n=13" class="character-image-manor" alt="Маша Троекурова">
+                        <div class="card-body-manor">
+                            <h4 class="character-name-manor">Маша Троекурова</h4>
+                            <p class="character-role-manor">Дочь Кирилла Петровича</p>
+                            <p>Романтическая героиня, воспитанная на французских романах. Влюбляется в Дубровского, но оказывается перед выбором между любовью и долгом.</p>
+                            <div class="mt-2">
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-manor">
+                        <img src="https://avatars.mds.yandex.net/i?id=87fef7b2e5bbdbfe76c259a0b73d18847c8b8c5d-5257898-images-thumbs&n=13" class="character-image-manor" alt="Кирилл Троекуров">
+                        <div class="card-body-manor">
+                            <h4 class="character-name-manor">Кирилл Троекуров</h4>
+                            <p class="character-role-manor">Богатый помещик-самодур</p>
+                            <p>Властный барин, привыкший к вседозволенности. Его ссора с Дубровским-старшим становится завязкой трагедии. Олицетворение произвола крепостничества.</p>
+                            <div class="mt-2">
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-manor">
+                        <img src="https://avatars.mds.yandex.net/i?id=9766529acfed1c3c1ed9fd710ebb59cb0c0b65bf-11404303-images-thumbs&n=13" class="character-image-manor" alt="Андрей Дубровский">
+                        <div class="card-body-manor">
+                            <h4 class="character-name-manor">Андрей Дубровский</h4>
+                            <p class="character-role-manor">Отец Владимира</p>
+                            <p>Бедный, но гордый помещик. Его спор с Троекуровым из-за псаря становится причиной трагедии. Умирает от потрясения, узнав о потере имения.</p>
+                            <div class="mt-2">
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-manor">
+                        <img src="https://avatars.mds.yandex.net/i?id=1c5cd1dee4e9e76f6d0fc1700a93679b61d1adda-9856531-images-thumbs&n=13" class="character-image-manor" alt="Князь Верейский">
+                        <div class="card-body-manor">
+                            <h4 class="character-name-manor">Князь Верейский</h4>
+                            <p class="character-role-manor">Богатый старый князь</p>
+                            <p>Жених Маши Троекуровой по расчёту. Представляет собой тип развращённого аристократа, для которого брак — сделка, а женщина — собственность.</p>
+                            <div class="mt-2">
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-manor">
+                        <img src="https://avatars.mds.yandex.net/i?id=8eddb3eebf1708e611fa1be2f5584a026e2a5fbe-5878148-images-thumbs&n=13" class="character-image-manor" alt="Антон Спицын">
+                        <div class="card-body-manor">
+                            <h4 class="character-name-manor">Антон Спицын</h4>
+                            <p class="character-role-manor">Свидетель на суде</p>
+                            <p>Трусливый помещик, давший ложные показания против Дубровского-старшего. Становится одной из жертв мести Владимира Дубровского.</p>
+                            <div class="mt-2">
+                                <span class="coat-of-arms"></span>
+                                <span class="coat-of-arms"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="sword-divider">
+            <div class="sword-icon">
+                <i class="fas fa-gavel"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн сюжета -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология событий романа</h2>
+            <div class="manor-timeline">
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Ссора из-за псаря</h4>
+                        <p>Во время визита к Троекурову Дубровский-старший возмущается условиями жизни крепостных. Ссора из-за псаря становится началом конфликта.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Кража леса</h4>
+                        <p>Крестьяне Дубровского рубят лес в роще, которую Троекуров считает своей. Это даёт повод для судебного иска.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Судебный процесс</h4>
+                        <p>Троекуров подаёт в суд, требуя передать ему Кистенёвку. Благодаря подкупу и ложным показаниям, суд выносит решение в его пользу.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Смерть отца</h4>
+                        <p>Андрей Гаврилович Дубровский, узнав о решении суда, умирает от удара в присутствии сына Владимира.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Поджог усадьбы</h4>
+                        <p>Владимир Дубровский сжигает родную усадьбу, чтобы она не досталась Троекурову. Чиновники, приехавшие оформлять передачу имущества, гибнут в огне.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Становление разбойником</h4>
+                        <p>Владимир с верными крестьянами уходит в лес и становится предводителем разбойников, грабящих только богатых помещиков.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Дефорж в доме Троекурова</h4>
+                        <p>Дубровский под видом француза-учителя Дефоржа проникает в дом Троекурова, чтобы отомстить. Но влюбляется в Машу Троекурову.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Разоблачение и побег</h4>
+                        <p>После нападения медведя (испытания, которое Троекуров устраивал учителям) Дубровский раскрывает себя, но успевает скрыться.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Объяснение с Машей</h4>
+                        <p>Дубровский признаётся Маше в любви и раскрывает своё настоящее имя. Они тайно встречаются в саду.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Сватовство князя Верейского</h4>
+                        <p>Троекуров решает выдать Машу замуж за старого, но богатого князя Верейского. Маша пытается сопротивляться, но отец непреклонен.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Неудачное спасение</h4>
+                        <p>Дубровский пытается спасти Машу из-под венца, но опаздывает. Обвенчанная Маша отказывается бежать с ним, считая себя связанной клятвой.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-manor">
+                    <div class="timeline-content-manor">
+                        <h4 class="event-title-manor">Исчезновение Дубровского</h4>
+                        <p>После неудачной попытки спасти Машу Дубровский распускает свою шайку и уезжает за границу. Его дальнейшая судьба неизвестна.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-manor">
+        <div class="container">
+            <h2 class="analysis-title-manor">Художественный и социальный анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="manor-card mb-4">
+                        <div class="card-body-manor">
+                            <h4 class="card-title-manor">Образ благородного разбойника</h4>
+                            <p>Владимир Дубровский продолжает традицию романтического героя-разбойника. Он мстит не из корысти, а во имя справедливости, грабит только богатых и помогает бедным.</p>
+                            <p>Пушкин создаёт образ, близкий к народному идеалу: разбойник как защитник угнетённых. Однако в отличие от фольклорных героев, Дубровский — дворянин, что делает конфликт более трагичным.</p>
+                            <p>Его благородство проявляется даже в разбое: он отпускает Анну Савишну Глобову, узнав, что деньги предназначены для её сына-офицера.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="manor-card mb-4">
+                        <div class="card-body-manor">
+                            <h4 class="card-title-manor">Критика крепостничества</h4>
+                            <p>Роман содержит острую социальную критику. Троекуров олицетворяет все пороки крепостнического строя: самодурство, жестокость, пренебрежение законом.</p>
+                            <p>Пушкин показывает, как система порождает несправедливость: суд принимает сторону богатого и влиятельного, а не правого. Дубровский-старший становится жертвой не личной вражды, а всей системы.</p>
+                            <p>Образы крестьян в романе также значимы: они верны Дубровским не из страха, а по убеждению, что показывает патриархальные отношения в их лучшем проявлении.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="manor-letter">
+                        <p>"Я не шут, не забавник, а человек чести, дворянин, и требую к себе уважения, которого не позволю никому отнимать у себя."</p>
+                        <p class="text-end mt-3"><em>— Андрей Гаврилович Дубровский</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 candle-flicker" style="font-size: 3rem; color: var(--noble-gold);">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <h4>Романтизм и реализм</h4>
+                        <p>Сочетание романтических мотивов (благородный разбойник, запретная любовь) с реалистичным изображением быта и нравов русского дворянства.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 candle-flicker" style="font-size: 3rem; color: var(--noble-gold);">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4>Образ женщины</h4>
+                        <p>Маша Троекурова — одна из самых ярких женских образов у Пушкина. Её трагедия — столкновение романтических идеалов с суровой реальностью.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 candle-flicker" style="font-size: 3rem; color: var(--noble-gold);">
+                            <i class="fas fa-unfinished"></i>
+                        </div>
+                        <h4>Незавершённость романа</h4>
+                        <p>Почему Пушкин не закончил роман? Возможно, потому что не видел выхода для героя в условиях российской действительности 1830-х годов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Дубровский" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">А.С. Пушкин «Дубровский» (1833)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-manor"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.manor-card, .character-card-manor, .timeline-event-manor, .theme-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект мерцания свечей
+            const flickerElements = document.querySelectorAll('.candle-flicker');
+            flickerElements.forEach(el => {
+                setInterval(() => {
+                    el.style.opacity = Math.random() * 0.3 + 0.7;
+                    el.style.filter = `drop-shadow(0 0 ${5 + Math.random() * 10}px rgba(139, 0, 0, 0.5))`;
+                }, 300);
+            });
+            
+            // Анимация листьев
+            const leaves = document.querySelectorAll('.autumn-leaf');
+            leaves.forEach((leaf, index) => {
+                leaf.style.left = `${Math.random() * 100}%`;
+                leaf.style.animationDelay = `${index * 5}s`;
+                leaf.style.animationDuration = `${Math.random() * 20 + 20}s`;
+            });
+        });
+    </script>
+</body>
+</html>

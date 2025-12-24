@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поединок - А.И. Куприн</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --army-bg: #1a1a2e;
+            --army-card: #2d2d44;
+            --uniform-green: #556b2f;
+            --gold-braid: #d4af37;
+            --blood-red: #8b0000;
+            --steel-gray: #708090;
+            --dust-brown: #8b7355;
+            --honor-white: #f5f5f5;
+            --corruption-gray: #36454f;
+            --sabre-silver: #c0c0c0;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background-color: var(--army-bg);
+            color: var(--honor-white);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(85, 107, 47, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.08) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20h80v80H20V20zm10 10h60v60H30V30z' fill='none' stroke='%23556b2f' stroke-width='2' stroke-opacity='0.05' stroke-dasharray='5,5'/%3E%3Cpath d='M40 40h40v40H40V40zm10 10h20v20H50V50z' fill='none' stroke='%238b0000' stroke-width='1' stroke-opacity='0.05'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект сабельных клинков */
+        .sabre-slash {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--sabre-silver), var(--gold-braid), var(--sabre-silver), transparent);
+            transform: rotate(45deg);
+            opacity: 0;
+            animation: sabreFlash 15s infinite;
+            filter: blur(1px);
+        }
+        
+        .sabre-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .sabre-2 {
+            top: 50%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+        
+        .sabre-3 {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes sabreFlash {
+            0%, 95%, 100% { opacity: 0; }
+            96%, 97%, 98% { opacity: 0.1; }
+            96.5%, 97.5% { opacity: 0.2; }
+        }
+        
+        /* Эффект пуль */
+        .bullet-trace {
+            position: fixed;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--gold-braid), transparent);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            animation: bulletShot 12s infinite;
+            transform: rotate(-30deg);
+        }
+        
+        .bullet-1 {
+            top: 15%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+        
+        .bullet-2 {
+            top: 40%;
+            right: 10%;
+            animation-delay: 6s;
+        }
+        
+        .bullet-3 {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes bulletShot {
+            0% { top: -100px; opacity: 0; }
+            5% { opacity: 0.8; }
+            10% { opacity: 0.5; }
+            15% { opacity: 0.3; }
+            20% { top: 100vh; opacity: 0; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        
+        /* Бордюры в стиле военных нашивок */
+        .page-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .page-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--steel-gray), var(--uniform-green));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(85, 107, 47, 0.5);
+        }
+        
+        .page-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--uniform-green), var(--steel-gray), var(--blood-red), var(--gold-braid), var(--uniform-green));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .page-border-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--steel-gray), var(--uniform-green));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(85, 107, 47, 0.5);
+        }
+        
+        .page-border-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--uniform-green), var(--steel-gray), var(--blood-red), var(--gold-braid), var(--uniform-green));
+            opacity: 0.7;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 0.5px;
+            color: var(--honor-white);
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+        
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95) !important;
+            border-bottom: 1px solid var(--uniform-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-braid) !important;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--uniform-green), var(--gold-braid), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold-braid) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--uniform-green);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.85)),
+                url('https://images.unsplash.com/photo-1578269174936-2709b6aeb913?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--uniform-green);
+        }
+        
+        /* Эффект военных нашивок в заголовке */
+        .military-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .military-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--gold-braid), var(--uniform-green), transparent);
+            box-shadow: 0 0 15px rgba(85, 107, 47, 0.7);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--honor-white);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(85, 107, 47, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле военных рапортов */
+        .military-card {
+            background-color: var(--army-card);
+            border: 1px solid rgba(85, 107, 47, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--uniform-green);
+        }
+        
+        .military-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(85, 107, 47, 0.4),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            border-left: 5px solid var(--gold-braid);
+        }
+        
+        .military-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--steel-gray), var(--uniform-green));
+            z-index: 2;
+        }
+        
+        .military-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(30%) contrast(1.2) brightness(0.8);
+            transition: all 0.5s;
+        }
+        
+        .military-card:hover img {
+            filter: sepia(10%) contrast(1.3) brightness(0.9);
+        }
+        
+        .card-body-military {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(45, 45, 68, 0.9);
+        }
+        
+        .card-body-military:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(85, 107, 47, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card-title-military {
+            color: var(--gold-braid);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title-military:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--blood-red);
+        }
+        
+        /* Цитаты в стиле военных приказов */
+        .quote-military {
+            background-color: rgba(45, 45, 68, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--honor-white);
+            border-left: 8px solid var(--uniform-green);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote-military:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(85, 107, 47, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .quote-military p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-military:after {
+            content: '⚔';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--blood-red);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде сабель */
+        .sabre-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .sabre-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--gold-braid), var(--uniform-green), transparent);
+            z-index: 0;
+        }
+        
+        .sabre-icon {
+            display: inline-block;
+            background-color: var(--army-bg);
+            padding: 0 30px;
+            color: var(--gold-braid);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Секция персонажей */
+        .character-card-military {
+            background-color: var(--army-card);
+            border: 1px solid rgba(85, 107, 47, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid var(--uniform-green);
+        }
+        
+        .character-card-military:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(85, 107, 47, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.2);
+        }
+        
+        .character-image-military {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.1) brightness(0.85);
+            transition: all 0.5s;
+        }
+        
+        .character-card-military:hover .character-image-military {
+            filter: sepia(20%) contrast(1.2) brightness(0.95);
+        }
+        
+        .character-name-military {
+            color: var(--gold-braid);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .character-role-military {
+            color: var(--steel-gray);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-military {
+            background-color: rgba(45, 45, 68, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--uniform-green);
+            border-bottom: 2px solid var(--blood-red);
+            position: relative;
+        }
+        
+        .analysis-title-military {
+            color: var(--gold-braid);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .analysis-title-military:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--blood-red);
+        }
+        
+        /* Таймлайн */
+        .duel-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .duel-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--steel-gray), var(--blood-red), var(--gold-braid), var(--uniform-green));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-event-duel {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-duel:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-duel:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-duel {
+            padding: 20px;
+            background-color: rgba(45, 45, 68, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--blood-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-event-duel:nth-child(odd) .timeline-content-duel {
+            border-left: none;
+            border-right: 4px solid var(--blood-red);
+        }
+        
+        .timeline-content-duel:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(139, 0, 0, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-duel:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--army-bg);
+            border: 4px solid var(--blood-red);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-event-duel:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-duel {
+            color: var(--gold-braid);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Эффект военного парада */
+        .military-parade {
+            animation: paradeMarch 3s infinite alternate;
+        }
+        
+        @keyframes paradeMarch {
+            0%, 100% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 5px var(--gold-braid));
+            }
+            50% { 
+                opacity: 1; 
+                filter: drop-shadow(0 0 10px rgba(139, 0, 0, 0.7));
+            }
+        }
+        
+        /* Кнопки в стиле военных пуговиц */
+        .btn-military {
+            background-color: transparent;
+            color: var(--gold-braid);
+            border: 2px solid var(--uniform-green);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-military:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(85, 107, 47, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-military:hover {
+            color: var(--honor-white);
+            box-shadow: 0 0 15px rgba(85, 107, 47, 0.5);
+            border-color: var(--blood-red);
+        }
+        
+        .btn-military:hover:before {
+            left: 100%;
+        }
+        
+        /* Военные символы */
+        .military-symbol {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, var(--gold-braid) 30%, transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 5px;
+            border: 2px solid var(--uniform-green);
+        }
+        
+        .military-symbol:before {
+            content: '⚔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--blood-red);
+            font-size: 0.8rem;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #141426;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--uniform-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--uniform-green), var(--gold-braid), var(--blood-red), var(--steel-gray), var(--uniform-green));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--gold-braid);
+            font-weight: 600;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .duel-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-duel {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-duel:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-duel:after {
+                left: 21px;
+            }
+            
+            .timeline-event-duel:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .page-border {
+                display: none;
+            }
+            
+            .sabre-slash, .bullet-trace {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты сабель и пуль -->
+    <div class="sabre-slash sabre-1"></div>
+    <div class="sabre-slash sabre-2"></div>
+    <div class="sabre-slash sabre-3"></div>
+    
+    <div class="bullet-trace bullet-1"></div>
+    <div class="bullet-trace bullet-2"></div>
+    <div class="bullet-trace bullet-3"></div>
+    
+    <!-- Границы страницы -->
+    <div class="page-border page-border-top"></div>
+    <div class="page-border page-border-bottom"></div>
+    <div class="page-border page-border-left"></div>
+    <div class="page-border page-border-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-hat-cowboy-side me-2"></i>Поединок
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-medal me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#themes"><i class="fas fa-flag me-1"></i>Темы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title military-title">Поединок</h1>
+                    <p class="hero-subtitle">Повесть о нравственном падении и духовном возрождении офицера в атмосфере армейской казармы начала XX века</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Александр Иванович Куприн | <i class="fas fa-calendar me-2"></i>1905 год | <i class="fas fa-map-marker-alt me-2"></i>Провинциальный гарнизонный город</p>
+                    <a href="#about" class="btn btn-military"><i class="fas fa-arrow-down me-2"></i>Вступить в поединок</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О повести</h2>
+                    <p class="lead">«Поединок» — повесть Александра Ивановича Куприна, опубликованная в 1905 году и ставшая одним из самых значительных произведений о русской армии.</p>
+                    <p>Действие происходит в провинциальном гарнизонном городе накануне Русско-японской войны. Главный герой — молодой подпоручик Георгий Ромашов, который, вопреки ожиданиям, не находит в армии романтики и чести, а сталкивается с пошлостью, жестокостью и деградацией.</p>
+                    <p>Разочарованный армейской жизнью, Ромашов влюбляется в жену своего сослуживца Александру Петровну Николаеву (Шурочку). Эта любовь приводит его к конфликту с её мужем и в конечном итоге — к дуэли, которая становится кульминацией повести.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="military-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=2a0000017a17da9ef0f502a1ae8b131bb827-4666194-images-thumbs&n=13" alt="Военный парад">
+                        <div class="card-body-military">
+                            <h4 class="card-title-military">Критика армейских нравов</h4>
+                            <p>Куприн, сам служивший в армии, создал беспощадный портрет армейской жизни. Он показывает, как казарменная среда калечит человеческие души, превращая офицеров в пьяниц, картежников и самодуров.</p>
+                            <p>«Поединок» стал разоблачением не только армейских, но и общественных пороков России начала XX века. Публикация повести совпала с поражением в Русско-японской войне, что придало ей особую актуальность.</p>
+                            <div class="mt-3">
+                                <span class="military-symbol"></span>
+                                <span class="military-symbol"></span>
+                                <span class="military-symbol"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="quote-military">
+                        <p>"Честь… это, знаете ли, такая… как это сказать… такая штука, которую нельзя ни съесть, ни выпить, ни поцеловать… А без неё жить нельзя, нельзя!"</p>
+                        <p class="text-end mt-3"><em>— Подпоручик Ромашов</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="sabre-divider">
+            <div class="sabre-icon">
+                <i class="fas fa-hat-cowboy-side"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Темы повести -->
+    <section id="themes" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые темы повести</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="military-card text-center p-4 mb-4">
+                        <div class="military-parade mb-3" style="font-size: 2.5rem; color: var(--gold-braid);">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h4>Армейская среда</h4>
+                        <p>Беспощадная критика казарменных нравов, дедовщины, пьянства и морального разложения в русской армии начала XX века.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="military-card text-center p-4 mb-4">
+                        <div class="military-parade mb-3" style="font-size: 2.5rem; color: var(--blood-red);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Любовь и предательство</h4>
+                        <p>Трагическая любовь Ромашова к Шурочке, которая использует его чувства для спасения мужа, приводя героя к гибели.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="military-card text-center p-4 mb-4">
+                        <div class="military-parade mb-3" style="font-size: 2.5rem; color: var(--steel-gray);">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <h4>Личность и система</h4>
+                        <p>Конфликт мыслящей личности с бездушной системой, которая подавляет индивидуальность и превращает человека в винтик.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-military">
+                        <img src="https://avatars.mds.yandex.net/i?id=37ac626f208bce593dd6c8d0f7616753d9813c0c-9577606-images-thumbs&n=13" class="character-image-military" alt="Георгий Ромашов">
+                        <div class="card-body-military">
+                            <h4 class="character-name-military">Георгий Ромашов</h4>
+                            <p class="character-role-military">Подпоручик, главный герой</p>
+                            <p>Мечтательный, честный молодой офицер, разочарованный армейской жизнью. Его внутренний конфликт между идеалами и реальностью приводит к трагедии.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-uniform">Идеалист</span>
+                                <span class="badge bg-dark border border-uniform ms-1">Мечтатель</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-military">
+                        <img src="https://avatars.mds.yandex.net/i?id=e5b37c2b726aae1c6adddfe46e9485d1ac81d56d-5277647-images-thumbs&n=13" class="character-image-military" alt="Александра Николаева">
+                        <div class="card-body-military">
+                            <h4 class="character-name-military">Александра Николаева</h4>
+                            <p class="character-role-military">Шурочка, жена капитана</p>
+                            <p>Умная, красивая, но расчетливая женщина. Влюбляет в себя Ромашова, чтобы спасти мужа от позора, фактически обрекая подпоручика на смерть.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-uniform">Расчетливость</span>
+                                <span class="badge bg-dark border border-uniform ms-1">Жертвенность</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-military">
+                        <img src="https://avatars.mds.yandex.net/i?id=e1ab9ef3d7dbc8305caea23675da532fe938c1b0-5148463-images-thumbs&n=13" class="character-image-military" alt="Владимир Николаев">
+                        <div class="card-body-military">
+                            <h4 class="character-name-military">Владимир Николаев</h4>
+                            <p class="character-role-military">Капитан, муж Шурочки</p>
+                            <p>Честолюбивый, но ограниченный офицер, мечтающий поступить в Академию Генерального штаба. Его карьера оказывается под угрозой из-за Ромашова.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-uniform">Честолюбие</span>
+                                <span class="badge bg-dark border border-uniform ms-1">Ограниченность</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-military">
+                        <img src="https://avatars.mds.yandex.net/i?id=ab4850807d45af8a571db95fda40ea08ff200cfd-4872489-images-thumbs&n=13" class="character-image-military" alt="Василий Назанский">
+                        <div class="card-body-military">
+                            <h4 class="character-name-military">Василий Назанский</h4>
+                            <p class="character-role-military">Поручик, друг Ромашова</p>
+                            <p>Умный, образованный офицер, спивающийся от тоски и бессмысленности армейской жизни. Его философские монологи становятся идеологическим стержнем повести.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-uniform">Философ</span>
+                                <span class="badge bg-dark border border-uniform ms-1">Алкоголик</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-military">
+                        <img src="https://avatars.mds.yandex.net/i?id=8a76f6a196727633a2925e4f25b5b61ae4435de4-9149535-images-thumbs&n=13" class="character-image-military" alt="Бек-Агамалов">
+                        <div class="card-body-military">
+                            <h4 class="character-name-military">Бек-Агамалов</h4>
+                            <p class="character-role-military">Поручик, сослуживец</p>
+                            <p>Грубый, жестокий офицер, олицетворяющий худшие черты армейской среды. Его отношение к солдатам как к скотине вызывает отвращение у Ромашова.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-uniform">Жестокость</span>
+                                <span class="badge bg-dark border border-uniform ms-1">Грубость</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-military">
+                        <img src="https://avatars.mds.yandex.net/i?id=1a93ece403ed3dc73edcd0d7c50ae435c2443e99-5513333-images-thumbs&n=13" class="character-image-military" alt="Раиса Петерсон">
+                        <div class="card-body-military">
+                            <h4 class="character-name-military">Раиса Петерсон</h4>
+                            <p class="character-role-military">Возлюбленная Ромашова</p>
+                            <p>Пошлая, мещанская женщина, связь с которой тяготит Ромашова. Её ревность к Шурочке усугубляет конфликтную ситуацию.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-uniform">Пошлость</span>
+                                <span class="badge bg-dark border border-uniform ms-1">Ревность</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="sabre-divider">
+            <div class="sabre-icon">
+                <i class="fas fa-gun"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология событий</h2>
+            <div class="duel-timeline">
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Прибытие в гарнизон</h4>
+                        <p>Подпоручик Ромашов прибывает в провинциальный гарнизон, полный романтических ожиданий от армейской службы.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Разочарование</h4>
+                        <p>Ромашов сталкивается с реальностью армейской жизни: пьянством, карточными играми, дедовщиной и моральным разложением.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Знакомство с Назанским</h4>
+                        <p>Ромашов знакомится с поручиком Назанским, чьи философские монолиги заставляют его задуматься о смысле жизни и службы.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Встреча с Шурочкой</h4>
+                        <p>На балу Ромашов знакомится с Александрой Петровной Николаевой (Шурочкой), женой капитана Николаева.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Любовь к Шурочке</h4>
+                        <p>Ромашов влюбляется в Шурочку, видя в ней родственную душу, способную понять его идеалы и мечты.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Конфликт с Николаевым</h4>
+                        <p>Николаев узнает о чувствах Ромашова к его жене и вызывает подпоручика на дуэль, защищая свою честь.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Ночь перед дуэлью</h4>
+                        <p>Ромашов проводит ночь в размышлениях о жизни, смерти, любви и чести. Он понимает бессмысленность предстоящей дуэли.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Последняя встреча с Шурочкой</h4>
+                        <p>Шурочка приходит к Ромашову накануне дуэли. Она уговаривает его не отказываться от поединка, чтобы спасти честь её мужа.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Дуэль</h4>
+                        <p>На рассвете происходит дуэль. Ромашов, не желая убивать Николаева, стреляет в воздух, но получает смертельную рану.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Смерть Ромашова</h4>
+                        <p>Ромашов умирает на поле дуэли. Его смерть становится символом гибели чистой, честной личности в жестоком мире.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Реакция общества</h4>
+                        <p>Смерть Ромашова вызывает разные реакции в гарнизоне: одни равнодушны, другие лицемерно сожалеют, третьи понимают трагедию.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-duel">
+                    <div class="timeline-content-duel">
+                        <h4 class="event-title-duel">Отъезд Николаевых</h4>
+                        <p>Николаевы уезжают из гарнизона. Шурочка, добившись своего, испытывает смешанные чувства: облегчение и угрызения совести.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-military">
+        <div class="container">
+            <h2 class="analysis-title-military">Социальный и психологический анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="military-card mb-4">
+                        <div class="card-body-military">
+                            <h4 class="card-title-military">Критика армейской системы</h4>
+                            <p>Куприн, основываясь на собственном опыте службы, создает беспощадный портрет русской армии начала XX века. Он показывает не парадную сторону, а будничную жизнь гарнизона с её пьянством, карточными играми, дедовщиной и моральным разложением.</p>
+                            <p>Армия в изображении Куприна — это система, которая калечит человеческие души. Офицеры деградируют, солдаты превращаются в безмолвных рабов. Честь, долг, патриотизм — всё это пустые слова, прикрывающие пошлость и жестокость.</p>
+                            <p>Публикация «Поединка» в 1905 году, после поражения в Русско-японской войне, стала сенсацией. Многие увидели в повести объяснение причин военных неудач России.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="military-card mb-4">
+                        <div class="card-body-military">
+                            <h4 class="card-title-military">Трагедия «маленького человека»</h4>
+                            <p>Ромашов — типичный «маленький человек» в русской литературе, но с важным отличием: он осознает свою трагедию и пытается ей противостоять. Его внутренний конфликт — это борьба между идеалами молодости и жестокой реальностью.</p>
+                            <p>Куприн показывает, как система уничтожает лучшие человеческие качества: чувство собственного достоинства, способность к любви, стремление к справедливости. Ромашов пытается сохранить свою личность, но оказывается бессильным перед лицом общественных условностей.</p>
+                            <p>Его смерть на дуэли — не просто несчастный случай, а закономерный итог конфликта чистой души с грязным миром.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="quote-military">
+                        <p>"Есть минуты, когда я ясно сознаю, что я живу на свете, что я — человек. И в такие минуты мне хочется сделать что-нибудь хорошее, большое, прекрасное... А назавтра опять будни, опять мелкие заботы, опять пошлость..."</p>
+                        <p class="text-end mt-3"><em>— Подпоручик Ромашов</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 military-parade" style="font-size: 3rem; color: var(--gold-braid);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Философия Назанского</h4>
+                        <p>Монологи Назанского — философский стержень повести. Его идеи о свободе, любви, смысле жизни контрастируют с армейской пошлостью.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 military-parade" style="font-size: 3rem; color: var(--blood-red);">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4>Образ Шурочки</h4>
+                        <p>Шурочка — сложный женский образ. С одной стороны, она жертва обстоятельств, с другой — расчетливая женщина, жертвующая Ромашовым ради мужа.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 military-parade" style="font-size: 3rem; color: var(--steel-gray);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Коллективный портрет</h4>
+                        <p>Куприн создает галерею армейских типов: жестокий Бек-Агамалов, ограниченный Николаев, спивающийся философ Назанский.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Поединок" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">А.И. Куприн «Поединок» (1905)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-military me-3"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.military-card, .character-card-military, .timeline-event-duel').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект сабельных взмахов
+            function triggerSabre() {
+                const sabres = document.querySelectorAll('.sabre-slash');
+                sabres.forEach(sabre => {
+                    sabre.style.animation = 'none';
+                    setTimeout(() => {
+                        sabre.style.animation = 'sabreFlash 15s infinite';
+                    }, 10);
+                });
+            }
+            
+            // Случайные сабельные взмахи
+            setInterval(triggerSabre, Math.random() * 10000 + 5000);
+            
+            // Эффект пуль
+            const bullets = document.querySelectorAll('.bullet-trace');
+            bullets.forEach((bullet, index) => {
+                bullet.style.animationDelay = `${index * 4}s`;
+            });
+            
+            // Эффект военного парада
+            const paradeElements = document.querySelectorAll('.military-parade');
+            paradeElements.forEach(el => {
+                setInterval(() => {
+                    el.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

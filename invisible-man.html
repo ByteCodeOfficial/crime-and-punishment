@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Человек-невидимка - Герберт Уэллс</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --invisible-bg: #1a1a2e;
+            --invisible-card: #2d2d44;
+            --transparent-blue: #87ceeb;
+            --ghost-white: #f8f8ff;
+            --shadow-gray: #696969;
+            --science-cyan: #00bcd4;
+            --bandage-color: #f5deb3;
+            --madness-red: #dc143c;
+            --fog-color: #dcdcdc;
+        }
+        
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background-color: var(--invisible-bg);
+            color: var(--ghost-white);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(135, 206, 235, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(220, 220, 220, 0.08) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 30c16.569 0 30 13.431 30 30 0 16.569-13.431 30-30 30-16.569 0-30-13.431-30-30 0-16.569 13.431-30 30-30z' fill='none' stroke='%2387ceeb' stroke-width='1' stroke-opacity='0.05' stroke-dasharray='5,5'/%3E%3Cpath d='M45 45c0-8.284 6.716-15 15-15 8.284 0 15 6.716 15 15 0 8.284-6.716 15-15 15-8.284 0-15-6.716-15-15z' fill='none' stroke='%23dcdcdc' stroke-width='1' stroke-opacity='0.05' stroke-dasharray='3,3'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект невидимости (исчезающие элементы) */
+        .fading-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+            animation: fadeInOut 8s infinite ease-in-out;
+        }
+        
+        .fade-1 {
+            top: 10%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--transparent-blue) 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+        
+        .fade-2 {
+            top: 60%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--fog-color) 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 2s;
+        }
+        
+        .fade-3 {
+            bottom: 20%;
+            left: 15%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--science-cyan) 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 4s;
+        }
+        
+        .fade-4 {
+            top: 30%;
+            right: 30%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, var(--ghost-white) 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 6s;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.05; transform: scale(0.8); }
+            50% { opacity: 0.2; transform: scale(1); }
+        }
+        
+        /* Эффект контуров (как невидимый человек под бинтами) */
+        .contour {
+            position: fixed;
+            width: 200px;
+            height: 300px;
+            border: 2px dashed rgba(135, 206, 235, 0.3);
+            border-radius: 10px;
+            z-index: -1;
+            opacity: 0.1;
+            animation: contourPulse 15s infinite ease-in-out;
+            filter: blur(1px);
+        }
+        
+        .contour-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .contour-2 {
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+        
+        @keyframes contourPulse {
+            0%, 100% { opacity: 0.05; transform: translateY(0); }
+            50% { opacity: 0.15; transform: translateY(-20px); }
+        }
+        
+        /* Бордюры в стиле прозрачности */
+        .page-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .page-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--shadow-gray), var(--transparent-blue), var(--science-cyan), var(--fog-color), var(--shadow-gray));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(135, 206, 235, 0.5);
+        }
+        
+        .page-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--shadow-gray), var(--fog-color), var(--science-cyan), var(--transparent-blue), var(--shadow-gray));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(220, 220, 220, 0.5);
+        }
+        
+        .page-border-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--shadow-gray), var(--transparent-blue), var(--science-cyan), var(--fog-color), var(--shadow-gray));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(135, 206, 235, 0.5);
+        }
+        
+        .page-border-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            background: linear-gradient(0deg, var(--shadow-gray), var(--fog-color), var(--science-cyan), var(--transparent-blue), var(--shadow-gray));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(220, 220, 220, 0.5);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Marcellus SC', serif;
+            font-weight: 400;
+            position: relative;
+            letter-spacing: 1px;
+            color: var(--ghost-white);
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+        }
+        
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95) !important;
+            border-bottom: 1px solid var(--transparent-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.5rem;
+            color: var(--transparent-blue) !important;
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--transparent-blue), var(--science-cyan), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--transparent-blue) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--transparent-blue);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.85)),
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--transparent-blue);
+        }
+        
+        /* Эффект невидимого текста */
+        .invisible-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .invisible-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--transparent-blue), var(--science-cyan), var(--fog-color), var(--transparent-blue), transparent);
+            box-shadow: 0 0 15px rgba(135, 206, 235, 0.7);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--ghost-white);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(135, 206, 235, 0.7),
+                0 0 40px rgba(220, 220, 220, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле научных записей */
+        .science-card {
+            background-color: var(--invisible-card);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--science-cyan);
+        }
+        
+        .science-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(135, 206, 235, 0.3),
+                0 0 0 1px rgba(248, 248, 255, 0.2);
+            border-left: 5px solid var(--transparent-blue);
+        }
+        
+        .science-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--shadow-gray), var(--transparent-blue), var(--science-cyan), var(--fog-color), var(--transparent-blue));
+            z-index: 2;
+        }
+        
+        .science-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.2) brightness(0.9);
+            transition: all 0.5s;
+        }
+        
+        .science-card:hover img {
+            filter: grayscale(10%) contrast(1.3) brightness(1);
+        }
+        
+        .card-body-science {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(45, 45, 68, 0.9);
+        }
+        
+        .card-body-science:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(135, 206, 235, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 188, 212, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card-title-science {
+            color: var(--transparent-blue);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Marcellus SC', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title-science:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--science-cyan);
+        }
+        
+        /* Цитаты в стиле лабораторных записей */
+        .quote-lab {
+            background-color: rgba(45, 45, 68, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--ghost-white);
+            border-left: 8px solid var(--science-cyan);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote-lab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(135, 206, 235, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 188, 212, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .quote-lab p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-lab:after {
+            content: '?';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--transparent-blue);
+            opacity: 0.3;
+            font-family: serif;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде бинтов */
+        .bandage-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .bandage-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--bandage-color), var(--transparent-blue), var(--science-cyan), var(--bandage-color), transparent);
+            z-index: 0;
+        }
+        
+        .bandage-icon {
+            display: inline-block;
+            background-color: var(--invisible-bg);
+            padding: 0 30px;
+            color: var(--transparent-blue);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+        }
+        
+        /* Секция персонажей */
+        .character-card-science {
+            background-color: var(--invisible-card);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid var(--science-cyan);
+        }
+        
+        .character-card-science:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(135, 206, 235, 0.3),
+                0 0 0 1px rgba(248, 248, 255, 0.2);
+        }
+        
+        .character-image-science {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1) brightness(0.85);
+            transition: all 0.5s;
+        }
+        
+        .character-card-science:hover .character-image-science {
+            filter: grayscale(20%) contrast(1.2) brightness(0.95);
+        }
+        
+        .character-name-science {
+            color: var(--transparent-blue);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Marcellus SC', serif;
+        }
+        
+        .character-role-science {
+            color: var(--science-cyan);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-science {
+            background-color: rgba(45, 45, 68, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--transparent-blue);
+            border-bottom: 2px solid var(--science-cyan);
+            position: relative;
+        }
+        
+        .analysis-title-science {
+            color: var(--transparent-blue);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .analysis-title-science:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--science-cyan);
+        }
+        
+        /* Таймлайн */
+        .invisible-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .invisible-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--shadow-gray), var(--transparent-blue), var(--science-cyan), var(--fog-color), var(--transparent-blue));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-event-invisible {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-invisible:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-invisible:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-invisible {
+            padding: 20px;
+            background-color: rgba(45, 45, 68, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--science-cyan);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-event-invisible:nth-child(odd) .timeline-content-invisible {
+            border-left: none;
+            border-right: 4px solid var(--science-cyan);
+        }
+        
+        .timeline-content-invisible:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(135, 206, 235, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-invisible:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--invisible-bg);
+            border: 4px solid var(--science-cyan);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px rgba(135, 206, 235, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-event-invisible:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-invisible {
+            color: var(--transparent-blue);
+            margin-bottom: 10px;
+            font-family: 'Marcellus SC', serif;
+        }
+        
+        /* Эффект исчезающих элементов */
+        .fade-in-out {
+            animation: fadeElement 5s infinite alternate;
+        }
+        
+        @keyframes fadeElement {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Кнопки в стиле научных приборов */
+        .btn-science {
+            background-color: transparent;
+            color: var(--transparent-blue);
+            border: 2px solid var(--science-cyan);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Marcellus SC', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-science:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135, 206, 235, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-science:hover {
+            color: var(--ghost-white);
+            box-shadow: 0 0 15px rgba(135, 206, 235, 0.5);
+        }
+        
+        .btn-science:hover:before {
+            left: 100%;
+        }
+        
+        /* Символы невидимости */
+        .invisible-symbol {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, var(--transparent-blue) 30%, transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 5px;
+            opacity: 0.7;
+        }
+        
+        .invisible-symbol:before {
+            content: '○';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--science-cyan);
+            font-size: 1rem;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #141426;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--transparent-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--shadow-gray), var(--transparent-blue), var(--science-cyan), var(--fog-color), var(--shadow-gray));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--transparent-blue);
+            font-weight: 600;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .invisible-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-invisible {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-invisible:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-invisible:after {
+                left: 21px;
+            }
+            
+            .timeline-event-invisible:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .page-border {
+                display: none;
+            }
+            
+            .fading-element, .contour {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты невидимости -->
+    <div class="fading-element fade-1"></div>
+    <div class="fading-element fade-2"></div>
+    <div class="fading-element fade-3"></div>
+    <div class="fading-element fade-4"></div>
+    
+    <div class="contour contour-1"></div>
+    <div class="contour contour-2"></div>
+    
+    <!-- Границы страницы -->
+    <div class="page-border page-border-top"></div>
+    <div class="page-border page-border-bottom"></div>
+    <div class="page-border page-border-left"></div>
+    <div class="page-border page-border-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-eye-slash me-2"></i>Человек-невидимка
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-flask me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#science"><i class="fas fa-atom me-1"></i>Наука</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title invisible-title">Человек-невидимка</h1>
+                    <p class="hero-subtitle">Научно-фантастический роман о физике, открывшем секрет невидимости и погубившем себя своим же изобретением</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Герберт Уэллс | <i class="fas fa-calendar me-2"></i>1897 год | <i class="fas fa-map-marker-alt me-2"></i>Англия, Айпинг</p>
+                    <a href="#about" class="btn btn-science"><i class="fas fa-arrow-down me-2"></i>Увидеть невидимое</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О романе</h2>
+                    <p class="lead">«Человек-невидимка» — научно-фантастический роман Герберта Уэллса, впервые опубликованный в 1897 году.</p>
+                    <p>История начинается в английской деревне Айпинг, куда приезжает загадочный человек по имени Гриффин. Он полностью закутан в одежду, его лицо скрыто повязками, и он снимает комнату в местной гостинице.</p>
+                    <p>Постепенно выясняется, что Гриффин — талантливый физик, открывший способ делать предметы невидимыми. Экспериментируя на себе, он становится первым человеком-невидимкой, но это открытие приносит ему не славу и богатство, а безумие и гибель.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="science-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=06ea70c1e03e7812602a4514ca9f8f1c939a0922-5297283-images-thumbs&n=13" alt="Научная лаборатория">
+                        <div class="card-body-science">
+                            <h4 class="card-title-science">Наука без морали</h4>
+                            <p>Гриффин представляет тип ученого-одиночки, одержимого своей идеей и пренебрегающего этическими нормами. Его невидимость — это не только физическое состояние, но и метафора социальной изоляции.</p>
+                            <p>Уэллс предупреждает об опасности научных открытий, не ограниченных моралью. Невидимость дает Гриффину иллюзию всесилия, но в действительности делает его уязвимым и одиноким.</p>
+                            <div class="mt-3">
+                                <span class="invisible-symbol"></span>
+                                <span class="invisible-symbol"></span>
+                                <span class="invisible-symbol"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="quote-lab">
+                        <p>"Я стал невидимкой, и я должен был жить в мире, который готовился ко мне как к монстру. Каждый дверной замок, каждая запертая дверь, каждая тщательно охраняемая вещь были вызовом моему могуществу."</p>
+                        <p class="text-end mt-3"><em>— Гриффин, Человек-невидимка</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="bandage-divider">
+            <div class="bandage-icon">
+                <i class="fas fa-band-aid"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Научные аспекты -->
+    <section id="science" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Научные идеи романа</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="science-card text-center p-4 mb-4">
+                        <div class="fade-in-out mb-3" style="font-size: 2.5rem; color: var(--science-cyan);">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                        <h4>Оптика и преломление</h4>
+                        <p>Теория невидимости основана на идее изменения коэффициента преломления тканей тела, чтобы свет проходил сквозь них без отражения.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="science-card text-center p-4 mb-4">
+                        <div class="fade-in-out mb-3" style="font-size: 2.5rem; color: var(--transparent-blue);">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h4>Химические эксперименты</h4>
+                        <p>Гриффин использует сложные химические соединения для обесцвечивания тканей и изменения их оптических свойств.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="science-card text-center p-4 mb-4">
+                        <div class="fade-in-out mb-3" style="font-size: 2.5rem; color: var(--fog-color);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Психология изоляции</h4>
+                        <p>Исследование психических последствий социальной изоляции и потери человеческого облика.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-science">
+                        <img src="https://avatars.mds.yandex.net/i?id=38226076f4d8422e837e950ceee9b3e381a36c92-7062428-images-thumbs&n=13" class="character-image-science" alt="Гриффин">
+                        <div class="card-body-science">
+                            <h4 class="character-name-science">Гриффин</h4>
+                            <p class="character-role-science">Человек-невидимка, ученый</p>
+                            <p>Талантливый физик, открывший секрет невидимости. Его изобретение приводит к социальной изоляции, паранойе и постепенному спуску в безумие.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-science">
+                        <img src="https://avatars.mds.yandex.net/i?id=8cf3648d7519cce83c8615b8dffa91f2fa00b9bc-5234999-images-thumbs&n=13" class="character-image-science" alt="Доктор Кемп">
+                        <div class="card-body-science">
+                            <h4 class="character-name-science">Доктор Кемп</h4>
+                            <p class="character-role-science">Бывший однокурсник Гриффина</p>
+                            <p>Ученый, к которому обращается Гриффин за помощью. Вначале сочувствует ему, но позже становится его главным противником.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-science">
+                        <img src="https://avatars.mds.yandex.net/i?id=b0a01fab0b44eae731910a01742c2b5cfa17cf91-5883346-images-thumbs&n=13" class="character-image-science" alt="Миссис Холл">
+                        <div class="card-body-science">
+                            <h4 class="character-name-science">Миссис Холл</h4>
+                            <p class="character-role-science">Хозяйка гостиницы в Айпинге</p>
+                            <p>Первая, кто сталкивается с загадочным постояльцем. Её любопытство и подозрительность приводят к разоблачению Гриффина.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-science">
+                        <img src="https://avatars.mds.yandex.net/i?id=75e7403270f91df02cd3310b4fe78abbdd26469f-9821502-images-thumbs&n=13" class="character-image-science" alt="Полковник Эдей">
+                        <div class="card-body-science">
+                            <h4 class="character-name-science">Полковник Эдей</h4>
+                            <p class="character-role-science">Офицер полиции</p>
+                            <p>Возглавляет охоту на человека-невидимку. Представляет рациональный, организованный подход к поимке Гриффина.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-science">
+                        <img src="https://avatars.mds.yandex.net/i?id=d4d7cacfb6e30746142b0ec90b8e11419686e2da-5207170-images-thumbs&n=13" class="character-image-science" alt="Марвел">
+                        <div class="card-body-science">
+                            <h4 class="character-name-science">Марвел</h4>
+                            <p class="character-role-science">Бродяга, помощник Гриффина</p>
+                            <p>Бездомный, которого Гриффин принуждает быть своим помощником. Его страх и корысть играют ключевую роль в развитии сюжета.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-science">
+                        <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/5a293372-72d5-440e-aee9-32256c998954/1920x" class="character-image-science" alt="Доктор Хиллери">
+                        <div class="card-body-science">
+                            <h4 class="character-name-science">Доктор Хиллери</h4>
+                            <p class="character-role-science">Ученый, наставник Гриффина</p>
+                            <p>Первый, кто узнает об открытии Гриффина. Его смерть от рук невидимки становится поворотным моментом в романе.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="bandage-divider">
+            <div class="bandage-icon">
+                <i class="fas fa-user-secret"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология превращения в невидимку</h2>
+            <div class="invisible-timeline">
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Начало исследований</h4>
+                        <p>Гриффин начинает исследования в области оптики и преломления света, стремясь открыть секрет невидимости.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Первые успехи</h4>
+                        <p>Гриффин добивается успеха в обесцвечивании тканей животных, но сталкивается с проблемой возвращения цвета.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Эксперимент на себе</h4>
+                        <p>Отчаявшись получить финансирование, Гриффин решает испытать свой метод на себе, принимая особый химический состав.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Превращение</h4>
+                        <p>Гриффин постепенно становится невидимым, наблюдая, как его тело исчезает в зеркале.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Пожар в лаборатории</h4>
+                        <p>Пожар уничтожает лабораторию Гриффина и все его записи, делая процесс необратимым.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Прибытие в Айпинг</h4>
+                        <p>Гриффин приезжает в деревню Айпинг, пытаясь найти уединение и продолжить исследования по возвращению видимости.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Разоблачение</h4>
+                        <p>Жители Айпинга начинают подозревать неладное, и Гриффин вынужден сбросить свою маскировку, открывшись как невидимка.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Бегство из Айпинга</h4>
+                        <p>Гриффин сбегает из деревни, начав жизнь изгоя, вынужденного скрываться от людей.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Встреча с Кемпом</h4>
+                        <p>Гриффин находит своего бывшего однокурсника доктора Кемпа и раскрывает ему свою историю.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">«Эпоха террора»</h4>
+                        <p>Гриффин объявляет начало «эпохи террора», планируя использовать свою невидимость для установления власти.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Охота на невидимку</h4>
+                        <p>Полиция начинает масштабную охоту на Гриффина, используя различные методы для обнаружения невидимого человека.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-invisible">
+                    <div class="timeline-content-invisible">
+                        <h4 class="event-title-invisible">Гибель Гриффина</h4>
+                        <p>Гриффин погибает от рук разъяренной толпы, и его тело постепенно становится видимым после смерти.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-science">
+        <div class="container">
+            <h2 class="analysis-title-science">Философский и социальный анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="science-card mb-4">
+                        <div class="card-body-science">
+                            <h4 class="card-title-science">Трагедия гения</h4>
+                            <p>Гриффин — классический пример трагедии гения, чье открытие приносит не благо, а разрушение. Его интеллект значительно опережает моральное развитие, что делает его опасным для себя и окружающих.</p>
+                            <p>Уэллс показывает, как научное открытие, лишенное этического основания, превращается в проклятие. Невидимость не приносит Гриффину свободы, а наоборот — делает его рабом своего состояния.</p>
+                            <p>Роман предвосхищает многие этические вопросы современной науки: где границы допустимого в экспериментах? Кто несет ответственность за последствия открытий?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="science-card mb-4">
+                        <div class="card-body-science">
+                            <h4 class="card-title-science">Социальная изоляция</h4>
+                            <p>Невидимость становится метафорой социальной изоляции. Гриффин теряет не только физический облик, но и человеческую связь с миром. Он становится наблюдателем, но не участником жизни.</p>
+                            <p>Уэллс исследует, как отсутствие социальных связей и ответственности приводит к деградации личности. Гриффин, лишенный «зеркала» общества, теряет моральные ориентиры.</p>
+                            <p>Роман задает вопрос: что делает человека человеком? Видимая форма или внутренняя сущность? Гриффин теряет и то, и другое.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="quote-lab">
+                        <p>"Я был невидимкой до того, как стал невидимкой. Я был нищим студентом, которого никто не замечал. Теперь, когда я действительно невидим, мир заметил меня, но только чтобы уничтожить."</p>
+                        <p class="text-end mt-3"><em>— Гриффин</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 fade-in-out" style="font-size: 3rem; color: var(--science-cyan);">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4>Критика науки</h4>
+                        <p>Предупреждение об опасности неконтролируемого научного прогресса без этических ограничений.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 fade-in-out" style="font-size: 3rem; color: var(--transparent-blue);">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <h4>Идентичность и отчуждение</h4>
+                        <p>Исследование потери идентичности и социального отчуждения в современном мире.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 fade-in-out" style="font-size: 3rem; color: var(--fog-color);">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h4>Власть и ответственность</h4>
+                        <p>Тема абсолютной власти, которая развращает абсолютно, особенно когда она невидима.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Человек-невидимка" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Герберт Уэллс «Человек-невидимка» (1897)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-science"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.science-card, .character-card-science, .timeline-event-invisible').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект мерцания для элементов
+            const fadeElements = document.querySelectorAll('.fade-in-out');
+            fadeElements.forEach(el => {
+                setInterval(() => {
+                    el.style.opacity = Math.random() * 0.3 + 0.7;
+                }, 500);
+            });
+            
+            // Анимация исчезающих элементов
+            const fadingElements = document.querySelectorAll('.fading-element');
+            fadingElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

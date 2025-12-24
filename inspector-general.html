@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ревизор - Николай Гоголь</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=UnifrakturMaguntia&family=Old+Standard+TT:wght@400;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --revizor-bg: #1a1200;
+            --revizor-card: #2d2400;
+            --imperial-gold: #ffd700;
+            --bureaucrat-green: #004225;
+            --paper-yellow: #f5f5dc;
+            --ink-black: #0a0a0a;
+            --russian-red: #8b0000;
+            --tsarist-purple: #4b0082;
+            --bribe-silver: #c0c0c0;
+            --comedy-orange: #ff8c00;
+        }
+        
+        body {
+            font-family: 'Old Standard TT', serif;
+            background-color: var(--revizor-bg);
+            color: var(--paper-yellow);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 85% 75%, rgba(139, 0, 0, 0.04) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10h80v80h-80z' fill='none' stroke='%23ffd700' stroke-width='1' stroke-opacity='0.1'/%3E%3Cpath d='M20 20h60v60h-60z' fill='none' stroke='%238b0000' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект летающих бумаг */
+        .paper-fly {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+            width: 100px;
+            height: 140px;
+            background-color: var(--paper-yellow);
+            transform: rotate(var(--rotation));
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            animation: paperFloat 25s infinite linear;
+        }
+        
+        .paper-fly:before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(139, 0, 0, 0.2);
+        }
+        
+        .paper-1 {
+            top: 10%;
+            left: 5%;
+            --rotation: 15deg;
+            animation-duration: 30s;
+        }
+        
+        .paper-2 {
+            top: 20%;
+            right: 10%;
+            --rotation: -10deg;
+            animation-duration: 35s;
+        }
+        
+        .paper-3 {
+            bottom: 30%;
+            left: 15%;
+            --rotation: 5deg;
+            animation-duration: 40s;
+        }
+        
+        .paper-4 {
+            top: 40%;
+            right: 30%;
+            --rotation: -15deg;
+            animation-duration: 45s;
+        }
+        
+        @keyframes paperFloat {
+            0% { transform: translateY(0) translateX(0) rotate(var(--rotation)); }
+            25% { transform: translateY(-50px) translateX(30px) rotate(calc(var(--rotation) + 5deg)); }
+            50% { transform: translateY(0) translateX(60px) rotate(calc(var(--rotation) - 5deg)); }
+            75% { transform: translateY(50px) translateX(30px) rotate(calc(var(--rotation) + 10deg)); }
+            100% { transform: translateY(0) translateX(0) rotate(var(--rotation)); }
+        }
+        
+        /* Эффект чернильных клякс */
+        .ink-blot {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--ink-black) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            filter: blur(5px);
+        }
+        
+        .blot-1 {
+            top: 15%;
+            left: 10%;
+        }
+        
+        .blot-2 {
+            bottom: 20%;
+            right: 15%;
+        }
+        
+        /* Бордюры в стиле императорских узоров */
+        .imperial-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            background: linear-gradient(90deg, var(--imperial-gold), var(--russian-red), var(--tsarist-purple), var(--imperial-gold));
+            background-size: 200% 200%;
+            animation: imperialFlow 5s linear infinite;
+        }
+        
+        @keyframes imperialFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .imperial-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        .imperial-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            box-shadow: 0 0 10px var(--russian-red);
+        }
+        
+        .imperial-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 8px;
+            box-shadow: 0 0 10px var(--tsarist-purple);
+        }
+        
+        .imperial-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 8px;
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'IM Fell English SC', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 1px;
+            color: var(--imperial-gold);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        
+        .navbar {
+            background-color: rgba(26, 18, 0, 0.95) !important;
+            border-bottom: 1px solid var(--imperial-gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .navbar-brand {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 1.8rem;
+            color: var(--imperial-gold) !important;
+            text-shadow: 0 0 10px var(--imperial-gold);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--imperial-gold), var(--russian-red), transparent);
+            box-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        .nav-link {
+            color: var(--paper-yellow) !important;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'IM Fell English SC', serif;
+        }
+        
+        .nav-link:hover {
+            color: var(--imperial-gold) !important;
+            text-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--imperial-gold);
+            transition: width 0.3s;
+            box-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(26, 18, 0, 0.9), rgba(26, 18, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1576086961374-8c61c4c573c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--imperial-gold);
+        }
+        
+        /* Эффект позолоты в герое */
+        .gilding-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 40%, rgba(255, 215, 0, 0.05) 50%, transparent 60%),
+                linear-gradient(-45deg, transparent 40%, rgba(139, 0, 0, 0.05) 50%, transparent 60%);
+            animation: gildingMove 25s infinite linear;
+            pointer-events: none;
+        }
+        
+        @keyframes gildingMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--imperial-gold);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 20px var(--imperial-gold),
+                0 0 30px var(--russian-red);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--imperial-gold), var(--russian-red), var(--tsarist-purple), var(--imperial-gold), transparent);
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--paper-yellow);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле бюрократических документов */
+        .document-card {
+            background-color: var(--revizor-card);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--imperial-gold);
+        }
+        
+        .document-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(255, 215, 0, 0.3),
+                0 0 0 1px var(--imperial-gold),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            border-left: 5px solid var(--russian-red);
+        }
+        
+        .document-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--imperial-gold), var(--russian-red), var(--tsarist-purple), var(--imperial-gold));
+            z-index: 2;
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        .document-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.2) brightness(0.8) hue-rotate(10deg);
+            transition: all 0.5s;
+        }
+        
+        .document-card:hover img {
+            filter: sepia(20%) contrast(1.3) brightness(0.9) hue-rotate(5deg);
+        }
+        
+        .card-body-doc {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(45, 36, 0, 0.9);
+        }
+        
+        .card-body-doc:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--paper-yellow) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+        
+        .card-title-doc {
+            color: var(--imperial-gold);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'IM Fell English SC', serif;
+            position: relative;
+            padding-bottom: 10px;
+            z-index: 1;
+        }
+        
+        .card-title-doc:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--imperial-gold);
+            box-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        /* Цитаты в стиле официальных бумаг */
+        .official-quote {
+            background-color: rgba(45, 36, 0, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--paper-yellow);
+            border-left: 8px solid var(--imperial-gold);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+            font-family: 'Old Standard TT', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .official-quote:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .official-quote p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .official-quote:after {
+            content: '✍';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--imperial-gold);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде печатей */
+        .seal-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .seal-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--imperial-gold), var(--russian-red), var(--tsarist-purple), var(--imperial-gold), transparent);
+            z-index: 0;
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        .seal-icon {
+            display: inline-block;
+            background-color: var(--revizor-bg);
+            padding: 0 30px;
+            color: var(--imperial-gold);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        /* Секция персонажей */
+        .character-card-revizor {
+            background-color: var(--revizor-card);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            border-top: 3px solid var(--imperial-gold);
+        }
+        
+        .character-card-revizor:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(255, 215, 0, 0.3),
+                0 0 0 1px var(--imperial-gold),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+        }
+        
+        .character-image-revizor {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(50%) contrast(1.1) brightness(0.8) hue-rotate(10deg);
+            transition: all 0.5s;
+        }
+        
+        .character-card-revizor:hover .character-image-revizor {
+            filter: sepia(30%) contrast(1.2) brightness(0.9) hue-rotate(5deg);
+        }
+        
+        .character-name-revizor {
+            color: var(--imperial-gold);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'IM Fell English SC', serif;
+            text-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        .character-role-revizor {
+            color: var(--russian-red);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-revizor {
+            background-color: rgba(45, 36, 0, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--imperial-gold);
+            border-bottom: 2px solid var(--imperial-gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analysis-section-revizor:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .analysis-title-revizor {
+            color: var(--imperial-gold);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            z-index: 1;
+        }
+        
+        .analysis-title-revizor:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--imperial-gold);
+            box-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        /* Таймлайн комедии */
+        .revizor-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .revizor-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--imperial-gold), var(--russian-red), var(--tsarist-purple), var(--imperial-gold));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        .timeline-event-revizor {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-revizor:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-revizor:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-revizor {
+            padding: 20px;
+            background-color: rgba(45, 36, 0, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--imperial-gold);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .timeline-event-revizor:nth-child(odd) .timeline-content-revizor {
+            border-left: none;
+            border-right: 4px solid var(--imperial-gold);
+        }
+        
+        .timeline-content-revizor:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(255, 215, 0, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-revizor:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--revizor-bg);
+            border: 4px solid var(--imperial-gold);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px var(--imperial-gold);
+            z-index: 1;
+        }
+        
+        .timeline-event-revizor:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-revizor {
+            color: var(--imperial-gold);
+            margin-bottom: 10px;
+            font-family: 'IM Fell English SC', serif;
+            text-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        /* Эффект сверкания золота */
+        .gold-glow {
+            animation: goldPulse 3s infinite alternate;
+        }
+        
+        @keyframes goldPulse {
+            0%, 100% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 5px var(--imperial-gold));
+            }
+            50% { 
+                opacity: 1; 
+                filter: drop-shadow(0 0 15px var(--russian-red)) 
+                        drop-shadow(0 0 25px var(--comedy-orange));
+            }
+        }
+        
+        /* Кнопки в стиле официальных документов */
+        .btn-revizor {
+            background-color: transparent;
+            color: var(--imperial-gold);
+            border: 2px solid var(--imperial-gold);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'IM Fell English SC', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-revizor:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-revizor:hover {
+            color: var(--paper-yellow);
+            box-shadow: 0 0 15px var(--imperial-gold),
+                        inset 0 0 10px rgba(255, 215, 0, 0.2);
+            text-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        .btn-revizor:hover:before {
+            left: 100%;
+        }
+        
+        /* Футер с эффектом позолоты */
+        footer {
+            background-color: #0f0a00;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--imperial-gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--imperial-gold), var(--russian-red), var(--tsarist-purple), var(--imperial-gold));
+            box-shadow: 0 0 10px var(--imperial-gold);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--imperial-gold);
+            font-weight: 600;
+            text-shadow: 0 0 5px var(--imperial-gold);
+        }
+        
+        /* Секция пороков */
+        .vices-section {
+            background: linear-gradient(135deg, rgba(45, 36, 0, 0.9), rgba(26, 18, 0, 0.9));
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+        }
+        
+        .vice-item {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .vice-icon {
+            font-size: 2.5rem;
+            color: var(--imperial-gold);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .vice-name {
+            color: var(--russian-red);
+            font-family: 'IM Fell English SC', serif;
+            margin-bottom: 10px;
+        }
+        
+        /* Печати как декоративные элементы */
+        .seal {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle, var(--russian-red) 30%, transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 5px;
+            border: 2px solid var(--imperial-gold);
+        }
+        
+        .seal:before {
+            content: '⚜';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.8rem;
+            color: var(--imperial-gold);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .revizor-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-revizor {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-revizor:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-revizor:after {
+                left: 21px;
+            }
+            
+            .timeline-event-revizor:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .imperial-border {
+                display: none;
+            }
+            
+            .paper-fly {
+                display: none;
+            }
+        }
+        
+        /* Эффект старых чернил */
+        .ink-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 80%, var(--ink-black) 2px, transparent 2px),
+                radial-gradient(circle at 40% 20%, var(--russian-red) 2px, transparent 2px),
+                radial-gradient(circle at 60% 50%, var(--bureaucrat-green) 2px, transparent 2px),
+                radial-gradient(circle at 80% 30%, var(--tsarist-purple) 2px, transparent 2px);
+            background-size: 300px 300px;
+            animation: inkMove 30s infinite linear;
+        }
+        
+        @keyframes inkMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 300px 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты бумаг и чернил -->
+    <div class="ink-overlay"></div>
+    
+    <div class="paper-fly paper-1"></div>
+    <div class="paper-fly paper-2"></div>
+    <div class="paper-fly paper-3"></div>
+    <div class="paper-fly paper-4"></div>
+    
+    <div class="ink-blot blot-1"></div>
+    <div class="ink-blot blot-2"></div>
+    
+    <div class="imperial-border imperial-top"></div>
+    <div class="imperial-border imperial-bottom"></div>
+    <div class="imperial-border imperial-left"></div>
+    <div class="imperial-border imperial-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-scroll me-2"></i>Ревизор
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-theater-masks me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#vices"><i class="fas fa-skull-crossbones me-1"></i>Пороки</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="gilding-overlay"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title">Ревизор</h1>
+                    <p class="hero-subtitle">Комедия в пяти действиях, разоблачающая пороки чиновничества Российской империи</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Николай Васильевич Гоголь | <i class="fas fa-calendar me-2"></i>1836 год | <i class="fas fa-map-marker-alt me-2"></i>Российская империя, уездный город</p>
+                    <a href="#about" class="btn btn-revizor"><i class="fas fa-arrow-down me-2"></i>В мир чиновников</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О комедии</h2>
+                    <p class="lead">«Ревизор» — комедия в пяти действиях Николая Васильевича Гоголя, впервые поставленная в Александринском театре в Санкт-Петербурге 19 апреля 1836 года.</p>
+                    <p>Сюжет основан на анекдотическом случае, рассказанном Гоголю Пушкиным. В уездный город, из которого «хоть три года скачи, ни до какого государства не доедешь», приезжает молодой человек Хлестаков, которого местные чиновники принимают за ревизора из Петербурга.</p>
+                    <p>Страх перед разоблачением заставляет городничего и других чиновников унижаться перед мнимым ревизором, давать ему взятки и всячески ему угождать. Комедия заканчивается знаменитой немой сценой, когда настоящий ревизор прибывает в город.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="document-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=8b19d1cc89701974cef81a3b6d74f768ccc5bbf9-10021482-images-thumbs&n=13" alt="Российская империя 19 века">
+                        <div class="card-body-doc">
+                            <h4 class="card-title-doc">Сатира на бюрократию</h4>
+                            <p>«Ревизор» стал одним из самых ярких сатирических произведений в русской литературе. Гоголь высмеивает не отдельных чиновников, а всю систему государственной власти, построенную на взяточничестве, казнокрадстве и лицемерии.</p>
+                            <p>Каждый персонаж комедии олицетворяет определённый порок чиновничества, создавая собирательный образ коррумпированной системы.</p>
+                            <div class="mt-3">
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="official-quote">
+                        <p>"Над кем смеётесь? Над собой смеётесь!" — воскликнул Гоголь, подчёркивая, что комедия направлена не против отдельных лиц, а против всеобщих пороков, присущих человеческому обществу.</p>
+                        <p class="text-end mt-3"><em>— Н.В. Гоголь о «Ревизоре»</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="seal-divider">
+            <div class="seal-icon">
+                <i class="fas fa-theater-masks"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Пороки чиновников -->
+    <section id="vices" class="vices-section">
+        <div class="container">
+            <h2 class="mb-5 text-center">Пороки, высмеиваемые в комедии</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="vice-item">
+                        <div class="vice-icon gold-glow">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h4 class="vice-name">Взяточничество</h4>
+                        <p>Систематическое получение чиновниками незаконных вознаграждений за выполнение своих обязанностей.</p>
+                        <div class="mt-3">
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vice-item">
+                        <div class="vice-icon gold-glow">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <h4 class="vice-name">Кадровая круговерть</h4>
+                        <p>Постоянная смена чиновников, каждый из которых стремится обогатиться за счёт должности.</p>
+                        <div class="mt-3">
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vice-item">
+                        <div class="vice-icon gold-glow">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4 class="vice-name">Беззаконие</h4>
+                        <p>Произвол властей, нарушение законов и прав граждан в угоду личным интересам.</p>
+                        <div class="mt-3">
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vice-item">
+                        <div class="vice-icon gold-glow">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h4 class="vice-name">Халатность</h4>
+                        <p>Небрежное отношение к своим обязанностям, приводящее к негативным последствиям.</p>
+                        <div class="mt-3">
+                            <span class="seal"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vice-item">
+                        <div class="vice-icon gold-glow">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="vice-name">Невежество</h4>
+                        <p>Низкий уровень образования и культуры среди чиновников, управляющих городом.</p>
+                        <div class="mt-3">
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="vice-item">
+                        <div class="vice-icon gold-glow">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <h4 class="vice-name">Лицемерие</h4>
+                        <p>Двуличие чиновников, внешняя благопристойность при внутренней порочности.</p>
+                        <div class="mt-3">
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                            <span class="seal"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Галерея персонажей</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-revizor">
+                        <img src="https://avatars.mds.yandex.net/i?id=2726d9af18886721359a4c446885dc494ec40e4b-10500862-images-thumbs&n=13" class="character-image-revizor" alt="Иван Александрович Хлестаков">
+                        <div class="card-body-doc">
+                            <h4 class="character-name-revizor">Иван Александрович Хлестаков</h4>
+                            <p class="character-role-revizor">Мнимый ревизор</p>
+                            <p>Молодой человек «лет двадцати трёх», мелкий чиновник из Петербурга, проигравшийся в пух и прах. Легкомысленный, хвастливый, способный врать с вдохновением. Именно его принимают за ревизора.</p>
+                            <div class="mt-2">
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-revizor">
+                        <img src="https://avatars.mds.yandex.net/i?id=bb7f60448a4983e0d58b854672510282906f81a9-10232641-images-thumbs&n=13" class="character-image-revizor" alt="Антон Антонович Сквозник-Дмухановский">
+                        <div class="card-body-doc">
+                            <h4 class="character-name-revizor">Антон Антонович Сквозник-Дмухановский</h4>
+                            <p class="character-role-revizor">Городничий</p>
+                            <p>Глава уездного города, служащий около 30 лет. Умудрённый опытом взяточник, но при этом суеверный и трусливый. Узнав о приезде ревизора, пытается скрыть все безобразия, творящиеся в городе.</p>
+                            <div class="mt-2">
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-revizor">
+                        <img src="https://avatars.mds.yandex.net/i?id=ad4306204ef4c52827dbde0ad082f80a97408e51-4441308-images-thumbs&n=13" class="character-image-revizor" alt="Анна Андреевна">
+                        <div class="card-body-doc">
+                            <h4 class="character-name-revizor">Анна Андреевна</h4>
+                            <p class="character-role-revizor">Жена городничего</p>
+                            <p>Кокетливая, любопытная, мечтающая о столичной жизни. Видит в Хлестакове выгодную партию для своей дочери и сама не прочь пофлиртовать с мнимым ревизором.</p>
+                            <div class="mt-2">
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-revizor">
+                        <img src="https://avatars.mds.yandex.net/i?id=a6e4779217b2d6b5a1117bbc738b1449110eab37-10102345-images-thumbs&n=13" class="character-image-revizor" alt="Лука Лукич Хлопов">
+                        <div class="card-body-doc">
+                            <h4 class="character-name-revizor">Лука Лукич Хлопов</h4>
+                            <p class="character-role-revizor">Смотритель училищ</p>
+                            <p>Трусливый и забитый чиновник, который боится всего и всех. В его учебных заведениях царит полный беспорядок, учителя ведут себя неподобающе.</p>
+                            <div class="mt-2">
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-revizor">
+                        <img src="https://avatars.mds.yandex.net/i?id=5e4749ff9abb7b6a8c4f8aeedb82032e067374c0-5228318-images-thumbs&n=13" class="character-image-revizor" alt="Аммос Фёдорович Ляпкин-Тяпкин">
+                        <div class="card-body-doc">
+                            <h4 class="character-name-revizor">Аммос Фёдорович Ляпкин-Тяпкин</h4>
+                            <p class="character-role-revizor">Судья</p>
+                            <p>Человек, прочитавший за всю жизнь 5-6 книг, но считающий себя вольнодумцем. В его суде царит полный беспорядок, а сторожа разводят гусей.</p>
+                            <div class="mt-2">
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-revizor">
+                        <img src="https://avatars.mds.yandex.net/i?id=ebc140829c24b97cc1affebf7089eda459d3deb6-5849212-images-thumbs&n=13" class="character-image-revizor" alt="Артемий Филиппович Земляника">
+                        <div class="card-body-doc">
+                            <h4 class="character-name-revizor">Артемий Филиппович Земляника</h4>
+                            <p class="character-role-revizor">Попечитель богоугодных заведений</p>
+                            <p>Толстый, неповоротливый, но хитрый и подлый. В его больницах больные «выздоравливают как мухи», а врачи не знают ни слова по-русски.</p>
+                            <div class="mt-2">
+                                <span class="seal"></span>
+                                <span class="seal"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="seal-divider">
+            <div class="seal-icon">
+                <i class="fas fa-scroll"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн комедии -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология событий комедии</h2>
+            <div class="revizor-timeline">
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Приезд Хлестакова</h4>
+                        <p>Молодой чиновник Хлестаков проигрывается в карты и останавливается в уездном городе, ожидая денег от отца.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Известие о ревизоре</h4>
+                        <p>Городничий получает письмо о том, что из Петербурга едет ревизор инкогнито. Все чиновники в панике.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Ошибка Бобчинского и Добчинского</h4>
+                        <p>Городские сплетники принимают Хлестакова за ревизора и сообщают об этом городничему.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Встреча городничего с Хлестаковым</h4>
+                        <p>Городничий навещает Хлестакова в гостинице. Хлестаков думает, что его арестуют за долги, а городничий — что его разоблачают.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Переезд к городничему</h4>
+                        <p>Хлестакова поселяют в доме городничего, где его принимают с почестями, соответствующими высокому чину.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Приём чиновников</h4>
+                        <p>Чиновники поодиночке приходят к Хлестакову, дают ему взятки и жалуются друг на друга.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Хвастовство Хлестакова</h4>
+                        <p>На обеде у городничего Хлестаков вдохновенно врёт о своей жизни в Петербурге, представляясь важной персоной.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Сватовство</h4>
+                        <p>Хлестаков делает предложение дочери городничего Марье Антоновне, а затем и её матери.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Отъезд Хлестакова</h4>
+                        <p>Под предлогом посещения богатого дядюшки Хлестаков уезжает из города, оставив письмо своему другу Тряпичкину.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Чтение письма</h4>
+                        <p>Почтмейстер вскрывает письмо Хлестакова, и чиновники узнают правду о том, кого они принимали за ревизора.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Приезд настоящего ревизора</h4>
+                        <p>Жандарм объявляет о приезде настоящего ревизора из Петербурга, требующего городничего к себе.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revizor">
+                    <div class="timeline-content-revizor">
+                        <h4 class="event-title-revizor">Немая сцена</h4>
+                        <p>Финал комедии: все персонажи замирают в ужасе на полтора минуты, осознавая, что их ждёт разоблачение.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-revizor">
+        <div class="container">
+            <h2 class="analysis-title-revizor">Художественный и социальный анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="document-card mb-4">
+                        <div class="card-body-doc">
+                            <h4 class="card-title-doc">Сатира как зеркало общества</h4>
+                            <p>«Ревизор» стал не просто комедией, а социальным диагнозом. Гоголь показал, что взяточничество и казнокрадство — не пороки отдельных чиновников, а система, пронизывающая всю государственную машину Российской империи.</p>
+                            <p>Каждый персонаж комедии олицетворяет определённый аспект этой системы: городничий — произвол власти, судья — формализм и невежество, попечитель богоугодных заведений — халатность и равнодушие.</p>
+                            <p>Гоголь не предлагает конкретных реформ, но показывает, что такая система обречена на кризис, так как построена на лжи и лицемерии.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="document-card mb-4">
+                        <div class="card-body-doc">
+                            <h4 class="card-title-doc">Хлестаковщина как социальное явление</h4>
+                            <p>Хлестаков стал нарицательным персонажем, а «хлестаковщина» — термином, обозначающим безудержное хвастовство, легкомыслие и способность врать с полной самоотдачей.</p>
+                            <p>Гоголь показывает, что Хлестаков не сознательный мошенник, а жертва собственного легкомыслия и тщеславия. Его ложь — не расчёт, а искреннее самовыражение, фантазия, в которую он сам верит.</p>
+                            <p>В этом заключается главная сатирическая находка Гоголя: система настолько порочна, что её может обмануть даже не мошенник, а просто легкомысленный фантазёр.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="official-quote">
+                        <p>"В «Ревизоре» я решился собрать в одну кучу всё дурное в России, какое я тогда знал, все несправедливости, какие делаются в тех местах и в тех случаях, где больше всего требуется от человека справедливости, и за одним разом посмеяться над всем."</p>
+                        <p class="text-end mt-3"><em>— Н.В. Гоголь</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 gold-glow" style="font-size: 3rem; color: var(--imperial-gold);">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h4>Судьба комедии</h4>
+                        <p>Первые постановки «Ревизора» вызвали скандал. Чиновники увидели в пьесе личные оскорбления, а Николай I заметил: «Всем досталось, а мне — более всех!»</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 gold-glow" style="font-size: 3rem; color: var(--imperial-gold);">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h4>Немая сцена</h4>
+                        <p>Финал комедии — новаторский приём в драматургии. Замершая на полторы минуты сцена символизирует неизбежное возмездие и оставляет зрителя наедине с размышлениями.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 gold-glow" style="font-size: 3rem; color: var(--imperial-gold);">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h4>Актуальность</h4>
+                        <p>Несмотря на почти два века, прошедшие с момента написания, «Ревизор» остаётся актуальным. Проблемы бюрократии, коррупции и лицемерия власти не теряют своей остроты.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Ревизор" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Н.В. Гоголь «Ревизор» (1836)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-revizor"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.document-card, .character-card-revizor, .timeline-event-revizor, .vice-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Анимация летающих бумаг
+            const papers = document.querySelectorAll('.paper-fly');
+            papers.forEach(paper => {
+                paper.style.left = `${Math.random() * 100}%`;
+                paper.style.top = `${Math.random() * 100}%`;
+                paper.style.animationDelay = `${Math.random() * 5}s`;
+            });
+            
+            // Эффект мерцания золота для иконок
+            const glowElements = document.querySelectorAll('.gold-glow');
+            glowElements.forEach(el => {
+                setInterval(() => {
+                    el.style.filter = `drop-shadow(0 0 ${5 + Math.random() * 10}px var(--imperial-gold))
+                                     drop-shadow(0 0 ${10 + Math.random() * 15}px var(--russian-red))`;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

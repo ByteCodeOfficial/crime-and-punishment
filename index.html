@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Преступление и наказание в мировой литературе</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #0c0c0c;
+            --dark-card: #1a1a1a;
+            --accent-color: #8b0000;
+            --light-text: #f0f0f0;
+            --gold-color: #d4af37;
+            --parchment: #f5e9d4;
+            --ink-color: #2c1810;
+            --foreign-color: #2e8b57;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(46, 139, 87, 0.05) 0%, transparent 20%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект старых страниц по краям */
+        body:before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(139, 0, 0, 0.03) 2px,
+                    rgba(139, 0, 0, 0.03) 4px
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Бордюры в стиле старых книг */
+        .page-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .page-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color), var(--foreign-color), var(--accent-color));
+            opacity: 0.3;
+        }
+        
+        .page-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(90deg, var(--accent-color), var(--foreign-color), var(--gold-color), var(--accent-color));
+            opacity: 0.3;
+        }
+        
+        .page-border-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 15px;
+            background: linear-gradient(0deg, var(--accent-color), var(--gold-color), var(--foreign-color), var(--accent-color));
+            opacity: 0.3;
+        }
+        
+        .page-border-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 15px;
+            background: linear-gradient(0deg, var(--accent-color), var(--foreign-color), var(--gold-color), var(--accent-color));
+            opacity: 0.3;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-color) !important;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-color), var(--foreign-color));
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1542736667-069246bdbc6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 180px 0 150px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Эффект чернильных клякс в герое */
+        .ink-blot {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+            opacity: 0.1;
+            filter: blur(20px);
+            z-index: 0;
+        }
+        
+        .ink-blot-foreign {
+            background: radial-gradient(circle, var(--foreign-color) 0%, transparent 70%);
+        }
+        
+        .ink-blot-1 {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .ink-blot-2 {
+            bottom: 10%;
+            right: 10%;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.8rem;
+            color: var(--light-text);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.7),
+                0 0 20px rgba(139, 0, 0, 0.5);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color), var(--foreign-color), var(--gold-color), var(--accent-color));
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--gold-color);
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color), var(--foreign-color), var(--accent-color));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title:before {
+            content: '✻';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            background: var(--dark-bg);
+            padding: 0 15px;
+        }
+        
+        .book-card {
+            background-color: var(--dark-card);
+            border: 1px solid #333;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        
+        .book-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 
+                0 20px 40px rgba(139, 0, 0, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold-color);
+        }
+        
+        .book-card.foreign:hover {
+            box-shadow: 
+                0 20px 40px rgba(46, 139, 87, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.2);
+            border-color: var(--foreign-color);
+        }
+        
+        .book-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color));
+            z-index: 2;
+        }
+        
+        .book-card.foreign:before {
+            background: linear-gradient(90deg, var(--foreign-color), var(--gold-color));
+        }
+        
+        .book-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.1);
+            transition: all 0.5s;
+        }
+        
+        .book-card:hover img {
+            filter: grayscale(0%) contrast(1.2);
+        }
+        
+        .book-card-body {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .book-card-body:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            right: 25px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+        }
+        
+        .book-card.foreign .book-card-body:after {
+            background: linear-gradient(90deg, var(--foreign-color), transparent);
+        }
+        
+        .book-title {
+            color: var(--gold-color);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .book-card.foreign .book-title {
+            color: #7fbf9e;
+        }
+        
+        .author {
+            color: #aaa;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .author:before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+        
+        .book-card.foreign .author:before {
+            color: var(--foreign-color);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--gold-color);
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .feature-icon:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 40px 25px;
+            background-color: var(--dark-card);
+            border-radius: 0;
+            height: 100%;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 30%, rgba(139, 0, 0, 0.05) 100%);
+            z-index: 0;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .feature-item h4 {
+            color: var(--gold-color);
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--accent-color), var(--gold-color), var(--foreign-color), var(--accent-color));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 25px;
+            background-color: var(--dark-card);
+            border-radius: 0;
+            border-left: 4px solid var(--gold-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-item.foreign .timeline-content {
+            border-left: 4px solid var(--foreign-color);
+        }
+        
+        .timeline-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(139, 0, 0, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-item.foreign .timeline-content:before {
+            background: linear-gradient(135deg, transparent 70%, rgba(46, 139, 87, 0.05) 100%);
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--gold-color);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: rgba(139, 0, 0, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .timeline-item.foreign .timeline-year {
+            color: var(--foreign-color);
+            background-color: rgba(46, 139, 87, 0.1);
+            border-left: 3px solid var(--foreign-color);
+        }
+        
+        .timeline-content h4 {
+            margin-top: 0;
+            color: var(--light-text);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-item.foreign .timeline-content h4 {
+            border-bottom: 1px solid rgba(46, 139, 87, 0.3);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--gold-color);
+        }
+        
+        .timeline-item.foreign:nth-child(odd) .timeline-content {
+            border-right: 4px solid var(--foreign-color);
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: var(--dark-bg);
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            top: 20px;
+            right: -12px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-item.foreign:after {
+            border: 4px solid var(--foreign-color);
+            box-shadow: 0 0 10px rgba(46, 139, 87, 0.5);
+        }
+        
+        .timeline-item:nth-child(even):after {
+            left: -12px;
+        }
+        
+        /* Улучшенная таблица */
+        .analysis-table {
+            background-color: var(--dark-card);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .table-header {
+            background: linear-gradient(90deg, rgba(139, 0, 0, 0.3), rgba(212, 175, 55, 0.2), rgba(46, 139, 87, 0.3));
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .table-header h3 {
+            margin: 0;
+            color: var(--gold-color);
+            font-family: 'Cinzel', serif;
+        }
+        
+        .analysis-table table {
+            margin: 0;
+            border: none;
+        }
+        
+        .analysis-table thead {
+            background-color: rgba(139, 0, 0, 0.15);
+        }
+        
+        .analysis-table thead th {
+            border-bottom: 2px solid var(--accent-color);
+            color: var(--gold-color);
+            font-weight: 600;
+            text-align: center;
+            padding: 18px 15px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .analysis-table tbody tr {
+            transition: all 0.3s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .analysis-table tbody tr:hover {
+            background-color: rgba(139, 0, 0, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .analysis-table tbody tr.foreign:hover {
+            background-color: rgba(46, 139, 87, 0.1);
+        }
+        
+        .analysis-table tbody td {
+            padding: 16px 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .crime-type {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+        
+        .crime-murder {
+            background-color: rgba(139, 0, 0, 0.2);
+            color: #ff9999;
+            border-left: 3px solid #ff6666;
+        }
+        
+        .crime-corruption {
+            background-color: rgba(153, 102, 0, 0.2);
+            color: #ffcc66;
+            border-left: 3px solid #ff9900;
+        }
+        
+        .crime-betrayal {
+            background-color: rgba(102, 0, 102, 0.2);
+            color: #cc99ff;
+            border-left: 3px solid #9933cc;
+        }
+        
+        .crime-social {
+            background-color: rgba(0, 102, 102, 0.2);
+            color: #66cccc;
+            border-left: 3px solid #009999;
+        }
+        
+        .crime-theft {
+            background-color: rgba(102, 51, 0, 0.2);
+            color: #ff9966;
+            border-left: 3px solid #cc6600;
+        }
+        
+        .crime-duel {
+            background-color: rgba(0, 51, 102, 0.2);
+            color: #6699ff;
+            border-left: 3px solid #3366cc;
+        }
+        
+        .crime-madness {
+            background-color: rgba(128, 0, 128, 0.2);
+            color: #cc99cc;
+            border-left: 3px solid #990099;
+        }
+        
+        .crime-creature {
+            background-color: rgba(0, 100, 0, 0.2);
+            color: #99cc99;
+            border-left: 3px solid #006600;
+        }
+        
+        .crime-obsession {
+            background-color: rgba(139, 69, 19, 0.2);
+            color: #d2b48c;
+            border-left: 3px solid #8b4513;
+        }
+        
+        .punishment-type {
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .punishment-type:before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+        }
+        
+        .punishment-prison:before {
+            content: "\f0e2";
+        }
+        
+        .punishment-conscience:before {
+            content: "\f759";
+        }
+        
+        .punishment-exile:before {
+            content: "\f2f2";
+        }
+        
+        .punishment-death:before {
+            content: "\f714";
+        }
+        
+        .punishment-duel:before {
+            content: "\f6e9";
+        }
+        
+        .punishment-rejection:before {
+            content: "\f057";
+        }
+        
+        .punishment-destruction:before {
+            content: "\f1e2";
+        }
+        
+        .author-cell {
+            font-weight: 600;
+            color: var(--gold-color);
+        }
+        
+        .foreign-author {
+            color: #7fbf9e;
+        }
+        
+        .year-cell {
+            text-align: center;
+            font-weight: 600;
+            color: #ccc;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 3px;
+            padding: 8px 12px;
+            display: inline-block;
+        }
+        
+        .book-link {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        .book-link:before {
+            content: "\f02d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            opacity: 0;
+            transition: opacity 0.3s, left 0.3s;
+        }
+        
+        .foreign-link:before {
+            color: var(--foreign-color);
+        }
+        
+        .book-link:hover {
+            color: var(--gold-color);
+            padding-left: 20px;
+        }
+        
+        .foreign-link:hover {
+            color: #7fbf9e;
+        }
+        
+        .book-link:hover:before {
+            opacity: 1;
+            left: 0;
+        }
+        
+        .country-flag {
+            display: inline-block;
+            width: 20px;
+            height: 15px;
+            margin-right: 8px;
+            vertical-align: middle;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+            top: -1px;
+        }
+        
+        .flag-ru {
+            background: linear-gradient(to bottom, white 33%, blue 33%, blue 66%, red 66%);
+        }
+        
+        .flag-de {
+            background: linear-gradient(to bottom, black 33%, red 33%, red 66%, gold 66%);
+        }
+        
+        .flag-uk {
+            background: linear-gradient(to bottom, #012169 33%, white 33%, white 66%, #C8102E 66%);
+        }
+        
+        .flag-us {
+            background: linear-gradient(to bottom, #B31942 50%, white 50%);
+            position: relative;
+        }
+        
+        .flag-us:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40%;
+            height: 54%;
+            background-color: #0A3161;
+            background-image: 
+                linear-gradient(to right, white 2px, transparent 2px),
+                linear-gradient(to bottom, white 2px, transparent 2px);
+            background-size: 20% 20%;
+        }
+        
+        .flag-fr {
+            background: linear-gradient(to right, #002395 33%, white 33%, white 66%, #ED2939 66%);
+        }
+        
+        footer {
+            background-color: #070707;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color), var(--foreign-color), var(--accent-color));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--gold-color);
+            font-weight: 600;
+        }
+        
+        /* Эффект старинной бумаги для цитаты */
+        .quote-section {
+            background-color: var(--parchment);
+            padding: 80px 0;
+            margin: 80px 0;
+            position: relative;
+            color: var(--ink-color);
+            border-top: 1px solid rgba(139, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(46, 139, 87, 0.3);
+        }
+        
+        .quote-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(139, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(46, 139, 87, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .quote-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-text {
+            font-size: 1.7rem;
+            font-style: italic;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            color: var(--ink-color);
+            font-family: 'Playfair Display', serif;
+            line-height: 1.8;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .quote-text:before, .quote-text:after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.5;
+            position: absolute;
+            font-family: serif;
+        }
+        
+        .quote-text:before {
+            top: -20px;
+            left: 0;
+        }
+        
+        .quote-text:after {
+            bottom: -40px;
+            right: 0;
+        }
+        
+        .quote-author {
+            text-align: center;
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Разделитель между русской и зарубежной литературой */
+        .literature-divider {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+        
+        .divider-text {
+            display: inline-block;
+            background-color: var(--dark-bg);
+            padding: 0 20px;
+            color: var(--gold-color);
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .literature-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-color), var(--foreign-color));
+            z-index: 0;
+        }
+        
+        /* Заголовки разделов */
+        .literature-section-title {
+            margin-bottom: 40px;
+            color: var(--gold-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .literature-section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+        
+        .foreign-section-title:after {
+            background: var(--foreign-color);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .page-border {
+                display: none;
+            }
+            
+            .analysis-table thead th {
+                font-size: 0.95rem;
+                padding: 12px 8px;
+            }
+            
+            .analysis-table tbody td {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+            
+            .crime-type, .punishment-type {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Эффект свечения при прокрутке */
+        .scroll-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color), var(--foreign-color), var(--accent-color));
+            z-index: 9999;
+            transform: translateX(-100%);
+            transition: transform 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Границы страницы -->
+    <div class="page-border page-border-top"></div>
+    <div class="page-border page-border-bottom"></div>
+    <div class="page-border page-border-left"></div>
+    <div class="page-border page-border-right"></div>
+    
+    <!-- Индикатор прокрутки -->
+    <div class="scroll-glow" id="scrollIndicator"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: rgba(12, 12, 12, 0.97);">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-book-dead me-2"></i>Преступление и Наказание
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#russian-books"><i class="fas fa-book me-1"></i>Русская литература</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#foreign-books"><i class="fas fa-globe me-1"></i>Зарубежная литература</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Хронология</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#data"><i class="fas fa-table me-1"></i>Данные</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="ink-blot ink-blot-1"></div>
+        <div class="ink-blot ink-blot-2 ink-blot-foreign"></div>
+        <div class="container hero-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title">Преступление и наказание в мировой литературе</h1>
+                    <p class="hero-subtitle">Исследуйте вечные темы морали, справедливости и человеческой природы в классических произведениях русской и зарубежной литературы. Погрузитесь в мир внутренних конфликтов, нравственных дилемм и поиска истины.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Произведения русской литературы -->
+    <section id="russian-books" class="py-5">
+        <div class="container">
+            <h2 class="literature-section-title">Русская литература</h2>
+            <div class="row g-4" id="russian-books-container">
+                <!-- Карточки русских книг будут сгенерированы с помощью JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="literature-divider">
+            <span class="divider-text">Зарубежная литература</span>
+        </div>
+    </div>
+
+    <!-- Произведения зарубежной литературы -->
+    <section id="foreign-books" class="py-5">
+        <div class="container">
+            <h2 class="literature-section-title foreign-section-title">Зарубежная литература</h2>
+            <div class="row g-4" id="foreign-books-container">
+                <!-- Карточки зарубежных книг будут сгенерированы с помощью JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section">
+        <div class="container quote-content">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <p class="quote-text">Человек есть тайна. Её надо разгадать, и ежели будешь её разгадывать всю жизнь, то не говори, что потерял время; я занимаюсь этой тайной, ибо хочу быть человеком.</p>
+                    <p class="quote-author">— Ф.М. Достоевский, из письма брату</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Особенности темы -->
+    <section id="analysis" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Особенности раскрытия темы</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4>Моральные дилеммы</h4>
+                        <p>Глубокое исследование внутренних конфликтов персонажей, их борьбы с совестью и поиска нравственных ориентиров в условиях социальных противоречий.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h4>Правосудие и справедливость</h4>
+                        <p>Анализ различий между законным наказанием и внутренним возмездием, которое часто оказывается более суровым, чем любое судебное решение.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Психологизм</h4>
+                        <p>Детальное изображение душевных мук преступников, их мотиваций и трансформации личности после совершения преступления.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <h4>Религиозный подтекст</h4>
+                        <p>Использование библейских мотивов и образов для раскрытия темы греха, покаяния и искупления в разных культурных контекстах.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Социальный контекст</h4>
+                        <p>Рассмотрение преступления как следствия социальных условий и несправедливости общественного устройства в разных странах и эпохах.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <h4>Искупление и возрождение</h4>
+                        <p>Тема духовного очищения, возможности нравственного возрождения через страдание и раскаяние в различных литературных традициях.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хронология -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Хронология произведений</h2>
+            <div class="timeline">
+                <!-- Таймлайн будет сгенерирован с помощью JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Данные из CSV -->
+    <section id="data" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Анализ произведений</h2>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="analysis-table">
+                        <div class="table-header">
+                            <h3><i class="fas fa-chart-bar me-3"></i>Сравнительный анализ произведений по теме преступления и наказания</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th width="25%">Произведение</th>
+                                        <th width="15%">Автор</th>
+                                        <th width="10%">Год</th>
+                                        <th width="25%">Тип преступления</th>
+                                        <th width="25%">Вид наказания</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="csv-data">
+                                    <!-- Данные будут загружены из CSV с помощью JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Преступление и наказание в мировой литературе"<br>
+                        Автор: <span class="author-name">Коннов Артём</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Основной JavaScript -->
+    <script>
+        // Данные о книгах - 10 русских, 5 зарубежных
+        const booksData = [
+            // Русская литература (10 произведений)
+            {
+                title: "Преступление и наказание",
+                author: "Фёдор Достоевский",
+                year: 1866,
+                image: "https://avatars.mds.yandex.net/i?id=980c4afd239687134ed16d6359c8a37fe19985ae-4817585-images-thumbs&n=13",
+                description: "Роман о студенте Родионе Раскольникове, совершившем убийство из идейных соображений.",
+                link: "crime-and-punishment.html", // <-- Ссылка на отдельную страницу
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Воскресение",
+                author: "Лев Толстой",
+                year: 1899,
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Resurrection_Political.jpg/500px-Resurrection_Political.jpg",
+                description: "История духовного возрождения аристократа Дмитрия Нехлюдова после суда над проституткой Катюшей Масловой.",
+                link: "resurrection.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Братья Карамазовы",
+                author: "Фёдор Достоевский",
+                year: 1880,
+                image: "https://avatars.mds.yandex.net/i?id=153c903bf458703b10fe3b38ebcc40bf983456db-5219096-images-thumbs&n=13",
+                description: "Философский роман о братоубийстве, морали и вере, затрагивающий глубокие вопросы существования.",
+                link: "brothers-karamazov.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Ревизор",
+                author: "Николай Гоголь",
+                year: 1836,
+                image: "https://avatars.mds.yandex.net/i?id=67d07ac27524fb959a0dad766684cbb84bc7f0d5-4348084-images-thumbs&n=13",
+                description: "Комедия о чиновничьем произволе и страхе перед наказанием, когда город принимает проезжего за ревизора.",
+                link: "inspector-general.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Палата №6",
+                author: "Антон Чехов",
+                year: 1892,
+                image: "https://avatars.mds.yandex.net/i?id=9a24beb7ff051304230074b5e74fdc36431c2e31-5349727-images-thumbs&n=13",
+                description: "Повесть о враче, который сам оказывается пациентом психиатрической палаты, поднимающая вопросы о границах нормы и безумия.",
+                link: "ward-no-6.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Мастер и Маргарита",
+                author: "Михаил Булгаков",
+                year: 1967,
+                image: "https://yastatic.net/naydex/yandex-search/Eeu1M6300/a6d2deT-/yED6kOr-2tx2hwZRJueC7oOWpprInZEK7_DdqQQ8gg8MNzfz4ifOjFNQxh15NuEl3jjYGZvoH4FTB665ri-wagh0z4TuOu6N0xLCANLzQp4T11IrHB2VeyrQbNixGXY__LeX81SBqevUVgGefrHT8mrNnZmOvP5QZzQdc",
+                description: "Роман, в котором тема преступления и наказания раскрывается через библейские главы о Понтии Пилате и современную Москву 1930-х.",
+                link: "master-and-margarita.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Дубровский",
+                author: "Александр Пушкин",
+                year: 1841,
+                image: "https://yastatic.net/naydex/yandex-search/Eeu1M6300/a6d2deT-/yED6kOr-2tx2hwZRJueC7oOWpprInZEK7_DdqQQMx2_Zd2fmMlJumdZgZmhsFtEwzsiI_OvI7zEWUr7Mi1-VPzhBrwQuOu7N03JiAPJjQp4T11IrHB2VeyrQbNixGXY__LeX81SBqevUVgGefrHT8mrNnZmOvP5QZzQdc",
+                description: "Повесть о дворянине, ставшем разбойником после несправедливого отнятия имения.",
+                link: "dubrovsky.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Гроза",
+                author: "Александр Островский",
+                year: 1859,
+                image: "https://yastatic.net/naydex/yandex-search/Eeu1M6300/a6d2deT-/yED6kOr-2tx2hwZRJueC7oOWpprInZEK7_DdqQSMgn_J1wLDZzfeaaN11h0cdsTwzmgdTOt9L6Fj4uvZ61-wOhh02pGOOu7N8zIiAJLzQp4T11IrHB2VeyrQbNixGXY__LeX81SBqevUVgGefrHT8mrNnZmOvP5QZzQdc",
+                description: "Драма о моральном преступлении «темного царства» и личной трагедии главной героини.",
+                link: "thunderstorm.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Бесы",
+                author: "Фёдор Достоевский",
+                year: 1872,
+                image: "https://avatars.mds.yandex.net/i?id=31e9587c5c938da02c51a62afcd61dd51c651a07-7758299-images-thumbs&n=13",
+                description: "Роман о политическом заговоре, убийстве и нравственном разложении общества.",
+                link: "demons.html",
+                country: "ru",
+                type: "russian"
+            },
+            {
+                title: "Поединок",
+                author: "Александр Куприн",
+                year: 1905,
+                image: "https://avatars.mds.yandex.net/i?id=eef50bb6ed72382656e7c1666b1433aa0db0e1a3-5221733-images-thumbs&n=13",
+                description: "Повесть о нравственном падении офицера и дуэли как форме наказания за оскорбление чести.",
+                link: "duel.html",
+                country: "ru",
+                type: "russian"
+            },
+            
+            // Зарубежная литература (5 произведений)
+            {
+                title: "Парфюмер",
+                author: "Патрик Зюскинд",
+                year: 1985,
+                image: "https://avatars.mds.yandex.net/i?id=a17da4b96d7da5d7cf3161740ec5e19936e4fa55-10636727-images-thumbs&n=13",
+                description: "История гениального парфюмера Жан-Батиста Гренуя, совершающего серию убийств ради создания идеального аромата.",
+                link: "perfume.html",
+                country: "de",
+                type: "foreign"
+            },
+            {
+                title: "Человек-невидимка",
+                author: "Герберт Уэллс",
+                year: 1897,
+                image: "https://avatars.mds.yandex.net/i?id=a971ee28103f8ac5078c20545d372e117fa317ca-5381369-images-thumbs&n=13",
+                description: "Роман о ученом, открывшем секрет невидимости и использующем его для совершения преступлений.",
+                link: "invisible-man.html",
+                country: "uk",
+                type: "foreign"
+            },
+            {
+                title: "Франкенштейн",
+                author: "Мэри Шелли",
+                year: 1818,
+                image: "https://avatars.mds.yandex.net/i?id=beb241f721f2b1c4f529e671e74c9aed74b94243-5247089-images-thumbs&n=13",
+                description: "История ученого Виктора Франкенштейна, создавшего живое существо и столкнувшегося с последствиями своего открытия.",
+                link: "frankenstein.html",
+                country: "uk",
+                type: "foreign"
+            },
+            {
+                title: "Портрет Дориана Грея",
+                author: "Оскар Уайльд",
+                year: 1890,
+                image: "https://avatars.mds.yandex.net/i?id=dc2c29a0361d30c8cd403514de42693a2df12a44-5858200-images-thumbs&n=13",
+                description: "Роман о красивом юноше, чей портрет стареет вместо него, в то время как сам Дориан погружается в порок и преступления.",
+                link: "dorian-gray.html",
+                country: "uk",
+                type: "foreign"
+            },
+            {
+                title: "Граф Монте-Кристо",
+                author: "Александр Дюма",
+                year: 1844,
+                image: "https://avatars.mds.yandex.net/i?id=6bfda89319dca80988b019cfe22fab1c20f94252-12441665-images-thumbs&n=13",
+                description: "История Эдмона Дантеса, несправедливо осужденного и совершившего побег, чтобы отомстить своим врагам.",
+                link: "monte-cristo.html",
+                country: "fr",
+                type: "foreign"
+            }
+        ];
+
+        // Данные для таймлайна
+        const timelineData = [
+            { year: "1818", title: "Франкенштейн", description: "Мэри Шелли создает историю о преступлении против природы и наказании создателя своим творением.", type: "foreign" },
+            { year: "1836", title: "Ревизор", description: "Н.В. Гоголь раскрывает тему мнимого преступления и страха перед наказанием в чиновничьей среде.", type: "russian" },
+            { year: "1841", title: "Дубровский", description: "А.С. Пушкин показывает, как несправедливость толкает дворянина на путь разбойника и мстителя.", type: "russian" },
+            { year: "1844", title: "Граф Монте-Кристо", description: "А. Дюма рассказывает историю мести как формы наказания за несправедливое осуждение.", type: "foreign" },
+            { year: "1859", title: "Гроза", description: "А.Н. Островский изображает преступление «темного царства» против личности и трагический протест.", type: "russian" },
+            { year: "1866", title: "Преступление и наказание", description: "Ф.М. Достоевский исследует психологию преступника и идею «права сильной личности».", type: "russian" },
+            { year: "1872", title: "Бесы", description: "Достоевский анализирует политический терроризм и нравственное разложение революционеров.", type: "russian" },
+            { year: "1880", title: "Братья Карамазовы", description: "Достоевский углубляется в тему отцеубийства, моральной ответственности и божественного правосудия.", type: "russian" },
+            { year: "1890", title: "Портрет Дориана Грея", description: "О. Уайльд создает историю о моральном разложении и наказании через искусство.", type: "foreign" },
+            { year: "1892", title: "Палата №6", description: "А.П. Чехов рассматривает преступление общества против личности и вопрос о том, кто в действительности безумен.", type: "russian" },
+            { year: "1897", title: "Человек-невидимка", description: "Г. Уэллс показывает, как научное открытие может привести к преступлению и социальной изоляции.", type: "foreign" },
+            { year: "1899", title: "Воскресение", description: "Л.Н. Толстой критикует судебную систему и показывает путь духовного очищения через раскаяние.", type: "russian" },
+            { year: "1905", title: "Поединок", description: "А.И. Куприн изображает дуэль как форму наказания за оскорбление чести в армейской среде.", type: "russian" },
+            { year: "1967", title: "Мастер и Маргарита", description: "М.А. Булгаков соединяет библейскую тему предательства и наказания с сатирой на советское общество.", type: "russian" },
+            { year: "1985", title: "Парфюмер", description: "П. Зюскинд создает историю об одержимости гения, ведущей к серийным убийствам.", type: "foreign" }
+        ];
+
+        // Функция для получения класса флага по коду страны
+        function getFlagClass(countryCode) {
+            const flagClasses = {
+                'ru': 'flag-ru',
+                'de': 'flag-de',
+                'uk': 'flag-uk',
+                'us': 'flag-us',
+                'fr': 'flag-fr'
+            };
+            return flagClasses[countryCode] || 'flag-ru';
+        }
+
+        // Функция для генерации карточек русских книг
+        function renderRussianBooks() {
+            const booksContainer = document.getElementById('russian-books-container');
+            booksContainer.innerHTML = '';
+            
+            const russianBooks = booksData.filter(book => book.type === "russian");
+            
+            russianBooks.forEach(book => {
+                const flagClass = getFlagClass(book.country);
+                
+                const bookCard = `
+                    <div class="col-md-4 col-lg-3">
+                        <a href="${book.link}" class="book-card">
+                            <img src="${book.image}" alt="${book.title}">
+                            <div class="book-card-body">
+                                <h4 class="book-title">${book.title}</h4>
+                                <p class="author">
+                                    <span class="country-flag ${flagClass}"></span>
+                                    ${book.author}, ${book.year}
+                                </p>
+                                <p>${book.description}</p>
+                                <div class="mt-3">
+                                    <span class="badge bg-dark border border-accent">
+                                        Русская
+                                    </span>
+                                    <span class="badge bg-dark border border-accent ms-1">
+                                        ${book.year < 1900 ? 'XIX век' : 'XX век'}
+                                    </span>
+                                    <span class="badge bg-dark border border-accent ms-1">
+                                        <i class="fas fa-external-link-alt me-1"></i>Подробнее
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                `;
+                booksContainer.innerHTML += bookCard;
+            });
+        }
+
+        // Функция для генерации карточек зарубежных книг
+        function renderForeignBooks() {
+            const booksContainer = document.getElementById('foreign-books-container');
+            booksContainer.innerHTML = '';
+            
+            const foreignBooks = booksData.filter(book => book.type === "foreign");
+            
+            foreignBooks.forEach(book => {
+                const flagClass = getFlagClass(book.country);
+                
+                const bookCard = `
+                    <div class="col-md-4 col-lg-3">
+                        <a href="${book.link}" class="book-card foreign">
+                            <img src="${book.image}" alt="${book.title}">
+                            <div class="book-card-body">
+                                <h4 class="book-title">${book.title}</h4>
+                                <p class="author">
+                                    <span class="country-flag ${flagClass}"></span>
+                                    ${book.author}, ${book.year}
+                                </p>
+                                <p>${book.description}</p>
+                                <div class="mt-3">
+                                    <span class="badge bg-dark border border-foreign">
+                                        Зарубежная
+                                    </span>
+                                    <span class="badge bg-dark border border-foreign ms-1">
+                                        ${book.year < 1900 ? 'XIX век' : 'XX век'}
+                                    </span>
+                                    <span class="badge bg-dark border border-foreign ms-1">
+                                        <i class="fas fa-external-link-alt me-1"></i>Подробнее
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                `;
+                booksContainer.innerHTML += bookCard;
+            });
+        }
+
+        // Функция для генерации таймлайна
+        function renderTimeline() {
+            const timelineContainer = document.querySelector('.timeline');
+            timelineContainer.innerHTML = '';
+            
+            timelineData.forEach((item, index) => {
+                const isForeign = item.type === 'foreign';
+                const timelineItem = `
+                    <div class="timeline-item ${isForeign ? 'foreign' : ''}">
+                        <div class="timeline-content">
+                            <div class="timeline-year">${item.year}</div>
+                            <h4>${item.title}</h4>
+                            <p>${item.description}</p>
+                        </div>
+                    </div>
+                `;
+                timelineContainer.innerHTML += timelineItem;
+            });
+        }
+
+        // Функция для загрузки CSV данных (автоматически при загрузке страницы)
+        function loadCSVData() {
+            // Имитация данных из CSV файла
+            const csvData = [
+                // Русская литература (10 произведений)
+                {title: "Преступление и наказание", author: "Ф.М. Достоевский", year: 1866, crime: "Убийство", crimeType: "crime-murder", punishment: "Каторга, раскаяние", punishmentType: "punishment-prison", type: "russian"},
+                {title: "Братья Карамазовы", author: "Ф.М. Достоевский", year: 1880, crime: "Отцеубийство", crimeType: "crime-murder", punishment: "Суд, каторга", punishmentType: "punishment-prison", type: "russian"},
+                {title: "Воскресение", author: "Л.Н. Толстой", year: 1899, crime: "Совращение, ложное обвинение", crimeType: "crime-social", punishment: "Раскаяние, ссылка", punishmentType: "punishment-exile", type: "russian"},
+                {title: "Ревизор", author: "Н.В. Гоголь", year: 1836, crime: "Взяточничество, злоупотребление властью", crimeType: "crime-corruption", punishment: "Страх разоблачения", punishmentType: "punishment-conscience", type: "russian"},
+                {title: "Палата №6", author: "А.П. Чехов", year: 1892, crime: "Неоказание помощи, насильственная изоляция", crimeType: "crime-social", punishment: "Изоляция в психбольнице", punishmentType: "punishment-prison", type: "russian"},
+                {title: "Мастер и Маргарита", author: "М.А. Булгаков", year: 1967, crime: "Предательство, трусость", crimeType: "crime-betrayal", punishment: "Вечные муки совести", punishmentType: "punishment-conscience", type: "russian"},
+                {title: "Дубровский", author: "А.С. Пушкин", year: 1841, crime: "Разбой, самосуд", crimeType: "crime-theft", punishment: "Изгнание, скитания", punishmentType: "punishment-exile", type: "russian"},
+                {title: "Гроза", author: "А.Н. Островский", year: 1859, crime: "Моральное подавление, измена", crimeType: "crime-social", punishment: "Самоубийство", punishmentType: "punishment-death", type: "russian"},
+                {title: "Бесы", author: "Ф.М. Достоевский", year: 1872, crime: "Политический заговор, убийство", crimeType: "crime-murder", punishment: "Самоубийство, арест", punishmentType: "punishment-death", type: "russian"},
+                {title: "Поединок", author: "А.И. Куприн", year: 1905, crime: "Оскорбление чести, дуэль", crimeType: "crime-duel", punishment: "Смерть на дуэли", punishmentType: "punishment-duel", type: "russian"},
+                
+                // Зарубежная литература (5 произведений)
+                {title: "Парфюмер", author: "Патрик Зюскинд", year: 1985, crime: "Серийные убийства, одержимость", crimeType: "crime-obsession", punishment: "Быть растерзанным толпой", punishmentType: "punishment-death", type: "foreign"},
+                {title: "Человек-невидимка", author: "Герберт Уэллс", year: 1897, crime: "Убийства, грабежи", crimeType: "crime-murder", punishment: "Социальная изоляция, смерть", punishmentType: "punishment-rejection", type: "foreign"},
+                {title: "Франкенштейн", author: "Мэри Шелли", year: 1818, crime: "Преступление против природы", crimeType: "crime-creature", punishment: "Одиночество, потеря близких", punishmentType: "punishment-conscience", type: "foreign"},
+                {title: "Портрет Дориана Грея", author: "Оскар Уайльд", year: 1890, crime: "Разврат, совращение, убийство", crimeType: "crime-corruption", punishment: "Разложение души, смерть", punishmentType: "punishment-destruction", type: "foreign"},
+                {title: "Граф Монте-Кристо", author: "Александр Дюма", year: 1844, crime: "Несправедливое осуждение", crimeType: "crime-betrayal", punishment: "Тюремное заключение, месть", punishmentType: "punishment-prison", type: "foreign"}
+            ];
+            
+            const tableBody = document.getElementById('csv-data');
+            tableBody.innerHTML = '';
+            
+            csvData.forEach(row => {
+                // Находим соответствующую книгу для получения ссылки
+                const book = booksData.find(b => b.title === row.title);
+                const bookLink = book ? book.link : "#";
+                const isForeign = row.type === 'foreign';
+                
+                const tableRow = document.createElement('tr');
+                if (isForeign) tableRow.classList.add('foreign');
+                
+                tableRow.innerHTML = `
+                    <td>
+                        <a href="${bookLink}" class="book-link ${isForeign ? 'foreign-link' : ''}">
+                            ${row.title}
+                        </a>
+                    </td>
+                    <td class="author-cell ${isForeign ? 'foreign-author' : ''}">${row.author}</td>
+                    <td><span class="year-cell">${row.year}</span></td>
+                    <td><span class="crime-type ${row.crimeType}">${row.crime}</span></td>
+                    <td><span class="punishment-type ${row.punishmentType}">${row.punishment}</span></td>
+                `;
+                
+                tableBody.appendChild(tableRow);
+            });
+        }
+
+        // Индикатор прокрутки
+        function updateScrollIndicator() {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollIndicator.style.transform = `translateX(-${100 - scrolled}%)`;
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Рендерим книги раздельно, таймлайн и загружаем данные
+            renderRussianBooks();
+            renderForeignBooks();
+            renderTimeline();
+            loadCSVData();
+            
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Обновление индикатора прокрутки
+            window.addEventListener('scroll', updateScrollIndicator);
+            
+            // Инициализация индикатора прокрутки
+            updateScrollIndicator();
+            
+            // Добавляем эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.book-card, .feature-item, .timeline-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

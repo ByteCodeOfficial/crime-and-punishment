@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гроза - А.Н. Островский</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --storm-bg: #0a1428;
+            --storm-card: #1a2a44;
+            --lightning-blue: #00bfff;
+            --lightning-purple: #8a2be2;
+            --storm-gray: #2c3e50;
+            --rain-blue: #4682b4;
+            --thunder-yellow: #ffd700;
+            --darkness-blue: #191970;
+            --river-blue: #1e90ff;
+            --oppression-gray: #36454f;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background-color: var(--storm-bg);
+            color: #e6f2ff;
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 191, 255, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.08) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h120v120H0V0zm10 10h100v100H10V10z' fill='none' stroke='%2300bfff' stroke-width='1' stroke-opacity='0.05'/%3E%3Cpath d='M20 20h80v80H20V20zm10 10h60v60H30V30z' fill='none' stroke='%238a2be2' stroke-width='1' stroke-opacity='0.05'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект молний */
+        .lightning {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: 
+                linear-gradient(45deg, transparent 30%, var(--lightning-blue) 50%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, var(--lightning-purple) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: lightningFlash 20s infinite;
+            filter: blur(2px);
+        }
+        
+        @keyframes lightningFlash {
+            0%, 92%, 100% { opacity: 0; }
+            93%, 94%, 95% { opacity: 0.1; }
+            93.5%, 94.5% { opacity: 0.2; }
+        }
+        
+        /* Эффект дождя */
+        .rain-drop {
+            position: fixed;
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--rain-blue), transparent);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            animation: rainFall 3s infinite linear;
+        }
+        
+        .rain-1 {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .rain-2 {
+            left: 25%;
+            animation-delay: 0.3s;
+        }
+        
+        .rain-3 {
+            left: 40%;
+            animation-delay: 0.6s;
+        }
+        
+        .rain-4 {
+            left: 55%;
+            animation-delay: 0.9s;
+        }
+        
+        .rain-5 {
+            left: 70%;
+            animation-delay: 1.2s;
+        }
+        
+        .rain-6 {
+            left: 85%;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes rainFall {
+            0% { top: -40px; opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { top: 100vh; opacity: 0; }
+        }
+        
+        /* Бордюры в стиле грозы */
+        .page-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .page-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--darkness-blue), var(--lightning-blue), var(--lightning-purple), var(--thunder-yellow), var(--darkness-blue));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+            animation: borderFlow 3s infinite linear;
+        }
+        
+        .page-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--darkness-blue), var(--thunder-yellow), var(--lightning-purple), var(--lightning-blue), var(--darkness-blue));
+            opacity: 0.7;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            animation: borderFlow 3s infinite linear reverse;
+        }
+        
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 0.5px;
+            color: #e6f2ff;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+        
+        .navbar {
+            background-color: rgba(10, 20, 40, 0.95) !important;
+            border-bottom: 1px solid var(--lightning-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 1.8rem;
+            color: var(--lightning-blue) !important;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--lightning-blue), var(--lightning-purple), transparent);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .nav-link:hover {
+            color: var(--lightning-blue) !important;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lightning-blue);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(10, 20, 40, 0.9), rgba(10, 20, 40, 0.85)),
+                url('https://images.unsplash.com/photo-1590069261201-7a6799b5e62e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--lightning-blue);
+        }
+        
+        /* Эффект грозы в заголовке */
+        .storm-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .storm-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--lightning-blue), var(--lightning-purple), var(--thunder-yellow), var(--lightning-purple), var(--lightning-blue), transparent);
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.7);
+            animation: stormLine 2s infinite alternate;
+        }
+        
+        @keyframes stormLine {
+            0% { opacity: 0.7; width: 80%; }
+            100% { opacity: 1; width: 85%; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: #e6f2ff;
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(0, 191, 255, 0.7),
+                0 0 40px rgba(138, 43, 226, 0.5);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле грозового неба */
+        .storm-card {
+            background-color: var(--storm-card);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--lightning-blue);
+        }
+        
+        .storm-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(0, 191, 255, 0.3),
+                0 0 0 1px rgba(255, 215, 0, 0.2);
+            border-left: 5px solid var(--lightning-purple);
+        }
+        
+        .storm-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--darkness-blue), var(--lightning-blue), var(--lightning-purple), var(--thunder-yellow), var(--lightning-blue));
+            z-index: 2;
+        }
+        
+        .storm-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: contrast(1.2) brightness(0.8) hue-rotate(180deg);
+            transition: all 0.5s;
+        }
+        
+        .storm-card:hover img {
+            filter: contrast(1.3) brightness(0.9) hue-rotate(170deg);
+        }
+        
+        .card-body-storm {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(26, 42, 68, 0.9);
+        }
+        
+        .card-body-storm:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 191, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(138, 43, 226, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card-title-storm {
+            color: var(--lightning-blue);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title-storm:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--lightning-purple);
+        }
+        
+        /* Цитаты в стиле грозовых туч */
+        .quote-storm {
+            background-color: rgba(26, 42, 68, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: #e6f2ff;
+            border-left: 8px solid var(--lightning-blue);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote-storm:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 191, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(138, 43, 226, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .quote-storm p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-storm:after {
+            content: '⚡';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--thunder-yellow);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде молний */
+        .lightning-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .lightning-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--lightning-blue), var(--lightning-purple), var(--thunder-yellow), var(--lightning-purple), var(--lightning-blue), transparent);
+            z-index: 0;
+        }
+        
+        .lightning-icon {
+            display: inline-block;
+            background-color: var(--storm-bg);
+            padding: 0 30px;
+            color: var(--thunder-yellow);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Секция персонажей */
+        .character-card-storm {
+            background-color: var(--storm-card);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-top: 3px solid var(--lightning-blue);
+        }
+        
+        .character-card-storm:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(0, 191, 255, 0.3),
+                0 0 0 1px rgba(138, 43, 226, 0.2);
+        }
+        
+        .character-image-storm {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: contrast(1.1) brightness(0.85) hue-rotate(180deg);
+            transition: all 0.5s;
+        }
+        
+        .character-card-storm:hover .character-image-storm {
+            filter: contrast(1.2) brightness(0.95) hue-rotate(170deg);
+        }
+        
+        .character-name-storm {
+            color: var(--lightning-blue);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .character-role-storm {
+            color: var(--lightning-purple);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-storm {
+            background-color: rgba(26, 42, 68, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--lightning-blue);
+            border-bottom: 2px solid var(--lightning-purple);
+            position: relative;
+        }
+        
+        .analysis-title-storm {
+            color: var(--lightning-blue);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .analysis-title-storm:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--lightning-purple);
+        }
+        
+        /* Таймлайн */
+        .storm-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .storm-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--darkness-blue), var(--lightning-blue), var(--lightning-purple), var(--thunder-yellow), var(--lightning-purple), var(--lightning-blue), var(--darkness-blue));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-event-storm {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-storm:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-storm:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-storm {
+            padding: 20px;
+            background-color: rgba(26, 42, 68, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--lightning-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .timeline-event-storm:nth-child(odd) .timeline-content-storm {
+            border-left: none;
+            border-right: 4px solid var(--lightning-blue);
+        }
+        
+        .timeline-content-storm:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(0, 191, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-storm:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--storm-bg);
+            border: 4px solid var(--lightning-blue);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+            z-index: 1;
+        }
+        
+        .timeline-event-storm:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-storm {
+            color: var(--lightning-blue);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Эффект грозового свечения */
+        .storm-glow {
+            animation: stormPulse 3s infinite alternate;
+        }
+        
+        @keyframes stormPulse {
+            0%, 100% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 5px var(--lightning-blue));
+            }
+            50% { 
+                opacity: 1; 
+                filter: drop-shadow(0 0 15px var(--lightning-purple)) 
+                        drop-shadow(0 0 25px var(--thunder-yellow));
+            }
+        }
+        
+        /* Кнопки в стиле грозы */
+        .btn-storm {
+            background-color: transparent;
+            color: var(--lightning-blue);
+            border: 2px solid var(--lightning-blue);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-storm:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-storm:hover {
+            color: #e6f2ff;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+        }
+        
+        .btn-storm:hover:before {
+            left: 100%;
+        }
+        
+        /* Символы грозы */
+        .storm-symbol {
+            display: inline-block;
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--lightning-blue), var(--lightning-purple));
+            border-radius: 5px 5px 15px 15px;
+            position: relative;
+            margin: 0 5px;
+            opacity: 0.7;
+        }
+        
+        .storm-symbol:before {
+            content: '⚡';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--thunder-yellow);
+            font-size: 1rem;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #080c18;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--lightning-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--darkness-blue), var(--lightning-blue), var(--lightning-purple), var(--thunder-yellow), var(--darkness-blue));
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--lightning-blue);
+            font-weight: 600;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .storm-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-storm {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-storm:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-storm:after {
+                left: 21px;
+            }
+            
+            .timeline-event-storm:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .page-border {
+                display: none;
+            }
+            
+            .lightning, .rain-drop {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты грозы -->
+    <div class="lightning"></div>
+    
+    <div class="rain-drop rain-1"></div>
+    <div class="rain-drop rain-2"></div>
+    <div class="rain-drop rain-3"></div>
+    <div class="rain-drop rain-4"></div>
+    <div class="rain-drop rain-5"></div>
+    <div class="rain-drop rain-6"></div>
+    
+    <!-- Границы страницы -->
+    <div class="page-border page-border-top"></div>
+    <div class="page-border page-border-bottom"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bolt me-2"></i>Гроза
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-cloud-meatball me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#themes"><i class="fas fa-water me-1"></i>Темы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title storm-title">Гроза</h1>
+                    <p class="hero-subtitle">Драма о гибели свободной личности в условиях «темного царства» купеческой России</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Александр Николаевич Островский | <i class="fas fa-calendar me-2"></i>1859 год | <i class="fas fa-map-marker-alt me-2"></i>Вымышленный город Калинов на Волге</p>
+                    <a href="#about" class="btn btn-storm"><i class="fas fa-arrow-down me-2"></i>Погрузиться в грозу</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О драме</h2>
+                    <p class="lead">«Гроза» — пьеса Александра Николаевича Островского, написанная в 1859 году и ставшая одним из самых значительных произведений русской драматургии.</p>
+                    <p>Действие происходит в вымышленном городе Калинове на Волге. Главная героиня — Катерина, молодая женщина, выданная замуж за слабовольного Тихона и оказавшаяся в доме его деспотичной матери Кабанихи.</p>
+                    <p>Подавленная жестокими нравами «темного царства», Катерина влюбляется в приезжего Бориса и изменяет мужу. Муки совести и страх перед общественным осуждением приводят её к трагическому финалу — самоубийству в Волге во время грозы.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="storm-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=76bc1937130403843a6e82423cf9135c549f88c0-5222587-images-thumbs&n=13" alt="Гроза над рекой">
+                        <div class="card-body-storm">
+                            <h4 class="card-title-storm">«Темное царство»</h4>
+                            <p>Островский создает образ патриархального купеческого мира, где царит ханжество, лицемерие и жестокость. Этот мир Н.А. Добролюбов назвал «темным царством».</p>
+                            <p>Гроза в пьесе — не только природное явление, но и символ надвигающейся катастрофы, божьего гнева и очищения. Она отражает внутреннюю бурю в душе Катерины.</p>
+                            <div class="mt-3">
+                                <span class="storm-symbol"></span>
+                                <span class="storm-symbol"></span>
+                                <span class="storm-symbol"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="quote-storm">
+                        <p>"Отчего люди не летают так, как птицы? Знаешь, мне иногда кажется, что я птица. Когда стоишь на горе, так тебя и тянет лететь. Вот так бы разбежалась, подняла руки и полетела."</p>
+                        <p class="text-end mt-3"><em>— Катерина</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="lightning-divider">
+            <div class="lightning-icon">
+                <i class="fas fa-cloud-rain"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Темы драмы -->
+    <section id="themes" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые темы драмы</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="storm-card text-center p-4 mb-4">
+                        <div class="storm-glow mb-3" style="font-size: 2.5rem; color: var(--lightning-blue);">
+                            <i class="fas fa-dungeon"></i>
+                        </div>
+                        <h4>«Темное царство»</h4>
+                        <p>Критика патриархальных устоев купеческой России, где царят ханжество, лицемерие и жестокость под маской благочестия.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="storm-card text-center p-4 mb-4">
+                        <div class="storm-glow mb-3" style="font-size: 2.5rem; color: var(--lightning-purple);">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4>Судьба женщины</h4>
+                        <p>Трагедия женщины в патриархальном обществе, где её личность подавляется, а чувства и желания считаются греховными.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="storm-card text-center p-4 mb-4">
+                        <div class="storm-glow mb-3" style="font-size: 2.5rem; color: var(--thunder-yellow);">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h4>Свобода и необходимость</h4>
+                        <p>Конфликт между естественным стремлением человека к свободе и социальными ограничениями, навязанными обществом.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-storm">
+                        <img src="https://avatars.mds.yandex.net/i?id=893c55488b08bccde7615726109f95f3abd93e10-5298558-images-thumbs&n=13" class="character-image-storm" alt="Катерина">
+                        <div class="card-body-storm">
+                            <h4 class="character-name-storm">Катерина</h4>
+                            <p class="character-role-storm">Главная героиня, жена Тихона</p>
+                            <p>Поэтичная, мечтательная натура, страдающая в душной атмосфере дома Кабановых. Её стремление к свободе и любви приводит к трагическому конфликту с «темным царством».</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-lightning">Мечтательность</span>
+                                <span class="badge bg-dark border border-lightning ms-1">Протест</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-storm">
+                        <img src="https://avatars.mds.yandex.net/i?id=b27db45b966d7beb0a8d5c23303b03ff93bc9f9b-7086351-images-thumbs&n=13" class="character-image-storm" alt="Кабаниха">
+                        <div class="card-body-storm">
+                            <h4 class="character-name-storm">Марфа Игнатьевна Кабанова</h4>
+                            <p class="character-role-storm">Кабаниха, свекровь Катерины</p>
+                            <p>Воплощение «темного царства». Деспотичная, ханжеская женщина, которая под видом благочестия тиранит свою семью, требуя слепого подчинения домостроевским порядкам.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-lightning">Деспотизм</span>
+                                <span class="badge bg-dark border border-lightning ms-1">Ханжество</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-storm">
+                        <img src="https://avatars.mds.yandex.net/i?id=df7278ed55ee77b59f5da04a89f9d39341815d1c-5222115-images-thumbs&n=13" class="character-image-storm" alt="Тихон">
+                        <div class="card-body-storm">
+                            <h4 class="character-name-storm">Тихон Кабанов</h4>
+                            <p class="character-role-storm">Муж Катерины</p>
+                            <p>Слабохарактерный, забитый матерью человек. Любит Катерину, но не способен защитить её от произвола Кабанихи. Его слабость усугубляет трагедию жены.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-lightning">Слабость</span>
+                                <span class="badge bg-dark border border-lightning ms-1">Покорность</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-storm">
+                        <img src="https://avatars.mds.yandex.net/i?id=577ccd003f629deb0667b75df8bdbc632fb51da5-5341249-images-thumbs&n=13" class="character-image-storm" alt="Борис">
+                        <div class="card-body-storm">
+                            <h4 class="character-name-storm">Борис Григорьевич</h4>
+                            <p class="character-role-storm">Возлюбленный Катерины</p>
+                            <p>Образованный, но безвольный молодой человек, зависимый от своего дяди Дикого. Любит Катерину, но не решается бросить вызов обществу и увезти её с собой.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-lightning">Безволие</span>
+                                <span class="badge bg-dark border border-lightning ms-1">Зависимость</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-storm">
+                        <img src="https://avatars.mds.yandex.net/i?id=41eac90159ae9339ade13a347dba076cd4e56c4a-5543432-images-thumbs&n=13" class="character-image-storm" alt="Дикой">
+                        <div class="card-body-storm">
+                            <h4 class="character-name-storm">Савел Прокофьевич Дикой</h4>
+                            <p class="character-role-storm">Купец, дядя Бориса</p>
+                            <p>Грубый, невежественный самодур, который считает, что «всё дозволено» тому, у кого есть деньги. Олицетворение дикой, необузданной силы «темного царства».</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-lightning">Самодурство</span>
+                                <span class="badge bg-dark border border-lightning ms-1">Хамство</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-storm">
+                        <img src="https://avatars.mds.yandex.net/i?id=6952fe268379c1cf88e73cb782da7d7726a1559d-12164831-images-thumbs&n=13" class="character-image-storm" alt="Варвара">
+                        <div class="card-body-storm">
+                            <h4 class="character-name-storm">Варвара</h4>
+                            <p class="character-role-storm">Сестра Тихона</p>
+                            <p>Практичная, хитрая девушка, которая научилась выживать в доме Кабанихи с помощью обмана и притворства. Помогает Катерине встречаться с Борисом.</p>
+                            <div class="mt-2">
+                                <span class="badge bg-dark border border-lightning">Прагматизм</span>
+                                <span class="badge bg-dark border border-lightning ms-1">Приспособленчество</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="lightning-divider">
+            <div class="lightning-icon">
+                <i class="fas fa-wind"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология драмы</h2>
+            <div class="storm-timeline">
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Возвращение Тихона</h4>
+                        <p>Тихон уезжает по делам в Москву. Кабаниха продолжает тиранить Катерину, а Варвара учит её обманывать свекровь.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Знакомство с Борисом</h4>
+                        <p>Катерина встречает Бориса, племянника Дикого, и чувствует к нему влечение, несмотря на своё замужество.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Первая гроза</h4>
+                        <p>Над городом разражается гроза. Катерина, испуганная грозой и муками совести, признается Варваре в своих чувствах к Борису.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Свидание</h4>
+                        <p>Варвара организует свидание Катерины с Борисом, украдя у матери ключ от калитки.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Десять дней счастья</h4>
+                        <p>Пока Тихон в отъезде, Катерина тайно встречается с Борисом, переживая краткий период счастья и свободы.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Возвращение Тихона</h4>
+                        <p>Тихон возвращается из Москвы. Катерина мучается угрызениями совести и не может скрыть своего состояния.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Вторая гроза</h4>
+                        <p>Снова начинается гроза. Катерина, видя в ней знак божьего гнева, не выдерживает и публично кается в измене мужу.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Расправа Кабанихи</h4>
+                        <p>Кабаниха устраивает Катерине жестокую расправу, заставляя Тихона бить жену и запирая её в доме.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Встреча с Борисом</h4>
+                        <p>Катерина тайно встречается с Борисом, который сообщает, что его дядя отправляет его в Сибирь.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Прощание</h4>
+                        <p>Борис отказывается взять Катерину с собой, боясь гнева дяди и общественного осуждения.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Самоубийство</h4>
+                        <p>Катерина бросается в Волгу, предпочтя смерть жизни в «темном царстве». Её тело вылавливают из реки.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-storm">
+                    <div class="timeline-content-storm">
+                        <h4 class="event-title-storm">Протест Тихона</h4>
+                        <p>Тихон впервые в жизни бросает вызов матери, обвиняя её в смерти Катерины: «Маменька, вы её погубили!»</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-storm">
+        <div class="container">
+            <h2 class="analysis-title-storm">Социальный и психологический анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="storm-card mb-4">
+                        <div class="card-body-storm">
+                            <h4 class="card-title-storm">«Темное царство»</h4>
+                            <p>Критик Н.А. Добролюбов в статье «Луч света в темном царстве» дал классическое толкование пьесы. «Темное царство» — это мир патриархального купечества, где царит невежество, ханжество, жестокость и лицемерие.</p>
+                            <p>Кабаниха и Дикой — типичные представители этого мира. Они уверены в своей правоте, считают, что деньги и социальное положение дают им право тиранить окружающих.</p>
+                            <p>Островский показывает, как «темное царство» духовно калечит людей: Тихон становится безвольным, Варвара — лживой, Кулигин — беспомощным мечтателем.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="storm-card mb-4">
+                        <div class="card-body-storm">
+                            <h4 class="card-title-storm">«Луч света» Катерины</h4>
+                            <p>Катерина, по выражению Добролюбова, — «луч света в темном царстве». Её протест против лжи и лицемерия становится вызовом всему патриархальному укладу.</p>
+                            <p>Но Катерина — трагическая героиня. Она борется не только с внешним миром, но и с собой, со своими религиозными представлениями о грехе. Её самоубийство — это не слабость, а последняя форма протеста, единственно возможный для неё способ сохранить свою личность.</p>
+                            <p>Смерть Катерины становится приговором «темному царству» и предвещает его неизбежную гибель.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="quote-storm">
+                        <p>"Ханжество, самодурство, невежество — вот что составляет основу жизни этого темного царства. Но не вечно же будет оно стоять. Уже близится конец его."</p>
+                        <p class="text-end mt-3"><em>— Н.А. Добролюбов</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 storm-glow" style="font-size: 3rem; color: var(--lightning-blue);">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4>Женская эмансипация</h4>
+                        <p>Катерина как предвестница женской эмансипации в России. Её протест против патриархальных устоев.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 storm-glow" style="font-size: 3rem; color: var(--lightning-purple);">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h4>Символика Волги</h4>
+                        <p>Волга в пьесе — символ свободы, природной стихии, противостоящей искусственным ограничениям общества.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 storm-glow" style="font-size: 3rem; color: var(--thunder-yellow);">
+                            <i class="fas fa-cloud-meatball"></i>
+                        </div>
+                        <h4>Образ грозы</h4>
+                        <p>Гроза как многозначный символ: божий гнев, очищение, социальный переворот, внутренний конфликт.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Гроза" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">А.Н. Островский «Гроза» (1859)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-storm me-3"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.storm-card, .character-card-storm, .timeline-event-storm').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект случайных молний
+            function triggerLightning() {
+                const lightning = document.querySelector('.lightning');
+                lightning.style.animation = 'none';
+                setTimeout(() => {
+                    lightning.style.animation = 'lightningFlash 20s infinite';
+                }, 10);
+            }
+            
+            // Случайные молнии каждые 15-30 секунд
+            setInterval(triggerLightning, Math.random() * 15000 + 15000);
+            
+            // Эффект дождя
+            const rainDrops = document.querySelectorAll('.rain-drop');
+            rainDrops.forEach(drop => {
+                drop.style.left = `${Math.random() * 100}%`;
+                drop.style.animationDelay = `${Math.random() * 3}s`;
+            });
+            
+            // Эффект грозового свечения
+            const glowElements = document.querySelectorAll('.storm-glow');
+            glowElements.forEach(el => {
+                setInterval(() => {
+                    el.style.filter = `drop-shadow(0 0 ${5 + Math.random() * 10}px var(--lightning-blue))
+                                     drop-shadow(0 0 ${10 + Math.random() * 15}px var(--lightning-purple))`;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

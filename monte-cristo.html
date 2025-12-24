@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Граф Монте-Кристо - Александр Дюма</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&family=Cinzel:wght@400;700&family=Crimson+Text:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Marcellus+SC&family=MedievalSharp&family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@400;600;700&family=Cardo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --monte-bg: #0a0a14;
+            --monte-card: #1a1a2e;
+            --gold-vengeance: #d4af37;
+            --prison-iron: #5d5d5d;
+            --blood-dark: #8b0000;
+            --treasure-gold: #ffd700;
+            --sea-blue: #1e3a8a;
+            --dungeon-dark: #2c2c2c;
+            --parchment: #f5e6d3;
+            --revenge-purple: #6a0dad;
+            --dagger-silver: #c0c0c0;
+        }
+        
+        body {
+            font-family: 'Cardo', serif;
+            background-color: var(--monte-bg);
+            color: var(--parchment);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 15c-5 0-10 2-15 5-5-3-10-5-15-5-8 0-15 7-15 15 0 8 7 15 15 15 5 0 10-2 15-5 5 3 10 5 15 5 8 0 15-7 15-15 0-8-7-15-15-15z' fill='none' stroke='%23d4af37' stroke-width='1' stroke-opacity='0.1'/%3E%3Cpath d='M15 50c0-5 2-10 5-15-3-5-5-10-5-15-7-8-7-15-15-15-8 0-15 7-15 15 0 8 7 15 15 15 5 0 10-2 15-5-3 5-5 10-5 15z' fill='none' stroke='%238b0000' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Эффект цепей и решёток */
+        .chain-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: 
+                linear-gradient(90deg, var(--prison-iron) 1px, transparent 1px),
+                linear-gradient(0deg, var(--prison-iron) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Эффект крови/чернил */
+        .ink-blot {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+            border-radius: 50%;
+            filter: blur(30px);
+            background: radial-gradient(circle, var(--blood-dark) 0%, transparent 70%);
+            animation: inkSpread 40s infinite alternate;
+        }
+        
+        .blot-1 {
+            top: 10%;
+            left: 15%;
+            width: 200px;
+            height: 200px;
+            animation-duration: 45s;
+            animation-delay: 0s;
+        }
+        
+        .blot-2 {
+            top: 60%;
+            right: 20%;
+            width: 150px;
+            height: 150px;
+            animation-duration: 50s;
+            animation-delay: 10s;
+        }
+        
+        .blot-3 {
+            bottom: 30%;
+            left: 30%;
+            width: 180px;
+            height: 180px;
+            animation-duration: 55s;
+            animation-delay: 20s;
+        }
+        
+        @keyframes inkSpread {
+            0% { transform: scale(1); opacity: 0.03; }
+            50% { transform: scale(1.2); opacity: 0.05; }
+            100% { transform: scale(1); opacity: 0.03; }
+        }
+        
+        /* Эффект золотого сияния (сокровища) */
+        .gold-glow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+        }
+        
+        .gold-glow:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, var(--treasure-gold) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, var(--gold-vengeance) 0%, transparent 40%);
+            filter: blur(40px);
+        }
+        
+        /* Границы в стиле тюремных решёток */
+        .dungeon-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            background: linear-gradient(90deg, var(--prison-iron), var(--gold-vengeance), var(--blood-dark), var(--prison-iron));
+            background-size: 200% 200%;
+            animation: borderFlow 4s linear infinite;
+        }
+        
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .dungeon-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .dungeon-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        
+        .dungeon-left {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 5px;
+            box-shadow: 0 0 10px rgba(93, 93, 93, 0.5);
+        }
+        
+        .dungeon-right {
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 5px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            position: relative;
+            letter-spacing: 1px;
+            color: var(--gold-vengeance);
+        }
+        
+        .navbar {
+            background-color: rgba(10, 10, 20, 0.95) !important;
+            border-bottom: 1px solid var(--gold-vengeance);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--gold-vengeance) !important;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-vengeance), var(--blood-dark), transparent);
+            box-shadow: 0 0 5px var(--gold-vengeance);
+        }
+        
+        .nav-link {
+            color: #ddd !important;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold-vengeance) !important;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-vengeance);
+            transition: width 0.3s;
+            box-shadow: 0 0 5px var(--gold-vengeance);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: 
+                linear-gradient(rgba(10, 10, 20, 0.9), rgba(10, 10, 20, 0.85)),
+                url('https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 150px 0 100px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--gold-vengeance);
+        }
+        
+        /* Эффект тюремной решётки в герое */
+        .prison-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(93, 93, 93, 0.1) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(93, 93, 93, 0.1) 1px, transparent 1px);
+            background-size: 100px 100px;
+            pointer-events: none;
+            animation: prisonMove 30s infinite linear;
+        }
+        
+        @keyframes prisonMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--parchment);
+            text-shadow: 
+                2px 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(212, 175, 55, 0.5),
+                0 0 30px rgba(139, 0, 0, 0.3);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-vengeance), var(--blood-dark), var(--revenge-purple), var(--gold-vengeance), transparent);
+            box-shadow: 0 0 10px var(--gold-vengeance);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-style: italic;
+        }
+        
+        /* Карточки в стиле старинных документов */
+        .document-card {
+            background-color: var(--monte-card);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-left: 5px solid var(--gold-vengeance);
+        }
+        
+        .document-card:hover {
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 40px rgba(212, 175, 55, 0.3),
+                0 0 0 1px var(--gold-vengeance),
+                inset 0 0 20px rgba(212, 175, 55, 0.1);
+            border-left: 5px solid var(--blood-dark);
+        }
+        
+        .document-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold-vengeance), var(--blood-dark), var(--prison-iron), var(--gold-vengeance));
+            z-index: 2;
+            box-shadow: 0 0 10px var(--gold-vengeance);
+        }
+        
+        .document-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: sepia(50%) contrast(1.2) brightness(0.85) hue-rotate(-10deg);
+            transition: all 0.5s;
+        }
+        
+        .document-card:hover img {
+            filter: sepia(30%) contrast(1.3) brightness(0.9) hue-rotate(-5deg);
+        }
+        
+        .card-body-document {
+            padding: 25px;
+            position: relative;
+            background-color: rgba(26, 26, 46, 0.9);
+        }
+        
+        .card-body-document:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card-title-document {
+            color: var(--gold-vengeance);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            padding-bottom: 10px;
+            z-index: 1;
+        }
+        
+        .card-title-document:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold-vengeance);
+            box-shadow: 0 0 5px var(--gold-vengeance);
+        }
+        
+        /* Цитаты в стиле писем из тюрьмы */
+        .prison-letter {
+            background-color: rgba(26, 26, 46, 0.9);
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            color: var(--parchment);
+            border-left: 8px solid var(--blood-dark);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+            font-family: 'Cardo', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .prison-letter:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .prison-letter p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .prison-letter:after {
+            content: '✉';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--blood-dark);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        /* Разделители в виде ключей или кинжалов */
+        .dagger-divider {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .dagger-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-vengeance), var(--blood-dark), var(--prison-iron), var(--blood-dark), var(--gold-vengeance), transparent);
+            z-index: 0;
+            box-shadow: 0 0 10px var(--gold-vengeance);
+        }
+        
+        .dagger-icon {
+            display: inline-block;
+            background-color: var(--monte-bg);
+            padding: 0 30px;
+            color: var(--gold-vengeance);
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px var(--gold-vengeance);
+        }
+        
+        /* Секция персонажей */
+        .character-card-document {
+            background-color: var(--monte-card);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            border-top: 3px solid var(--gold-vengeance);
+        }
+        
+        .character-card-document:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(212, 175, 55, 0.3),
+                0 0 0 1px var(--gold-vengeance),
+                inset 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        
+        .character-image-document {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: sepia(50%) contrast(1.1) brightness(0.85) hue-rotate(-10deg);
+            transition: all 0.5s;
+        }
+        
+        .character-card-document:hover .character-image-document {
+            filter: sepia(30%) contrast(1.2) brightness(0.9) hue-rotate(-5deg);
+        }
+        
+        .character-name-document {
+            color: var(--gold-vengeance);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        .character-role-document {
+            color: var(--dagger-silver);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Секция анализа */
+        .analysis-section-document {
+            background-color: rgba(26, 26, 46, 0.8);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-top: 2px solid var(--gold-vengeance);
+            border-bottom: 2px solid var(--gold-vengeance);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analysis-section-document:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .analysis-title-document {
+            color: var(--gold-vengeance);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            z-index: 1;
+        }
+        
+        .analysis-title-document:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gold-vengeance);
+            box-shadow: 0 0 5px var(--gold-vengeance);
+        }
+        
+        /* Таймлайн мести */
+        .revenge-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .revenge-timeline:before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--prison-iron), var(--gold-vengeance), var(--blood-dark), var(--prison-iron));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--gold-vengeance);
+        }
+        
+        .timeline-event-revenge {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-event-revenge:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-event-revenge:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content-revenge {
+            padding: 20px;
+            background-color: rgba(26, 26, 46, 0.9);
+            border-radius: 0;
+            border-left: 4px solid var(--blood-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .timeline-event-revenge:nth-child(odd) .timeline-content-revenge {
+            border-left: none;
+            border-right: 4px solid var(--blood-dark);
+        }
+        
+        .timeline-content-revenge:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(139, 0, 0, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .timeline-event-revenge:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--monte-bg);
+            border: 4px solid var(--gold-vengeance);
+            border-radius: 50%;
+            top: 20px;
+            right: -10px;
+            box-shadow: 0 0 10px var(--gold-vengeance);
+            z-index: 1;
+        }
+        
+        .timeline-event-revenge:nth-child(even):after {
+            left: -10px;
+        }
+        
+        .event-title-revenge {
+            color: var(--gold-vengeance);
+            margin-bottom: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Эффект золотого сияния */
+        .golden-glow {
+            animation: goldPulse 3s infinite alternate;
+        }
+        
+        @keyframes goldPulse {
+            0%, 100% { 
+                opacity: 0.9; 
+                filter: drop-shadow(0 0 5px var(--gold-vengeance));
+            }
+            50% { 
+                opacity: 1; 
+                filter: drop-shadow(0 0 15px var(--treasure-gold)) 
+                        drop-shadow(0 0 25px rgba(212, 175, 55, 0.7));
+            }
+        }
+        
+        /* Кнопки в стиле старинных печатей */
+        .btn-seal {
+            background-color: transparent;
+            color: var(--gold-vengeance);
+            border: 2px solid var(--gold-vengeance);
+            border-radius: 0;
+            padding: 10px 25px;
+            font-family: 'Cormorant Garamond', serif;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-seal:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-seal:hover {
+            color: var(--parchment);
+            box-shadow: 0 0 15px var(--gold-vengeance),
+                        inset 0 0 10px rgba(212, 175, 55, 0.2);
+            text-shadow: 0 0 5px var(--gold-vengeance);
+        }
+        
+        .btn-seal:hover:before {
+            left: 100%;
+        }
+        
+        /* Футер с эффектом сокровищ */
+        footer {
+            background-color: #050510;
+            padding: 40px 0 20px;
+            margin-top: 100px;
+            border-top: 1px solid var(--gold-vengeance);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold-vengeance), var(--blood-dark), var(--prison-iron), var(--gold-vengeance));
+            box-shadow: 0 0 10px var(--gold-vengeance);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .author-name {
+            color: var(--gold-vengeance);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        /* Секция сокровищ/ресурсов */
+        .treasure-section {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(10, 10, 20, 0.9));
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+        
+        .treasure-item {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .treasure-icon {
+            font-size: 2.5rem;
+            color: var(--gold-vengeance);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .treasure-name {
+            color: var(--treasure-gold);
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 10px;
+        }
+        
+        /* Декоративные элементы - монеты */
+        .coin {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--treasure-gold) 40%, var(--gold-vengeance) 100%);
+            border-radius: 50%;
+            position: relative;
+            margin: 0 3px;
+            box-shadow: 0 0 5px var(--gold-vengeance);
+        }
+        
+        .coin:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--blood-dark);
+            border-radius: 50%;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .revenge-timeline:before {
+                left: 31px;
+            }
+            
+            .timeline-event-revenge {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-event-revenge:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-event-revenge:after {
+                left: 21px;
+            }
+            
+            .timeline-event-revenge:nth-child(even):after {
+                left: 21px;
+            }
+            
+            .dungeon-border {
+                display: none;
+            }
+            
+            .ink-blot {
+                display: none;
+            }
+        }
+        
+        /* Эффект старинных чернильных пятен */
+        .ink-stain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.02;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--blood-dark) 2px, transparent 2px),
+                radial-gradient(circle at 90% 80%, var(--revenge-purple) 2px, transparent 2px),
+                radial-gradient(circle at 40% 60%, var(--prison-iron) 2px, transparent 2px),
+                radial-gradient(circle at 60% 30%, var(--blood-dark) 2px, transparent 2px);
+            background-size: 300px 300px;
+            animation: stainMove 30s infinite linear;
+        }
+        
+        @keyframes stainMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 300px 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффекты тюрьмы и чернил -->
+    <div class="chain-overlay"></div>
+    <div class="ink-stain"></div>
+    <div class="gold-glow"></div>
+    
+    <div class="ink-blot blot-1"></div>
+    <div class="ink-blot blot-2"></div>
+    <div class="ink-blot blot-3"></div>
+    
+    <div class="dungeon-border dungeon-top"></div>
+    <div class="dungeon-border dungeon-bottom"></div>
+    <div class="dungeon-border dungeon-left"></div>
+    <div class="dungeon-border dungeon-right"></div>
+    
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-crown me-2"></i>Граф Монте-Кристо
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-book me-1"></i>Произведение</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters"><i class="fas fa-users me-1"></i>Персонажи</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#treasures"><i class="fas fa-gem me-1"></i>Сокровища</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analysis"><i class="fas fa-search me-1"></i>Анализ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-hourglass-half me-1"></i>Таймлайн</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="prison-overlay"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="hero-title">Граф Монте-Кристо</h1>
+                    <p class="hero-subtitle">Эпическая история о предательстве, тюремном заточении и изощрённой мести, ставшей произведением искусства</p>
+                    <p class="mb-4"><i class="fas fa-user me-2"></i>Александр Дюма (отец) | <i class="fas fa-calendar me-2"></i>1844-1846 гг. | <i class="fas fa-map-marker-alt me-2"></i>Марсель, Париж, Рим</p>
+                    <a href="#about" class="btn btn-seal"><i class="fas fa-arrow-down me-2"></i>В подземелья Шато-д'Иф</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">О романе</h2>
+                    <p class="lead">«Граф Монте-Кристо» — приключенческий роман Александра Дюма, классика мировой литературы, опубликованный в 1844-1846 годах.</p>
+                    <p>История начинается в 1815 году в Марселе. Молодой моряк Эдмон Дантес, честный и доверчивый, накануне свадьбы с красавицей Мерседес становится жертвой заговора. Трое «друзей» — завистливый Данглар, ревнивый Фернан и карьерист Вильфор — подставляют его как бонапартистского агента.</p>
+                    <p>Дантеса без суда заключают в мрачную тюрьму Шато-д'Иф, где он проводит 14 лет. В камере он встречает аббата Фариа, который становится его учителем и открывает тайну сокровищ на острове Монте-Кристо.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="document-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=4a136a67df2190336baae4fc1bbad76cd858b01c-6879826-images-thumbs&n=13" alt="Тюрьма Шато-д'Иф">
+                        <div class="card-body-document">
+                            <h4 class="card-title-document">Тюрьма как алхимический тигель</h4>
+                            <p>14 лет в каменном мешке Шато-д'Иф становятся для Дантеса периодом трансформации. Под руководством аббата Фариа он получает блестящее образование, изучает языки, науки, философию и фехтование.</p>
+                            <p>Тюрьма не сломила его, а закалила, превратив наивного юношу в мудрого, расчётливого и беспощадного мстителя. Это алхимический процесс превращения свинца страданий в золото возмездия.</p>
+                            <div class="mt-3">
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="prison-letter">
+                        <p>"Ждите и надейтесь!.. Всё на свете идёт своим чередом, и для каждой вещи есть своё время под солнцем. Однажды и для вас пробьёт час, и тогда вы поймёте, что я был прав. До тех пор — храните мою тайну и будьте терпеливы, как был терпелив я, ожидая своей свободы целых четырнадцать лет."</p>
+                        <p class="text-end mt-3"><em>— Аббат Фариа, обращаясь к Эдмону Дантесу</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="dagger-divider">
+            <div class="dagger-icon">
+                <i class="fas fa-gem"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сокровища Монте-Кристо -->
+    <section id="treasures" class="treasure-section">
+        <div class="container">
+            <h2 class="mb-5 text-center">Орудия и сокровища мести</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="treasure-item">
+                        <div class="treasure-icon golden-glow">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h4 class="treasure-name">Сокровища Спада</h4>
+                        <p>Неисчислимые богатства кардинала Спада, спрятанные на острове Монте-Кристо. Становятся финансовой основой для осуществления планов мести.</p>
+                        <div class="mt-3">
+                            <span class="coin"></span>
+                            <span class="coin"></span>
+                            <span class="coin"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="treasure-item">
+                        <div class="treasure-icon golden-glow">
+                            <i class="fas fa-mask"></i>
+                        </div>
+                        <h4 class="treasure-name">Маски и личности</h4>
+                        <p>Множество образов, которые принимает Дантес: аббат Бузони, лорд Уилмор, Синдбад-мореход. Каждая маска — инструмент для определённого этапа мести.</p>
+                        <div class="mt-3">
+                            <span class="coin"></span>
+                            <span class="coin"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="treasure-item">
+                        <div class="treasure-icon golden-glow">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="treasure-name">Интеллект и терпение</h4>
+                        <p>Главное оружие Монте-Кристо — не шпага, а ум, образование и безграничное терпение. Он действует как шахматист, предвидя ходы противников.</p>
+                        <div class="mt-3">
+                            <span class="coin"></span>
+                            <span class="coin"></span>
+                            <span class="coin"></span>
+                            <span class="coin"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Персонажи -->
+    <section id="characters" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Ключевые персонажи</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-document">
+                        <img src="https://avatars.mds.yandex.net/i?id=46787112e5e8e20967aef604899cfb19f62a6cbe-9226797-images-thumbs&n=13" class="character-image-document" alt="Эдмон Дантес / Граф Монте-Кристо">
+                        <div class="card-body-document">
+                            <h4 class="character-name-document">Эдмон Дантес / Граф Монте-Кристо</h4>
+                            <p class="character-role-document">Жертва предательства и гениальный мститель</p>
+                            <p>Наивный моряк, превращённый тюрьмой и потерей всего в холодного, расчётливого аристократа. Его месть — тщательно спланированное произведение искусства.</p>
+                            <div class="mt-2">
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-document">
+                        <img src="https://avatars.mds.yandex.net/i?id=efc60f24a2b6abc5c4bfa3d1dcbb4f3a3a4e4c0f-7854793-images-thumbs&n=13" class="character-image-document" alt="Мерседес Эррера">
+                        <div class="card-body-document">
+                            <h4 class="character-name-document">Мерседес Эррера</h4>
+                            <p class="character-role-document">Невеста Дантеса, затем жена Фернана</p>
+                            <p>Любовь всей жизни Дантеса. Поверив в его смерть, выходит замуж за его врага Фернана. Её трагедия — жизнь с человеком, разрушившим её счастье.</p>
+                            <div class="mt-2">
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-document">
+                        <img src="https://avatars.mds.yandex.net/i?id=313ab5248816c5f755c16b61ff35525620070a9c-3947215-images-thumbs&n=13" class="character-image-document" alt="Фернан Мондего">
+                        <div class="card-body-document">
+                            <h4 class="character-name-document">Фернан Мондего</h4>
+                            <p class="character-role-document">Кузен Мерседес, граф де Морсер</p>
+                            <p>Друг детства Дантеса, влюблённый в Мерседес. Из ревности становится главным инициатором заговора. Его наказание — разоблачение предательства и самоубийство.</p>
+                            <div class="mt-2">
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-document">
+                        <img src="https://avatars.mds.yandex.net/i?id=471ad84d9dc4d780064f13e7f2b330f9976bd17f-3934134-images-thumbs&n=13" class="character-image-document" alt="Данглар">
+                        <div class="card-body-document">
+                            <h4 class="character-name-document">Данглар</h4>
+                            <p class="character-role-document">Бухгалтер, затем банкир-миллионер</p>
+                            <p>Завистливый карьерист, подделавший письмо, чтобы избавиться от конкурента. Его наказание — финансовое разорение и позор.</p>
+                            <div class="mt-2">
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-document">
+                        <img src="https://avatars.mds.yandex.net/i?id=12e6a4031f1dc47e86db850837e33836c1278976-5177977-images-thumbs&n=13" class="character-image-document" alt="Жерар де Вильфор">
+                        <div class="card-body-document">
+                            <h4 class="character-name-document">Жерар де Вильфор</h4>
+                            <p class="character-role-document">Прокурор, затем королевский прокурор</p>
+                            <p>Честолюбец, отправивший невинного в тюрьму, чтобы скрыть связь своего отца с бонапартистами. Его наказание — публичный скандал, сумасшествие жены и смерть близких.</p>
+                            <div class="mt-2">
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="character-card-document">
+                        <img src="https://avatars.mds.yandex.net/i?id=d1d463b78e067558f48a8612018cde31a67fc958-5877102-images-thumbs&n=13" class="character-image-document" alt="Аббат Фариа">
+                        <div class="card-body-document">
+                            <h4 class="character-name-document">Аббат Фариа</h4>
+                            <p class="character-role-document">Узник Шато-д'Иф, наставник Дантеса</p>
+                            <p>Мудрый старец, открывший Дантесу тайну сокровищ и ставший ему отцом. Его смерть в тюрьме даёт Дантесу возможность бежать и начать новую жизнь.</p>
+                            <div class="mt-2">
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                                <span class="coin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Разделитель -->
+    <div class="container">
+        <div class="dagger-divider">
+            <div class="dagger-icon">
+                <i class="fas fa-dungeon"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймлайн мести -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Хронология возмездия</h2>
+            <div class="revenge-timeline">
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">1815: Арест в день свадьбы</h4>
+                        <p>Эдмон Дантес арестован во время собственной свадьбы с Мерседес по ложному обвинению в бонапартизме.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">1815-1829: Тюрьма Шато-д'Иф</h4>
+                        <p>14 лет заключения. Встреча с аббатом Фариа, получение образования, раскрытие тайны сокровищ Спада.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">1829: Побег и находка сокровищ</h4>
+                        <p>Дантес сбегает из тюрьмы, заменяя тело умершего Фариа. Находит сокровища на острове Монте-Кристо.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">1830-е: Подготовка и разведка</h4>
+                        <p>10 лет подготовки. Дантес путешествует, изучает своих врагов, создаёт сеть влиятельных знакомств и различные личности.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">1838: Возвращение в Марсель</h4>
+                        <p>Под именем аббата Бузони Дантес возвращается в Марсель, награждает бывшего хозяина Морреля и начинает месть.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">Появление графа Монте-Кристо</h4>
+                        <p>В Париже появляется таинственный и невероятно богатый граф Монте-Кристо, который входит в высшее общество.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">Разрушение Фернана</h4>
+                        <p>Разоблачение предательства Фернана в Греции, публичный скандал, самоубийство и оставление Мерседес.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">Банкротство Данглара</h4>
+                        <p>Финансовые махинации Монте-Кристо приводят к полному разорению банкира Данглара.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">Крах Вильфора</h4>
+                        <p>Разоблачение тайны незаконного сына и сумасшествие жены приводят к краху карьеры и репутации Вильфора.</p>
+                    </div>
+                </div>
+                <div class="timeline-event-revenge">
+                    <div class="timeline-content-revenge">
+                        <h4 class="event-title-revenge">Отъезд на Восток</h4>
+                        <p>Завершив месть, граф Монте-Кристо покидает Францию вместе с молодой девушкой Гайде, дочерью паши, убитого Фернаном.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анализ -->
+    <section id="analysis" class="analysis-section-document">
+        <div class="container">
+            <h2 class="analysis-title-document">Философский и психологический анализ</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="document-card mb-4">
+                        <div class="card-body-document">
+                            <h4 class="card-title-document">Месть как искусство</h4>
+                            <p>Месть Монте-Кристо — не примитивная расправа, а сложное, многоуровневое произведение искусства. Каждому из обидчиков он готовит уникальное наказание, соответствующее их характеру и преступлению.</p>
+                            <p>Дантес действует как режиссёр, сценарист и актёр в собственном спектакле возмездия. Он понимает, что простое убийство врагов не удовлетворит его — они должны испытать то же отчаяние и беспомощность, что и он в тюрьме.</p>
+                            <p>Его месть становится одновременно и наказанием, и испытанием для него самого, заставляя задуматься о пределах справедливости.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="document-card mb-4">
+                        <div class="card-body-document">
+                            <h4 class="card-title-document">Трансформация личности</h4>
+                            <p>Дантес проходит путь от наивного, эмоционального юноши до холодного, расчётливого аристократа. Тюрьма становится алхимическим тиглем, где старый Эдмон умирает, а рождается новый человек — граф Монте-Кристо.</p>
+                            <p>Эта трансформация не только внешняя (богатство, образование, манеры), но и внутренняя. Он теряет способность к простым человеческим чувствам, становясь почти божеством, вершащим суд.</p>
+                            <p>Только в финале, встретившись с Мерседес и увидев невинные жертвы своей мести, он вновь обретает человечность.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="prison-letter">
+                        <p>"В мире есть только два чувства, на которых он зиждется, — любовь и ненависть. Любовь слепа. Ненависть — тоже. Но ненависть зряча. Она видит лучше любви, потому что за каждой улыбкой подозревает насмешку, за каждым благодеянием — эгоизм, за каждой похвалой — издевательство."</p>
+                        <p class="text-end mt-3"><em>— Граф Монте-Кристо</em></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 golden-glow" style="font-size: 3rem; color: var(--gold-vengeance);">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4>Справедливость vs Месть</h4>
+                        <p>Граница между законной справедливостью и личной местью. Монте-Кристо ставит себя на место Бога, верша самосуд.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 golden-glow" style="font-size: 3rem; color: var(--gold-vengeance);">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <h4>Психология предательства</h4>
+                        <p>Мотивы предателей: зависть, ревность, карьеризм. Дюма показывает, как мелкие слабости приводят к большим преступлениям.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="text-center p-4">
+                        <div class="mb-3 golden-glow" style="font-size: 3rem; color: var(--gold-vengeance);">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <h4>Искупление и прощение</h4>
+                        <p>Эволюция Дантеса от безжалостного мстителя к человеку, способному простить и начать новую жизнь с Гайде.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <p class="copyright">
+                        &copy; 2025 "Граф Монте-Кристо" — Анализ произведения<br>
+                        Автор исследования: <span class="author-name">Коннов Артём</span> | Источник: <span class="author-name">Александр Дюма «Граф Монте-Кристо» (1844-1846)</span>
+                    </p>
+                    <div class="text-center mt-4">
+                        <a href="index.html" class="btn btn-seal"><i class="fas fa-arrow-left me-2"></i>Назад к списку произведений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка для навигационных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект появления элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Применяем анимацию к элементам
+            document.querySelectorAll('.document-card, .character-card-document, .timeline-event-revenge, .treasure-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Эффект пульсации золотого сияния
+            const goldElements = document.querySelectorAll('.golden-glow');
+            goldElements.forEach(el => {
+                setInterval(() => {
+                    const intensity = 5 + Math.random() * 15;
+                    el.style.filter = `drop-shadow(0 0 ${intensity}px var(--gold-vengeance))
+                                     drop-shadow(0 0 ${intensity * 2}px rgba(212, 175, 55, 0.5))`;
+                }, 1000);
+            });
+            
+            // Эффект "падающих монет" для секции сокровищ
+            function createFallingCoin() {
+                const coin = document.createElement('div');
+                coin.className = 'coin';
+                coin.style.position = 'fixed';
+                coin.style.top = '-20px';
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.zIndex = '-1';
+                coin.style.opacity = '0.3';
+                coin.style.animation = `coinFall ${2 + Math.random() * 3}s linear`;
+                document.body.appendChild(coin);
+                
+                setTimeout(() => {
+                    coin.remove();
+                }, 5000);
+            }
+            
+            // Случайные падающие монеты
+            setInterval(createFallingCoin, 3000);
+            
+            // Добавляем CSS для анимации падающих монет
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes coinFall {
+                    0% { top: -20px; transform: rotate(0deg); opacity: 0.3; }
+                    100% { top: 100vh; transform: rotate(360deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Эффект "чернильных пятен" при наведении на определенные элементы
+            document.querySelectorAll('.card-title-document, .character-name-document').forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    this.style.textShadow = '0 0 10px var(--blood-dark), 0 0 20px rgba(139, 0, 0, 0.7)';
+                });
+                
+                el.addEventListener('mouseleave', function() {
+                    this.style.textShadow = '0 0 5px rgba(212, 175, 55, 0.5)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
